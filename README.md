@@ -1,11 +1,14 @@
 # 珠海 · 城市尽头是海
 
 > 参考 [Shopify](https://www.shopify.com/) 的设计语言，为珠海做的一次城市展示设计练习。
+>
+> **在线预览**：<https://goodguy123456789.github.io/zhuhai-city/> · **仓库**：<https://github.com/goodguy123456789/zhuhai-city>
 > A Zhuhai city showcase built in the visual language of Shopify — dark cinematic canvas, oversized light-weight type, pill CTAs and scroll-driven storytelling.
 
 [![Static](https://img.shields.io/badge/build-none-111111)](#技术栈)
 [![Vanilla](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-vanilla-111111)](#技术栈)
 [![Responsive](https://img.shields.io/badge/viewport-375%20%7C%20768%20%7C%201440-2BD9A3)](#验证)
+[![Pages](https://img.shields.io/badge/demo-GitHub%20Pages-2BD9A3)](https://goodguy123456789.github.io/zhuhai-city/)
 [![axe](https://img.shields.io/badge/axe-0%20violations-2BD9A3)](docs/evidence/verification.json)
 
 ![首屏](docs/screenshots/hero.jpg)
@@ -30,9 +33,9 @@
 | 本地向导 / 行程生成器 | ![向导](docs/screenshots/guide.jpg) |
 | 数据与行程卡 | ![数据](docs/screenshots/stats.jpg) |
 
-| 完整页面（长图） | 移动端 | 移动端菜单 |
+| 移动端 | 移动端菜单 | 完整长图 |
 |---|---|---|
-| [![整页](docs/screenshots/full-page.jpg)](docs/screenshots/full-page.jpg) | ![手机](docs/screenshots/phone.jpg) | ![手机菜单](docs/screenshots/phone-menu.jpg) |
+| ![手机](docs/screenshots/phone.jpg) | ![手机菜单](docs/screenshots/phone-menu.jpg) | [查看整页长图](docs/screenshots/full-page.jpg) |
 
 ## 亮点
 
