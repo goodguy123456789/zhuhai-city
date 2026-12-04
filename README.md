@@ -1,0 +1,146 @@
+# 珠海 · 城市尽头是海
+
+> 参考 [Shopify](https://www.shopify.com/) 的设计语言，为珠海做的一次城市展示设计练习。
+> A Zhuhai city showcase built in the visual language of Shopify — dark cinematic canvas, oversized light-weight type, pill CTAs and scroll-driven storytelling.
+
+[![Static](https://img.shields.io/badge/build-none-111111)](#技术栈)
+[![Vanilla](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-vanilla-111111)](#技术栈)
+[![Responsive](https://img.shields.io/badge/viewport-375%20%7C%20768%20%7C%201440-2BD9A3)](#验证)
+[![axe](https://img.shields.io/badge/axe-0%20violations-2BD9A3)](docs/evidence/verification.json)
+
+![首屏](docs/screenshots/hero.jpg)
+
+## 这是什么
+
+把 Shopify 首页的「卖货叙事」翻译成一座城市的「到访叙事」：
+
+- **首屏**：全屏暗色运动影像 + 96px 细体标题 + 白胶囊按钮 → 换成日月贝蓝调夜景与「城市尽头 / 是海」
+- **章节**：三张媒体卡、圆角特色卡、大地图、紫色 AI 区块、彩色图标墙、数据区、宣言、步骤 CTA
+- **控件语言**：白胶囊、描边胶囊、下划线文字链、24px 圆角卡、`rgba(255,255,255,.32)` 的灰阶续句
+- **交互机制**：滚动进场、导航材质化、数字计数、常驻短片、卡片内嵌 UI
+
+内容、图片、文案、品牌标识全部按珠海重做；这不是 Shopify 的复刻，也没有使用其商标或商业素材。
+
+## 预览
+
+| 章节 | 预览 |
+|---|---|
+| 三张媒体卡 | ![章节](docs/screenshots/section.jpg) |
+| 海岛与交通 | ![海岛](docs/screenshots/islands.jpg) |
+| 本地向导 / 行程生成器 | ![向导](docs/screenshots/guide.jpg) |
+| 数据与行程卡 | ![数据](docs/screenshots/stats.jpg) |
+
+| 完整页面（长图） | 移动端 | 移动端菜单 |
+|---|---|---|
+| [![整页](docs/screenshots/full-page.jpg)](docs/screenshots/full-page.jpg) | ![手机](docs/screenshots/phone.jpg) | ![手机菜单](docs/screenshots/phone-menu.jpg) |
+
+## 亮点
+
+- **15 秒首屏视频**：由两张珠海实拍照片（日月贝、前山河桥）在本地合成，缓慢推近 + 交叉淡入，`prefers-reduced-motion` 时退回静态海报。
+- **14 个章节**逐一对位 Shopify 首页的叙事节奏，不是零散拼块。
+- **5 个真实开源组件**的源码复用（不是只看演示重写）：
+  - [Transitions.dev · Dropdown menu morph](https://transitions.dev/transitions/dropdown-menu-morph/) → 顶部导航面板形变
+  - [shadcn/ui · Accordion](https://ui.shadcn.com/docs/components/accordion) → 移动端菜单子项
+  - [React Bits · CountUp](https://reactbits.dev/ts/text-animations/count-up) → 55 / 146 / 690 计数
+  - [React Bits · BlurText](https://reactbits.dev/text-animations/blur-text) → 章节标题逐字聚焦
+  - [Transitions.dev · Streaming text](https://transitions.dev/transitions/streaming-text/) → 行程逐词流式写出
+- **可玩的行程生成器**：三天看海 / 两天跳岛 / 三天美食，切换后重新生成路线并流式输出。
+- **三档响应式**：1440 / 768 / 375 实测无横向滚动；移动端全屏菜单、手风琴、汉堡切 X。
+- **无障碍**：axe 扫描 0 项违规，标题标点规范，键盘可达、Esc 关闭浮层、焦点返回。
+
+## 技术栈
+
+无框架、无构建、无运行时依赖。
+
+- HTML + CSS + 原生 ES Modules
+- 视频：Playwright 录制的 WebM（素材为实拍照片）
+- 字体：Noto Sans SC / Inter，自托管 `woff2`（SIL OFL）
+- 图标：Lucide SVG，以 CSS mask 着色（ISC）
+- 图片：Wikimedia Commons（CC BY-SA / CC0），逐张署名见 [CREDITS.md](CREDITS.md)
+
+## 本地运行
+
+```bash
+git clone git@github.com:goodguy123456789/zhuhai-city.git
+cd zhuhai-city
+node tools/serve.mjs
+# http://127.0.0.1:4173/
+```
+
+也可以直接双击 `index.html`（本地 `file://` 下视频可能受浏览器策略限制，建议用上面的静态服务）。部署到任意静态托管（GitHub Pages / Netlify / Vercel）即可。
+
+## 页面结构
+
+| # | 章节 | 内容 |
+|---|---|---|
+| 0 | Hero | 日月贝夜景视频、城市尽头是海、上岛看看、本地人带路 |
+| 1 | 珠海不只有海 | 日月贝 / 情侣路 / 拱北莲花路 三张媒体卡 |
+| 2 | 一条路串起整座城 | 55km 情侣路 + 白色骑行路线卡 |
+| 3 | 出门即海岛 | 船班、通关时长、绿道三条 UI 演示卡 |
+| 4 | 沿着海岸线读懂珠海 | 点阵地图 + 船票浮层 |
+| 5 | 从渔村到湾区 | 香洲老城 / 横琴 / 唐家湾 |
+| 6 | 把行程交给本地向导 | 紫色区块 + 行程生成器 + 视频卡 |
+| 7 | 100 种打开方式 | 30 个彩色磁贴、三行漂移 |
+| 8 | 湾区速度 海岛节奏 | 行程终端、天气卡、下一班船 |
+| 9 | 宣言 | 没有比珠海更适合慢下来的地方 |
+| 10 | 数据 | 55km / 146 岛 / 690km + 行程卡 + 浮动照片 |
+| 11 | 四季如春 | 夜桥全景 + 气候卡 |
+| 12 | 珠海把你照顾得很好 | 引文卡 + 5/40/59 分钟数据行 |
+| 13 | 三天够你把珠海走一遍 | 01 看海 / 02 上岛 / 03 吃海鲜 + CTA |
+| 14 | 页脚 | 城市 / 海岛 / 实用 / 关于 + 图片许可 |
+
+## 验证
+
+最近一次实测（1440×900 / 768×1024 / 375×812，Chromium）：
+
+| 项目 | 结果 |
+|---|---|
+| 控制台错误 | 0 |
+| 失败请求 | 0 |
+| 横向溢出 | 三档 `scrollWidth === clientWidth` |
+| 下拉面板 | 900×328，`aria-expanded` 同步，Esc 关闭并复位 |
+| 移动菜单 | 全屏覆盖、滚动锁定、手风琴 `data-state=open`、汉堡切 X |
+| 行程生成器 | 切换「两天 · 跳岛」输出 2 天并更新标签 |
+| 首屏视频 | readyState 4、自动播放、currentTime 递进 |
+| 数字计数 | 最终 55 / 146 / 690 |
+| 无障碍扫描 | axe 0 violations |
+| 站内锚点 | 16 / 16 可达 |
+
+证据文件：[verification.json](docs/evidence/verification.json)、[behavior-measurements.json](docs/evidence/behavior-measurements.json)、[components-observed.json](docs/evidence/components-observed.json)。设计与参考取证见 [DESIGN.md](DESIGN.md)，独立视觉评审记录（7.1 → 7.3 / 10）见 [visual-review.md](docs/evidence/visual-review.md)。
+
+## 目录
+
+```
+index.html              页面结构与文案
+src/styles.css          设计令牌、布局、动效、响应式
+src/main.js             导航、进场、画中画、锚点
+src/planner.js          行程生成器
+src/components/         五项源码复用
+assets/img|video|fonts|icons
+tools/serve.mjs         本地静态服务
+docs/screenshots/       README 用截图
+docs/evidence/          验证 JSON 与评审记录
+DESIGN.md               设计取证与实现说明
+CREDITS.md              摄影作者与许可
+assets-plan.json        素材计划与组件复用登记
+```
+
+## 素材与许可
+
+- **摄影**：Wikimedia Commons，CC BY-SA 3.0/4.0 或 CC0；作者与许可见 [CREDITS.md](CREDITS.md)。下载后仅做裁切、亮度/对比与色调调整。
+- **视频**：由上述照片本地合成，不含第三方影像素材。
+- **字体**：Noto Sans SC、Inter（SIL Open Font License 1.1）。
+- **图标**：Lucide（ISC）。
+- **代码**：本仓库未附开源许可证，默认保留所有权利；如需 MIT / Apache-2.0 可在仓库添加 `LICENSE`。
+- 本项目为设计练习，与 Shopify Inc. 无关联，不使用其商标与商业素材。
+
+## 已知限制
+
+- 首屏视频约 9 MB（本地合成，未做多码率自适应）；移动端建议按需替换为静态海报。
+- 城市数据（岛屿数量、海岸线、通关时间）取自公开资料，为展示用近似值。
+- 原文中的价格、船班为示意，出行前请以官方信息为准。
+- 自动化 A 模式证据台账未补齐到完整门禁；已完成的取证与实测以 `docs/evidence/` 与 `DESIGN.md` 为准。
+
+## English
+
+A single-page Zhuhai showcase that borrows Shopify's visual grammar — black canvas, oversized light-weight display type, white pill CTAs, 24px feature cards and scroll-driven motion — while replacing the commerce story with a coastal city story. Built with vanilla HTML/CSS/JS, no build step. Five open-source components are genuinely reused (Transitions.dev, shadcn/ui, React Bits). Photography is CC BY-SA/CC0 from Wikimedia Commons, credited in [CREDITS.md](CREDITS.md). Not affiliated with Shopify.

@@ -1,0 +1,98 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "viewport375": {
+    "heroTitle": {
+      "fontSize": "56px",
+      "lineHeight": "60.48px",
+      "letterSpacing": "-1.68px"
+    },
+    "menu": {
+      "opacity": "1",
+      "locked": true
+    },
+    "accordion": {
+      "state": "open",
+      "height": 192
+    },
+    "scrollWidth": 375
+  },
+  "measurements": {
+    "load": {
+      "video": {
+        "readyState": 4,
+        "paused": false,
+        "duration": 15.2,
+        "t0": 2.28,
+        "t1": 3.49,
+        "w": 1600,
+        "h": 900
+      },
+      "fonts": [
+        "Noto Sans SC 300",
+        "Noto Sans SC 400 600",
+        "Inter 300",
+        "Inter 400",
+        "Inter 500"
+      ],
+      "lcp": null
+    },
+    "scroll": {
+      "before": {
+        "cls": "nav",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgba(0, 0, 0, 0)"
+      },
+      "after": {
+        "cls": "nav is-scrolled",
+        "bg": "rgba(4, 6, 8, 0.78)",
+        "border": "rgba(255, 255, 255, 0.09)",
+        "backdrop": "saturate(1.5) blur(14px)"
+      },
+      "reveal": {
+        "cls": "h2 blur-text is-in",
+        "opacity": "0.987709",
+        "transform": "matrix(1, 0, 0, 1, 0, 0.319576)",
+        "transition": "opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      "scrollY": 400
+    },
+    "hover": {
+      "buttonBase": "rgb(255, 255, 255)",
+      "buttonHover": "rgb(230, 230, 230)",
+      "transformOnHover": "none",
+      "cardImageScale": "matrix(1.03, 0, 0, 1.03, 0, 0)",
+      "linkAfterOpacity": "1"
+    },
+    "pointer": {
+      "customCursor": "auto",
+      "pointerDrivenNodes": 0
+    },
+    "component": {
+      "dropdown": {
+        "open": "true",
+        "width": 640,
+        "height": 344,
+        "radius": "20px",
+        "transition": "opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility, left 0.35s cubic-bezier(0.34, 1.25, 0.64, 1), top 0.35s cubic-bezier(0.34, 1.25, 0.64, 1), width 0.35s cubic-bezier(0.34, 1.25, 0.64, 1), height 0.35s cubic-bezier(0.34, 1.25, 0.64, 1), border-radius 0.35s cubic-bezier(0.34, 1.25, 0.64, 1)",
+        "menuTransform": "none",
+        "menuFilter": "blur(0px)"
+      },
+      "expanded": "true",
+      "afterClose": {
+        "open": "false",
+        "hiddenPanels": 4
+      }
+    },
+    "navigation": {
+      "before": 1623,
+      "after": 7762,
+      "hash": "#stats",
+      "targetTop": 64,
+      "navScrolled": true
+    }
+  }
+}

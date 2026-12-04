@@ -1,0 +1,8 @@
+# working material (not part of the site)
+assets/media/
+ref/
+shots/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

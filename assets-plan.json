@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "project": "珠海城市展示",
+  "site": "zhuhai",
+  "entry": "index.html",
+  "reference": "https://www.shopify.com/",
+  "assets": {
+    "media_sources": "ref/media-sources.json",
+    "image_map": "ref/media-map.json",
+    "videos": [
+      { "file": "assets/video/hero-loop.webm", "method": "本地合成：两张实拍照片的缓慢推近与交叉淡入，Playwright 录制", "duration_s": 15.2, "size": "1600x900" },
+      { "file": "assets/video/pip-loop.webm", "method": "本地合成：三张实拍照片串联，Playwright 录制", "duration_s": 10.4, "size": "640x400" }
+    ],
+    "fonts": ["assets/fonts/noto-sans-sc-300.woff2", "assets/fonts/noto-sans-sc-400.woff2", "assets/fonts/inter-300.woff2", "assets/fonts/inter-400.woff2", "assets/fonts/inter-500.woff2", "assets/fonts/inter-600.woff2"],
+    "icons": "assets/icons/*.svg（Lucide ISC）"
+  },
+  "component_reuse": {
+    "version": 1,
+    "pages": [{ "id": "home", "entry": "index.html", "url": "http://127.0.0.1:4173/" }],
+    "components": [
+      {
+        "id": "nav-dropdown-morph",
+        "page": "home",
+        "kind": "component",
+        "source_url": "https://transitions.dev/transitions/dropdown-menu-morph/",
+        "source_component": "Dropdown menu morph",
+        "source_file": "ref/components/transitions-dropdown.html",
+        "license": "Transitions.dev 自定义条款：免费效果可用于站点组成，禁止重新打包为竞争库",
+        "version": "2026-12-04 读取 main 分支 index.html",
+        "target_file": "src/components/dropdown.js",
+        "usage": {
+          "file": "src/main.js",
+          "excerpt": "const dropdown = initDropdown({ nav, pop, triggers, panels });",
+          "retained_excerpt": "--morph-open-dur: 350ms;"
+        },
+        "evidence": { "file": "ref/components-observed.json", "pointer": "/nodes/1" }
+      },
+      {
+        "id": "mobile-accordion",
+        "page": "home",
+        "kind": "component",
+        "source_url": "https://ui.shadcn.com/docs/components/accordion",
+        "source_component": "Accordion",
+        "source_file": "ref/components/shadcn-accordion.tsx",
+        "license": "MIT",
+        "version": "2026-12-04 读取 shadcn-ui/ui main 分支",
+        "target_file": "src/components/accordion.js",
+        "usage": {
+          "file": "src/main.js",
+          "excerpt": "const accordion = mobileMenu ? initAccordion(mobileMenu) : null;",
+          "retained_excerpt": "accordion-trigger"
+        },
+        "evidence": { "file": "ref/components-observed.json", "pointer": "/nodes/9" }
+      },
+      {
+        "id": "countup",
+        "page": "home",
+        "kind": "interaction",
+        "source_url": "https://reactbits.dev/ts/text-animations/count-up",
+        "source_component": "CountUp",
+        "source_file": "ref/components/reactbits-countup.jsx",
+        "license": "MIT + Commons Clause（可用于网站组成，禁止单独倒卖组件库）",
+        "version": "2026-12-04 读取 DavidHDev/react-bits main 分支",
+        "target_file": "src/components/countup.js",
+        "usage": {
+          "file": "src/components/countup.js",
+          "excerpt": "countUp(el, { to, duration: Number(el.dataset.duration || 2) });",
+          "retained_excerpt": "cubicBezier(0.33, 1, 0.68, 1)"
+        },
+        "evidence": { "file": "ref/components-observed.json", "pointer": "/nodes/2" }
+      },
+      {
+        "id": "blur-text",
+        "page": "home",
+        "kind": "interaction",
+        "source_url": "https://reactbits.dev/text-animations/blur-text",
+        "source_component": "BlurText",
+        "source_file": "ref/components/reactbits-blurtext.jsx",
+        "license": "MIT + Commons Clause",
+        "version": "2026-12-04 读取 DavidHDev/react-bits main 分支",
+        "target_file": "src/components/blurtext.js",
+        "usage": {
+          "file": "src/main.js",
+          "excerpt": "initBlurText();",
+          "adaptation": {
+            "source_excerpt": "filter: blurTo(b * 0.2), opacity: 0.9, scale: 0.97",
+            "target_excerpt": "filter: blur(calc(var(--bt-blur, 5px) * .2)); transform: scale(.995)",
+            "reason": "原组件用 motion/react 生成三帧关键帧；本站为静态站点，改为 CSS 变量 + keyframes 表达同一段 blur→near-blur→sharp 过程"
+          }
+        },
+        "evidence": { "file": "ref/components-observed.json", "pointer": "/nodes/4" }
+      },
+      {
+        "id": "streaming-text",
+        "page": "home",
+        "kind": "interaction",
+        "source_url": "https://transitions.dev/transitions/streaming-text/",
+        "source_component": "Streaming text",
+        "source_file": "ref/components/transitions-streaming-text.html",
+        "license": "Transitions.dev 自定义条款：免费效果可用于站点组成，禁止重新打包为竞争库",
+        "version": "2026-12-04 读取 main 分支 index.html",
+        "target_file": "src/components/streamtext.js",
+        "usage": {
+          "file": "src/planner.js",
+          "excerpt": "cancel = streamText(span, `${line.title} · ${line.text}`, {",
+          "retained_excerpt": ".t-stream-w.is-in"
+        },
+        "evidence": { "file": "ref/components-observed.json", "pointer": "/nodes/5" }
+      }
+    ]
+  }
+}

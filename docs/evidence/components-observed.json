@@ -1,0 +1,296 @@
+{
+  "captured_at": "2026-12-04T13:02:36.926Z",
+  "viewport": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 375,
+      "height": 812
+    }
+  ],
+  "url": "http://127.0.0.1:4173/",
+  "nodes": [
+    {
+      "id": "dropdown-trigger",
+      "component": "nav-dropdown-morph",
+      "selector": "[data-menu-trigger=\"city\"]",
+      "tag": "BUTTON",
+      "text": "城市",
+      "rect": {
+        "x": 252,
+        "y": 18,
+        "w": 76,
+        "h": 36
+      },
+      "style": {
+        "display": "inline-flex",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "999px",
+        "fontSize": "15px",
+        "fontWeight": "300",
+        "transition": "background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1)",
+        "opacity": "1"
+      },
+      "attrs": {
+        "aria-expanded": "false",
+        "data-open": null,
+        "data-state": null
+      }
+    },
+    {
+      "id": "dropdown-panel-open",
+      "component": "nav-dropdown-morph",
+      "selector": "#nav-pop",
+      "tag": "DIV",
+      "text": "城市 城市概览 一座城与一片海 情侣路 55 公里滨海线 横琴 金融岛与口岸 香洲老城 早茶与骑楼 本月推荐 十一月到二月，是珠海最舒服的季节。海风凉，天色透。",
+      "rect": {
+        "x": 18,
+        "y": 60,
+        "w": 760,
+        "h": 352
+      },
+      "style": {
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(16, 18, 20)",
+        "borderRadius": "20px",
+        "fontSize": "16px",
+        "fontWeight": "300",
+        "transition": "opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility, left 0.35s cubic-bezier(0.34, 1.25, 0.64, 1), top 0.35s cubic-bezier(0.34, 1.25, 0.64, 1), width 0.35s cubic-bezier(0.34, 1.25, 0.64, 1), height 0.35s cubic-bezie",
+        "opacity": "1"
+      },
+      "attrs": {
+        "aria-expanded": null,
+        "data-open": "true",
+        "data-state": null
+      }
+    },
+    {
+      "id": "countup-55",
+      "component": "countup",
+      "selector": "[data-countup][data-to=\"55\"]",
+      "tag": "SPAN",
+      "text": "54",
+      "rect": {
+        "x": 90,
+        "y": 8268,
+        "w": 77,
+        "h": 70
+      },
+      "style": {
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "fontSize": "63.36px",
+        "fontWeight": "300",
+        "transition": "all",
+        "opacity": "1"
+      },
+      "attrs": {
+        "aria-expanded": null,
+        "data-open": null,
+        "data-state": null
+      }
+    },
+    {
+      "id": "countup-146",
+      "component": "countup",
+      "selector": "[data-countup][data-to=\"146\"]",
+      "tag": "SPAN",
+      "text": "145",
+      "rect": {
+        "x": 229,
+        "y": 8268,
+        "w": 102,
+        "h": 70
+      },
+      "style": {
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "fontSize": "63.36px",
+        "fontWeight": "300",
+        "transition": "all",
+        "opacity": "1"
+      },
+      "attrs": {
+        "aria-expanded": null,
+        "data-open": null,
+        "data-state": null
+      }
+    },
+    {
+      "id": "blurtext-heading",
+      "component": "blurtext",
+      "selector": ".section--lead .blur-text",
+      "tag": "H2",
+      "text": "珠海不只有海 还有山、岛和慢下来的时间",
+      "rect": {
+        "x": 90,
+        "y": 1028,
+        "w": 1260,
+        "h": 128
+      },
+      "style": {
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "fontSize": "56px",
+        "fontWeight": "300",
+        "transition": "opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)",
+        "opacity": "1"
+      },
+      "attrs": {
+        "aria-expanded": null,
+        "data-open": null,
+        "data-state": null
+      }
+    },
+    {
+      "id": "stream-output",
+      "component": "streaming-text",
+      "selector": "[data-plan-output]",
+      "tag": "DIV",
+      "text": "D1情侣路 · 香炉湾看日出 06:12 → 珠海渔女 → 野狸岛日月贝 → 晚上在香洲吃海鲜 D2东澳岛 · 香洲港 10:00 船 → 南沙湾 → 大竹湾徒",
+      "rect": {
+        "x": 138,
+        "y": 5248,
+        "w": 655,
+        "h": 150
+      },
+      "style": {
+        "display": "block",
+        "color": "rgba(255, 255, 255, 0.8)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "fontSize": "14px",
+        "fontWeight": "300",
+        "transition": "all",
+        "opacity": "1"
+      },
+      "attrs": {
+        "aria-expanded": null,
+        "data-open": null,
+        "data-state": null
+      }
+    },
+    {
+      "id": "stream-word",
+      "component": "streaming-text",
+      "selector": "[data-plan-output] .t-stream-w.is-in",
+      "tag": "SPAN",
+      "text": "情侣",
+      "rect": {
+        "x": 162,
+        "y": 5250,
+        "w": 28,
+        "h": 20
+      },
+      "style": {
+        "display": "inline",
+        "color": "rgba(255, 255, 255, 0.55)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "fontSize": "14px",
+        "fontWeight": "300",
+        "transition": "opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s cubic-bezier(0.22, 1, 0.36, 1)",
+        "opacity": "1"
+      },
+      "attrs": {
+        "aria-expanded": null,
+        "data-open": null,
+        "data-state": null
+      }
+    },
+    {
+      "id": "stream-output-island",
+      "component": "streaming-text",
+      "selector": "[data-plan-output]",
+      "tag": "DIV",
+      "text": "D1东澳岛 · 香洲港 10:00 船 → 南沙湾 → 岛上看星星，住一晚 D2外伶仃岛 · 08:40 船 → 石景山环岛步道 → 16:30 返程，船上补觉",
+      "rect": {
+        "x": 138,
+        "y": 5248,
+        "w": 655,
+        "h": 150
+      },
+      "style": {
+        "display": "block",
+        "color": "rgba(255, 255, 255, 0.8)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "fontSize": "14px",
+        "fontWeight": "300",
+        "transition": "all",
+        "opacity": "1"
+      },
+      "attrs": {
+        "aria-expanded": null,
+        "data-open": null,
+        "data-state": null
+      }
+    },
+    {
+      "id": "accordion-trigger",
+      "component": "accordion",
+      "selector": "[aria-controls=\"m-islands\"]",
+      "tag": "BUTTON",
+      "text": "海岛",
+      "rect": {
+        "x": 23,
+        "y": 167,
+        "w": 328,
+        "h": 69
+      },
+      "style": {
+        "display": "flex",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "transition": "all",
+        "opacity": "1"
+      },
+      "attrs": {
+        "aria-expanded": "false",
+        "data-open": null,
+        "data-state": null
+      }
+    },
+    {
+      "id": "accordion-panel-open",
+      "component": "accordion",
+      "selector": "#m-islands",
+      "tag": "DIV",
+      "text": "东澳岛 外伶仃岛 桂山岛 跳岛航线",
+      "rect": {
+        "x": 23,
+        "y": 236,
+        "w": 328,
+        "h": 190
+      },
+      "style": {
+        "display": "grid",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "fontSize": "16px",
+        "fontWeight": "300",
+        "transition": "grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1)",
+        "opacity": "1"
+      },
+      "attrs": {
+        "aria-expanded": null,
+        "data-open": null,
+        "data-state": "open"
+      }
+    }
+  ]
+}
