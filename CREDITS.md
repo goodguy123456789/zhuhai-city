@@ -36,7 +36,7 @@
 | Card swap / 照片卡组 | [LeiBox](https://leibox.pantoria.cn) 组件包（`card-swap`） | 上游未附许可；LeiBox 目录标记该源码包可再分发，站内演示照片已替换为本站摄影 |
 | Thinking orb / 粒子球 | [LeiBox](https://leibox.pantoria.cn) · dissolve-ui@0.0.6 ThinkingOrb | MIT License · Copyright (c) 2026 Rayan Selmi |
 | Sailing TOC / 帆船目录 | [LeiBox](https://leibox.pantoria.cn) 组件包（`sailing-toc`）· 设计 Emir Ayaz | 上游未附独立许可；LeiBox 目录标记可再分发，本站保留设计署名 |
-| Distortion waves / 日与夜 | [LeiBox](https://leibox.pantoria.cn) · distortion-waves@0.1.0 | MIT License · Copyright (c) 2026 Jakub Antalik |
+| Distortion waves / 日与夜 · 过桥 · 换页 | [LeiBox](https://leibox.pantoria.cn) · distortion-waves@0.1.0 | MIT License · Copyright (c) 2026 Jakub Antalik |
 
 ## 音效
 

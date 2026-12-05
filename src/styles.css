@@ -901,6 +901,16 @@ section[id], .climate[id], #opera, #oldtown, #hengqin { scroll-margin-top: 72px;
   .sail-links a { transition: none; }
 }
 
+
+/* ---------- 全屏换页水波（全效版） ---------- */
+.page-wave {
+  position: fixed; inset: 0; z-index: 300; overflow: hidden;
+  background: #040807; opacity: 0; pointer-events: none;
+  transition: opacity .18s var(--ease-out);
+}
+.page-wave.is-in { opacity: 1; pointer-events: auto; }
+.page-wave[hidden] { display: none; }
+
 /* ---------- pip video ---------- */
 .pip {
   position: fixed; right: 24px; bottom: 24px; z-index: 80; width: 212px;

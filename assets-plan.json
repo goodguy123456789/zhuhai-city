@@ -202,6 +202,17 @@
       "mount": "src/components/leibox-mounts.js → initBridgeWave",
       "placement": "全效版 max.html 的「一小时生活圈」过桥卡",
       "interaction": "「过桥 / 回珠海」切换珠海横琴与香港维港；复用 mountWaveCard"
+    },
+    {
+      "id": "page-wave-transition",
+      "page": "max",
+      "component": "Distortion waves (full-screen page transition)",
+      "source": "LeiBox — distortion-waves@0.1.0, design/code by Jakub Antalik",
+      "license": "MIT License · Copyright (c) 2026 Jakub Antalik",
+      "target": "src/page-wave.js (lazy loaded)",
+      "mount": "src/main.js → dynamic import when body[data-page-transition]",
+      "placement": "全效版页脚版本链接",
+      "interaction": "整屏水波覆盖 → 目的地卡片 → onFinish 跳转；Esc 取消；3.4s 兜底"
     }
   ]
 }

@@ -30,7 +30,7 @@
 |---|---|---|
 | 经典版 | `index.html` | 顶部导航 + 下拉菜单，页面结构与 Shopify 参考一致 |
 | 帆船版 | `sail.html` | 经典版 + 左侧帆船目录：虚线航路随滚动弯曲，小船跟着章节航行，点击文字跳转 |
-| 全效版 | `max.html` | 经典版 + 帆船目录 + 「日与夜」「过桥」两次 WebGL 液体波纹转场 |
+| 全效版 | `max.html` | 经典版 + 帆船目录 + 「日与夜」「过桥」两次波纹 + 版本链接整屏水波换页 |
 
 三版共享同一套内容、样式和脚本；`sail.html` 与 `max.html` 分别由 `tools/build/make-sail.mjs`、`make-max.mjs` 从 `index.html` 生成，页脚可以在三版之间切换。改完 `index.html` 后重新生成：
 
@@ -50,6 +50,7 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 | 全效版 · 日与夜波纹（LeiBox） | ![日与夜](docs/screenshots/daynight.jpg) |
 | 大湾区连接 | ![大湾区](docs/screenshots/gba.jpg) |
 | 全效版 · 过桥波纹 | ![过桥](docs/screenshots/bridge.jpg) |
+| 全效版 · 整屏换页水波 | ![换页](docs/screenshots/page-wave.jpg) |
 | 带海声的短片 | ![海声](docs/screenshots/audio.jpg) |
 | 数据与行程卡 | ![数据](docs/screenshots/stats.jpg) |
 
@@ -70,6 +71,7 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 - **可玩的行程生成器**：三天看海 / 两天跳岛 / 三天美食，切换后重新生成路线并流式输出。
 - **LeiBox 互动组件**：海岛照片卡组（拖动 / 点击 / 键盘切换）、向导粒子球（idle → thinking → done）、日与夜 / 过桥两次 WebGL 波纹转场，以及帆船版/全效版左侧随滚动航行的目录。
 - **带海声的短片**：短片右下角可开关海声，播放/暂停/静音与短片同步；音频为 CC0 录音。
+- **整屏水波换页**：全效版点页脚的「经典版 / 帆船版」时，全屏水波扫过、显示目的地再跳转；Esc 可取消。
 - **大湾区板块**：40 min 香港、24 h 澳门、60 min 深圳、30 min 江门，附横琴口岸与澳门轻轨横琴线说明。
 - **三档响应式**：1440 / 768 / 375 实测无横向滚动；移动端全屏菜单、手风琴、汉堡切 X。
 - **无障碍**：axe 扫描 0 项违规，标题标点规范，键盘可达、Esc 关闭浮层、焦点返回。
@@ -156,6 +158,7 @@ node tools/serve.mjs
 | 海声 | 点击短片播放：`audio.paused=false`、`muted=false`、音量按钮 `aria-pressed=true`；关闭后暂停 |
 | 大湾区 | 四个连接与说明在三版均渲染；1440 两列、560 以下单列 |
 | 过桥波纹 | 点「过桥」→ 香港、按钮「回珠海」；再点返回珠海 |
+| 换页水波 | 全效版点「帆船版」→ 全屏水波覆盖 375/1440、显示目的地、自动跳转；Esc 取消后留在原页并解锁滚动 |
 
 证据文件：[verification.json](docs/evidence/verification.json)、[behavior-measurements.json](docs/evidence/behavior-measurements.json)、[components-observed.json](docs/evidence/components-observed.json)。设计与参考取证见 [DESIGN.md](DESIGN.md)，独立视觉评审记录（7.1 → 7.3 / 10）见 [visual-review.md](docs/evidence/visual-review.md)。
 

@@ -8,7 +8,7 @@ const daynight = await readFile('./daynight-section.html', 'utf8');
 const bridge = await readFile('./bridge-section.html', 'utf8');
 let html = source;
 
-html = html.replace('<body>', '<body class="sail-mode">');
+html = html.replace('<body>', '<body class="sail-mode" data-page-transition>');
 
 html = html.replace(
   '<a class="skip" href="#main">跳到主要内容</a>',

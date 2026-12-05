@@ -93,6 +93,9 @@ initIslandDeck();
 initGuideOrb();
 initDayNight();
 initBridgeWave();
+if (document.body.hasAttribute('data-page-transition')) {
+  import('./page-wave.js').then(({ initPageWave }) => initPageWave());
+}
 
 /* ---------- tiles: keep the mask on an inner icon so the tile gradient survives ---------- */
 $$('.tile[data-icon]').forEach((tile) => {
