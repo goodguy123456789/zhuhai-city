@@ -35,6 +35,12 @@
 | album-meixi.jpg | 20260114 Meixi Shipaifang (141248).jpg | Yumeto | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:20260114_Meixi_Shipaifang_(141248).jpg) |
 | album-chimelong.jpg | 11145-Ocean-Kingdom.jpg | 见来源页 | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:11145-Ocean-Kingdom.jpg) |
 
+## 自建与重制
+
+- 机位地图：自绘 SVG 示意图。
+- 邮票、悬挂相框、撕边便签：自建 HTML/CSS；邮票画面由站内已署名实拍照片（日月贝、渔女、港珠澳大桥）与本地排版生成，不使用第三方插画。
+- 原片 / 海报对比中的海报：由 `album-xianglu.jpg` 本地调色、排版生成。
+
 ## 交互组件
 
 | 组件 | 来源 | 许可 |

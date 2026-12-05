@@ -22,6 +22,7 @@ const SECTIONS = [
   ['#plan', '行程'],
   ['#album', '相册'],
   ['#notes', '笔记'],
+  ['#keepsakes', '纪念'],
 ];
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));

@@ -9,6 +9,8 @@ const entries = [
   ['../../src/components/leibox/card-swap/CardSwap.ts', '../../src/vendor/leibox/card-swap.js'],
   ['../../src/components/leibox/thinking-orb/ThinkingOrb.ts', '../../src/vendor/leibox/thinking-orb.js'],
   ['../../src/components/leibox/distortion-waves/DistortionWaves.ts', '../../src/vendor/leibox/distortion-waves.js'],
+  ['../../src/components/leibox/image-accordion/ImageAccordion.ts', '../../src/vendor/leibox/image-accordion.js'],
+  ['../../src/components/leibox/image-compare/ImageCompare.ts', '../../src/vendor/leibox/image-compare.js'],
 ];
 
 for (const [entry, outfile] of entries) {

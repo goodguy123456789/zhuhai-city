@@ -10,6 +10,8 @@
 import { mount as mountCardSwap } from '../vendor/leibox/card-swap.js';
 import { mount as mountThinkingOrb } from '../vendor/leibox/thinking-orb.js';
 import { mount as mountDistortionWaves } from '../vendor/leibox/distortion-waves.js';
+import { mount as mountImageAccordion } from '../vendor/leibox/image-accordion.js';
+import { mount as mountImageCompare } from '../vendor/leibox/image-compare.js';
 
 const ISLANDS = [
   { title: '东澳岛', meta: '船程 40 分钟 · 南沙湾', src: 'assets/img/card-island.jpg' },
@@ -197,4 +199,62 @@ export function initBridgeWave(root = document) {
   const host = root.querySelector('[data-bridgewave]');
   if (!host) return null;
   return mountWaveCard(host, root.querySelector('[data-bridge-state]'), BRIDGE);
+}
+
+
+export function initCoastAccordion(root = document) {
+  const host = root.querySelector('[data-accordion-stage]');
+  if (!host) return null;
+  let component;
+  try {
+    component = mountImageAccordion(host, {
+      images: [
+        { name: '香炉湾', src: 'assets/img/album-xianglu.jpg' },
+        { name: '渔女', src: 'assets/img/album-fisher.jpg' },
+        { name: '日月贝', src: 'assets/img/card-opera.jpg' },
+        { name: '东澳岛', src: 'assets/img/card-island.jpg' },
+      ],
+    });
+  } catch (error) {
+    console.warn('coast accordion unavailable', error);
+    host.remove();
+    return null;
+  }
+  const style = document.createElement('style');
+  style.textContent = `
+    .acc-scene { background: transparent !important; min-height: 0 !important; padding: 0 !important; }
+    .acc { width: 100% !important; max-width: 760px !important; height: 360px !important; border-radius: 16px !important; }
+    .acc-cell img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+  `;
+  component.root.append(style);
+  return component;
+}
+
+export function initPosterCompare(root = document) {
+  const host = root.querySelector('[data-compare-stage]');
+  if (!host) return null;
+  let component;
+  try {
+    component = mountImageCompare(host, {
+      beforeSrc: 'assets/img/album-xianglu.jpg',
+      afterSrc: 'assets/img/poster-xianglu.jpg',
+      labels: true,
+      corner: 16,
+    });
+  } catch (error) {
+    console.warn('poster compare unavailable', error);
+    host.remove();
+    return null;
+  }
+  const style = document.createElement('style');
+  style.textContent = `
+    .cmp-scene { background: transparent !important; min-height: 0 !important; padding: 0 !important; }
+    .cmp { width: 100% !important; max-width: 460px !important; height: 460px !important; border-radius: 16px !important; }
+    .cmp-img { object-fit: cover !important; }
+  `;
+  component.root.append(style);
+  const tags = component.root.querySelectorAll('.cmp-tag');
+  if (tags[0]) tags[0].textContent = '原片';
+  if (tags[1]) tags[1].textContent = '海报';
+  return component;
 }

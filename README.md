@@ -54,6 +54,10 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 | 带海声的短片 | ![海声](docs/screenshots/audio.jpg) |
 | 珠海相册 + 灯箱 | ![相册](docs/screenshots/album.jpg) |
 | 小红书笔记墙 | ![笔记](docs/screenshots/notes.jpg) |
+| 机位地图 | ![地图](docs/screenshots/map.jpg) |
+| 全效版 · 纪念品 | ![纪念品](docs/screenshots/keepsakes.jpg) |
+| 四段海岸线 | ![手风琴](docs/screenshots/accordion.jpg) |
+| 原片 / 海报 | ![对比](docs/screenshots/compare.jpg) |
 | 数据与行程卡 | ![数据](docs/screenshots/stats.jpg) |
 
 | 移动端 | 移动端菜单 | 完整长图 |
@@ -77,6 +81,8 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 - **大湾区板块**：40 min 香港、24 h 澳门、60 min 深圳、30 min 江门，附横琴口岸与澳门轻轨横琴线说明。
 - **珠海相册**：8 张公开授权实拍，瀑布流 + 灯箱（← → 切换、Esc 关闭），每张附机位与时间。
 - **小红书笔记**：4 篇公开笔记的转述与整理，附原笔记链接；配图使用站内实拍，不转载笔记图片。
+- **机位地图**：8 个坐标点，点圆点或按 Tab 选中后 Enter，直接打开对应照片。
+- **全效版「把珠海带走」**：3 张自制的珠海邮票、5 个悬挂相框、3 张撕边旅行便签；全部用站内实拍与本地排版生成。
 - **三档响应式**：1440 / 768 / 375 实测无横向滚动；移动端全屏菜单、手风琴、汉堡切 X。
 - **无障碍**：axe 扫描 0 项违规，标题标点规范，键盘可达、Esc 关闭浮层、焦点返回。
 
@@ -88,6 +94,8 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 |---|---|---|---|
 | Card swap / 照片卡组 | 海岛章节「挑一座岛」 | 拖动、点击、Enter 切换；悬停暂停自动轮播 | LeiBox 源码包，上游未附许可；目录标记可再分发，已替换演示照片 |
 | Sailing TOC / 帆船目录 | `sail.html`、`max.html` 左侧 | 船随滚动航行、倾斜、尾迹；点击章节跳转；≥1280 显示 | LeiBox 源码包；设计 Emir Ayaz，许可证未单独提供 |
+| Image accordion / 四段海岸线 | 相册章节 | MIT · © 2026 Lorenzo Cabra；悬停/点按展开四张照片 |
+| Image compare / 原片与海报 | 相册章节 | MIT · © 2026 Lorenzo Cabra；拖动分隔线，同构图对比 |
 | Distortion waves / 日与夜 + 过桥 | `max.html` 的「日与夜」与「过桥」两处 | 按「入夜 / 过桥」触发 WebGL2 液体波纹切换照片；再按返回 | MIT · © 2026 Jakub Antalik（distortion-waves@0.1.0） |
 | Thinking orb / 粒子球 | 向导卡头像 | idle → thinking（流式生成时）→ done（绿色对勾） | MIT · © 2026 Rayan Selmi（dissolve-ui@0.0.6） |
 
@@ -165,6 +173,10 @@ node tools/serve.mjs
 | 换页水波 | 全效版点「帆船版」→ 全屏水波覆盖 375/1440、显示目的地、自动跳转；Esc 取消后留在原页并解锁滚动 |
 | 相册灯箱 | 8 张照片；点击打开、→ 切到下一张、Esc 关闭并解锁、焦点回到缩略图；375 两列 |
 | 笔记墙 | 4 张笔记卡；外链 `target=_blank rel=noopener`；桌面四列、1024 两列、560 单列 |
+| 机位地图 | 8 个 pin；点击/键盘都能打开灯箱；与相册顺序一一对应 |
+| 四段海岸线 | image-accordion 四张照片；悬停/点按展开，键盘可操作 |
+| 同构图对比 | image-compare 拖动分隔线；原片与海报同构图 |
+| 纪念品 | 3 张邮票、5 个相框、3 张便签；仅全效版，375 宽无横向滚动 |
 
 证据文件：[verification.json](docs/evidence/verification.json)、[behavior-measurements.json](docs/evidence/behavior-measurements.json)、[components-observed.json](docs/evidence/components-observed.json)。设计与参考取证见 [DESIGN.md](DESIGN.md)，独立视觉评审记录（7.1 → 7.3 / 10）见 [visual-review.md](docs/evidence/visual-review.md)。
 
@@ -191,6 +203,12 @@ DESIGN.md               设计取证与实现说明
 CREDITS.md              摄影作者与许可
 assets-plan.json        素材计划与组件复用登记
 ```
+
+## 组件与自建说明
+
+- `image-accordion`、`image-compare` 使用 LeiBox 的 MIT 源码（Lorenzo Cabra），已按站点深色主题覆写阴影样式。
+- 邮票、悬挂相框、撕边便签为自建实现：原 LeiBox 组件（perforated-stamp-cards / hanging-art-gallery / crumpled-paper）不可再分发或未附独立许可，未复制其源码与插画；邮票画面由站内实拍 + 本地排版生成。
+- 机位地图为自绘 SVG 示意图，不追求地理精确。
 
 ## 内容来源
 

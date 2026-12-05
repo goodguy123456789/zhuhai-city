@@ -213,6 +213,43 @@
       "mount": "src/main.js → dynamic import when body[data-page-transition]",
       "placement": "全效版页脚版本链接",
       "interaction": "整屏水波覆盖 → 目的地卡片 → onFinish 跳转；Esc 取消；3.4s 兜底"
+    },
+    {
+      "id": "image-accordion",
+      "page": "all",
+      "component": "Image accordion",
+      "source": "LeiBox — image-accordion, MIT © 2026 Lorenzo Cabra",
+      "license": "MIT",
+      "target": "src/vendor/leibox/image-accordion.js",
+      "mount": "initCoastAccordion",
+      "placement": "相册章节「四段海岸线」"
+    },
+    {
+      "id": "image-compare",
+      "page": "all",
+      "component": "Image compare",
+      "source": "LeiBox — image-compare, MIT © 2026 Lorenzo Cabra",
+      "license": "MIT",
+      "target": "src/vendor/leibox/image-compare.js",
+      "mount": "initPosterCompare",
+      "placement": "相册章节「原片 / 海报」"
+    },
+    {
+      "id": "spot-map",
+      "page": "all",
+      "component": "Custom SVG photo-spot map",
+      "source": "Original",
+      "license": "Original",
+      "mount": "initSpotMap",
+      "placement": "相册章节机位地图"
+    },
+    {
+      "id": "keepsakes",
+      "page": "max",
+      "component": "Custom stamps / hanging frames / paper notes",
+      "source": "Original (photos credited)",
+      "license": "Original",
+      "placement": "max.html #keepsakes"
     }
   ]
 }

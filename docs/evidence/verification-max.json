@@ -6,79 +6,79 @@
         "title": "珠海 · 城市尽头是海｜百岛之城城市展示",
         "scrollWidth": 1440,
         "clientWidth": 1440,
-        "scrollHeight": 15799,
+        "scrollHeight": 18518,
         "overflow": [
           {
             "tag": "DIV",
             "cls": "tiles__track",
-            "right": 2063,
-            "left": -1
+            "right": 2064,
+            "left": 0
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--5",
-            "right": 1543,
-            "left": 1455
+            "right": 1544,
+            "left": 1456
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 1516,
-            "left": 1482
+            "right": 1517,
+            "left": 1483
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--6",
-            "right": 1647,
-            "left": 1559
+            "right": 1648,
+            "left": 1560
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 1620,
-            "left": 1586
+            "right": 1621,
+            "left": 1587
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--7",
-            "right": 1751,
-            "left": 1663
+            "right": 1752,
+            "left": 1664
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 1724,
-            "left": 1690
+            "right": 1725,
+            "left": 1691
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--8",
-            "right": 1855,
-            "left": 1767
+            "right": 1856,
+            "left": 1768
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 1828,
-            "left": 1794
+            "right": 1829,
+            "left": 1795
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--9",
-            "right": 1959,
-            "left": 1871
+            "right": 1960,
+            "left": 1872
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 1932,
-            "left": 1898
+            "right": 1933,
+            "left": 1899
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--10",
-            "right": 2063,
-            "left": 1975
+            "right": 2064,
+            "left": 1976
           }
         ],
         "brokenImages": [
@@ -145,12 +145,12 @@
           {
             "src": "http://127.0.0.1:4173/assets/img/album-xianglu.jpg",
             "ok": false,
-            "w": 0
+            "w": 1400
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/album-fisher.jpg",
             "ok": false,
-            "w": 0
+            "w": 1000
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/card-opera.jpg",
@@ -185,7 +185,7 @@
           {
             "src": "http://127.0.0.1:4173/assets/img/album-xianglu.jpg",
             "ok": false,
-            "w": 0
+            "w": 1400
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/card-island.jpg",
@@ -199,6 +199,46 @@
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/album-fisher.jpg",
+            "ok": false,
+            "w": 1000
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/stamp-opera.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/stamp-fisher.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/stamp-bridge.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/album-xianglu.jpg",
+            "ok": false,
+            "w": 1400
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/album-fisher.jpg",
+            "ok": false,
+            "w": 1000
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-opera.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-island.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/album-meixi.jpg",
             "ok": false,
             "w": 0
           },
@@ -239,7 +279,8 @@
           "珠海把你 / 照顾得很好",
           "三天 / 够你把珠海走一遍",
           "珠海相册 / 八个值得早起的机位",
-          "小红书上的珠海 / 四篇笔记里的小经验"
+          "小红书上的珠海 / 四篇笔记里的小经验",
+          "纪念品 / 邮票、相框和几张便签"
         ]
       },
       "shots": [
@@ -322,6 +363,14 @@
         {
           "y": 15390,
           "file": "shots\\desktop-19.png"
+        },
+        {
+          "y": 16200,
+          "file": "shots\\desktop-20.png"
+        },
+        {
+          "y": 17010,
+          "file": "shots\\desktop-21.png"
         }
       ],
       "interactions": {
@@ -343,7 +392,7 @@
         "title": "珠海 · 城市尽头是海｜百岛之城城市展示",
         "scrollWidth": 768,
         "clientWidth": 768,
-        "scrollHeight": 23144,
+        "scrollHeight": 26476,
         "overflow": [
           {
             "tag": "DIV",
@@ -360,62 +409,62 @@
           {
             "tag": "DIV",
             "cls": "tiles__track",
-            "right": 2057,
-            "left": -7
+            "right": 2019,
+            "left": -45
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--1",
-            "right": 81,
-            "left": -7
+            "right": 43,
+            "left": -45
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 16,
+            "left": -18
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--8",
-            "right": 809,
-            "left": 721
-          },
-          {
-            "tag": "SPAN",
-            "cls": "",
-            "right": 782,
-            "left": 748
+            "right": 771,
+            "left": 683
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--9",
-            "right": 913,
-            "left": 825
+            "right": 875,
+            "left": 787
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 886,
-            "left": 852
+            "right": 848,
+            "left": 814
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--10",
-            "right": 1017,
-            "left": 929
+            "right": 979,
+            "left": 891
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 990,
-            "left": 956
+            "right": 952,
+            "left": 918
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--1",
-            "right": 1121,
-            "left": 1033
+            "right": 1083,
+            "left": 995
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 1094,
-            "left": 1060
+            "right": 1056,
+            "left": 1022
           }
         ],
         "brokenImages": [
@@ -497,12 +546,12 @@
           {
             "src": "http://127.0.0.1:4173/assets/img/album-xianglu.jpg",
             "ok": false,
-            "w": 0
+            "w": 1400
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/album-fisher.jpg",
             "ok": false,
-            "w": 0
+            "w": 1000
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/card-opera.jpg",
@@ -537,7 +586,7 @@
           {
             "src": "http://127.0.0.1:4173/assets/img/album-xianglu.jpg",
             "ok": false,
-            "w": 0
+            "w": 1400
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/card-island.jpg",
@@ -551,6 +600,46 @@
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/album-fisher.jpg",
+            "ok": false,
+            "w": 1000
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/stamp-opera.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/stamp-fisher.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/stamp-bridge.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/album-xianglu.jpg",
+            "ok": false,
+            "w": 1400
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/album-fisher.jpg",
+            "ok": false,
+            "w": 1000
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-opera.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-island.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/album-meixi.jpg",
             "ok": false,
             "w": 0
           },
@@ -591,7 +680,8 @@
           "珠海把你 / 照顾得很好",
           "三天 / 够你把珠海走一遍",
           "珠海相册 / 八个值得早起的机位",
-          "小红书上的珠海 / 四篇笔记里的小经验"
+          "小红书上的珠海 / 四篇笔记里的小经验",
+          "纪念品 / 邮票、相框和几张便签"
         ]
       },
       "shots": [
@@ -701,7 +791,7 @@
         "title": "珠海 · 城市尽头是海｜百岛之城城市展示",
         "scrollWidth": 375,
         "clientWidth": 375,
-        "scrollHeight": 22242,
+        "scrollHeight": 25582,
         "overflow": [
           {
             "tag": "DIV",
@@ -736,44 +826,44 @@
           {
             "tag": "DIV",
             "cls": "tiles__track",
-            "right": 1996,
-            "left": -68
+            "right": 1997,
+            "left": -67
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--1",
-            "right": 20,
-            "left": -68
+            "right": 21,
+            "left": -67
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": -7,
-            "left": -41
+            "right": -6,
+            "left": -40
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--5",
-            "right": 436,
-            "left": 348
+            "right": 437,
+            "left": 349
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 409,
-            "left": 375
+            "right": 410,
+            "left": 376
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--6",
-            "right": 540,
-            "left": 452
+            "right": 541,
+            "left": 453
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 513,
-            "left": 479
+            "right": 514,
+            "left": 480
           }
         ],
         "brokenImages": [
@@ -845,12 +935,12 @@
           {
             "src": "http://127.0.0.1:4173/assets/img/album-xianglu.jpg",
             "ok": false,
-            "w": 0
+            "w": 1400
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/album-fisher.jpg",
             "ok": false,
-            "w": 0
+            "w": 1000
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/card-opera.jpg",
@@ -885,7 +975,7 @@
           {
             "src": "http://127.0.0.1:4173/assets/img/album-xianglu.jpg",
             "ok": false,
-            "w": 0
+            "w": 1400
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/card-island.jpg",
@@ -899,6 +989,46 @@
           },
           {
             "src": "http://127.0.0.1:4173/assets/img/album-fisher.jpg",
+            "ok": false,
+            "w": 1000
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/stamp-opera.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/stamp-fisher.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/stamp-bridge.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/album-xianglu.jpg",
+            "ok": false,
+            "w": 1400
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/album-fisher.jpg",
+            "ok": false,
+            "w": 1000
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-opera.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-island.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/album-meixi.jpg",
             "ok": false,
             "w": 0
           },
@@ -939,7 +1069,8 @@
           "珠海把你 / 照顾得很好",
           "三天 / 够你把珠海走一遍",
           "珠海相册 / 八个值得早起的机位",
-          "小红书上的珠海 / 四篇笔记里的小经验"
+          "小红书上的珠海 / 四篇笔记里的小经验",
+          "纪念品 / 邮票、相框和几张便签"
         ]
       },
       "shots": [

@@ -76,3 +76,21 @@ export function initAlbum() {
 
   return { openAt, close };
 }
+
+
+/** Wire the schematic photo-spot map to the album lightbox. */
+export function initSpotMap(album, root = document) {
+  const pins = [...root.querySelectorAll('[data-pin]')];
+  if (!pins.length || !album) return null;
+  pins.forEach((pin) => {
+    const index = Number(pin.dataset.pin);
+    const open = () => album.openAt(index);
+    pin.addEventListener('click', open);
+    pin.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      open();
+    });
+  });
+  return pins.length;
+}

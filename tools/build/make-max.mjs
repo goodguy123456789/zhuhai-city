@@ -6,9 +6,11 @@ import { readFile, writeFile } from 'node:fs/promises';
 const source = await readFile('../../index.html', 'utf8');
 const daynight = await readFile('./daynight-section.html', 'utf8');
 const bridge = await readFile('./bridge-section.html', 'utf8');
+const keepsakes = await readFile('./keepsakes-section.html', 'utf8');
 let html = source;
 
 html = html.replace('<body>', '<body class="sail-mode" data-page-transition>');
+html = html.replace('</main>', keepsakes + '</main>');
 
 html = html.replace(
   '<a class="skip" href="#main">跳到主要内容</a>',
