@@ -2,7 +2,7 @@
 
 > 参考 [Shopify](https://www.shopify.com/) 的设计语言，为珠海做的一次城市展示设计练习。
 >
-> **在线预览**：<https://goodguy123456789.github.io/zhuhai-city/> · **仓库**：<https://github.com/goodguy123456789/zhuhai-city>
+> **在线预览**：<https://goodguy123456789.github.io/zhuhai-city/> · **帆船目录版**：<https://goodguy123456789.github.io/zhuhai-city/sail.html> · **仓库**：<https://github.com/goodguy123456789/zhuhai-city>
 > A Zhuhai city showcase built in the visual language of Shopify — dark cinematic canvas, oversized light-weight type, pill CTAs and scroll-driven storytelling.
 
 [![Static](https://img.shields.io/badge/build-none-111111)](#技术栈)
@@ -24,6 +24,15 @@
 
 内容、图片、文案、品牌标识全部按珠海重做；这不是 Shopify 的复刻，也没有使用其商标或商业素材。
 
+## 两个版本
+
+| 版本 | 入口 | 差异 |
+|---|---|---|
+| 经典版 | `index.html` | 顶部导航 + 下拉菜单，页面结构与 Shopify 参考一致 |
+| 帆船版 | `sail.html` | 左侧多一条帆船目录：虚线航路随滚动弯曲，小船跟着章节航行，点击文字跳转 |
+
+两版共享同一套内容、样式和脚本；`sail.html` 由 `tools/build/make-sail.mjs` 从 `index.html` 生成，只多出目录层。页脚可以在两版之间切换。改完 `index.html` 后重新生成：`cd tools/build && node make-sail.mjs`。
+
 ## 预览
 
 | 章节 | 预览 |
@@ -32,6 +41,7 @@
 | 海岛与交通 | ![海岛](docs/screenshots/islands.jpg) |
 | 本地向导 / 行程生成器 | ![向导](docs/screenshots/guide.jpg) |
 | 海岛卡组（LeiBox） | ![海岛卡组](docs/screenshots/deck.jpg) |
+| 帆船目录版（LeiBox） | ![帆船目录](docs/screenshots/sail.jpg) |
 | 数据与行程卡 | ![数据](docs/screenshots/stats.jpg) |
 
 | 移动端 | 移动端菜单 | 完整长图 |
@@ -49,7 +59,7 @@
   - [React Bits · BlurText](https://reactbits.dev/text-animations/blur-text) → 章节标题逐字聚焦
   - [Transitions.dev · Streaming text](https://transitions.dev/transitions/streaming-text/) → 行程逐词流式写出
 - **可玩的行程生成器**：三天看海 / 两天跳岛 / 三天美食，切换后重新生成路线并流式输出。
-- **LeiBox 互动组件**：海岛照片卡组（拖动 / 点击 / 键盘切换）与向导粒子球（idle → thinking → done）。
+- **LeiBox 互动组件**：海岛照片卡组（拖动 / 点击 / 键盘切换）、向导粒子球（idle → thinking → done），以及帆船版左侧随滚动航行的目录。
 - **三档响应式**：1440 / 768 / 375 实测无横向滚动；移动端全屏菜单、手风琴、汉堡切 X。
 - **无障碍**：axe 扫描 0 项违规，标题标点规范，键盘可达、Esc 关闭浮层、焦点返回。
 
@@ -60,6 +70,7 @@
 | 组件 | 位置 | 交互 | 来源与许可 |
 |---|---|---|---|
 | Card swap / 照片卡组 | 海岛章节「挑一座岛」 | 拖动、点击、Enter 切换；悬停暂停自动轮播 | LeiBox 源码包，上游未附许可；目录标记可再分发，已替换演示照片 |
+| Sailing TOC / 帆船目录 | `sail.html` 左侧 | 船随滚动航行、倾斜、尾迹；点击章节跳转；≥1280 显示 | LeiBox 源码包；设计 Emir Ayaz，许可证未单独提供 |
 | Thinking orb / 粒子球 | 向导卡头像 | idle → thinking（流式生成时）→ done（绿色对勾） | MIT · © 2026 Rayan Selmi（dissolve-ui@0.0.6） |
 
 源码在 `src/components/leibox/`，用 esbuild 打包成浏览器 ESM（`src/vendor/leibox/`）：
@@ -127,13 +138,16 @@ node tools/serve.mjs
 | 站内锚点 | 16 / 16 可达 |
 | 海岛卡组 | 点击 → 02 外伶仃岛；触摸 → 02；Enter → 03；键盘与指针均可用 |
 | 向导粒子球 | 生成时 thinking，完成后 done，1.6s 回到 idle |
+| 帆船目录 | 1440 显示、375 隐藏；点击「数据」跳转 `#stats`（top 64）；active/aria-current 同步；无控制台错误 |
 
 证据文件：[verification.json](docs/evidence/verification.json)、[behavior-measurements.json](docs/evidence/behavior-measurements.json)、[components-observed.json](docs/evidence/components-observed.json)。设计与参考取证见 [DESIGN.md](DESIGN.md)，独立视觉评审记录（7.1 → 7.3 / 10）见 [visual-review.md](docs/evidence/visual-review.md)。
 
 ## 目录
 
 ```
-index.html              页面结构与文案
+index.html              经典版入口
+sail.html               帆船目录版（由 make-sail 生成）
+src/sail-toc.js         帆船目录适配：航路、船、尾迹、章节绑定
 src/styles.css          设计令牌、布局、动效、响应式
 src/main.js             导航、进场、画中画、锚点
 src/planner.js          行程生成器
@@ -156,7 +170,7 @@ assets-plan.json        素材计划与组件复用登记
 - **视频**：由上述照片本地合成，不含第三方影像素材。
 - **字体**：Noto Sans SC、Inter（SIL Open Font License 1.1）。
 - **图标**：Lucide（ISC）。
-- **LeiBox 组件**：Card swap（LeiBox 源码包，上游未附许可）与 Thinking orb（MIT · Rayan Selmi）；详见 [CREDITS.md](CREDITS.md)。
+- **LeiBox 组件**：Card swap、Sailing TOC（LeiBox 源码包，上游未附许可）与 Thinking orb（MIT · Rayan Selmi）；详见 [CREDITS.md](CREDITS.md)。
 - **代码**：本仓库未附开源许可证，默认保留所有权利；如需 MIT / Apache-2.0 可在仓库添加 `LICENSE`。
 - 本项目为设计练习，与 Shopify Inc. 无关联，不使用其商标与商业素材。
 

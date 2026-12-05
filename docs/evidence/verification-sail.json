@@ -1,0 +1,816 @@
+{
+  "url": "http://127.0.0.1:4173/sail.html",
+  "widths": {
+    "desktop": {
+      "layout": {
+        "title": "珠海 · 城市尽头是海｜百岛之城城市展示",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 11848,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "cls": "tiles__track",
+            "right": 2089,
+            "left": 25
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--4",
+            "right": 1465,
+            "left": 1377
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--5",
+            "right": 1569,
+            "left": 1481
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 1542,
+            "left": 1508
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--6",
+            "right": 1673,
+            "left": 1585
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 1646,
+            "left": 1612
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--7",
+            "right": 1777,
+            "left": 1689
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 1750,
+            "left": 1716
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--8",
+            "right": 1881,
+            "left": 1793
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 1854,
+            "left": 1820
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--9",
+            "right": 1985,
+            "left": 1897
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 1958,
+            "left": 1924
+          }
+        ],
+        "brokenImages": [
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-oldtown.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-hengqin.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-tangjiawan.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-seascape.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-island2.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-fishing.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-opera-day.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-road.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-coast.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-harbor.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-road.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-fishing.jpg",
+            "ok": false,
+            "w": 0
+          }
+        ],
+        "fonts": [
+          "Noto Sans SC 300",
+          "Noto Sans SC 400 600",
+          "Inter 300",
+          "Inter 400",
+          "Inter 500"
+        ],
+        "heroVideo": {
+          "readyState": 4,
+          "paused": false,
+          "w": 1600,
+          "h": 900
+        },
+        "h1": "城市尽头\n是海",
+        "h2s": [
+          "珠海不只有海 / 还有山、岛和慢下来的时间",
+          "一条路 / 串起整座城",
+          "出门即海岛 / 转身是城市",
+          "沿着海岸线 / 读懂珠海",
+          "从渔村到湾区 / 每一种生活都能安放",
+          "把行程交给 / 一位本地向导",
+          "一座城的 / 100 种打开方式",
+          "湾区速度 / 海岛节奏",
+          "没有比珠海 / 更适合慢下来的地方",
+          "把一条路 / 骑成一种习惯",
+          "四季如春 / 风雨有时",
+          "珠海把你 / 照顾得很好",
+          "三天 / 够你把珠海走一遍"
+        ]
+      },
+      "shots": [
+        {
+          "y": 0,
+          "file": "shots\\desktop-00.png"
+        },
+        {
+          "y": 810,
+          "file": "shots\\desktop-01.png"
+        },
+        {
+          "y": 1620,
+          "file": "shots\\desktop-02.png"
+        },
+        {
+          "y": 2430,
+          "file": "shots\\desktop-03.png"
+        },
+        {
+          "y": 3240,
+          "file": "shots\\desktop-04.png"
+        },
+        {
+          "y": 4050,
+          "file": "shots\\desktop-05.png"
+        },
+        {
+          "y": 4860,
+          "file": "shots\\desktop-06.png"
+        },
+        {
+          "y": 5670,
+          "file": "shots\\desktop-07.png"
+        },
+        {
+          "y": 6480,
+          "file": "shots\\desktop-08.png"
+        },
+        {
+          "y": 7290,
+          "file": "shots\\desktop-09.png"
+        },
+        {
+          "y": 8100,
+          "file": "shots\\desktop-10.png"
+        },
+        {
+          "y": 8910,
+          "file": "shots\\desktop-11.png"
+        },
+        {
+          "y": 9720,
+          "file": "shots\\desktop-12.png"
+        },
+        {
+          "y": 10530,
+          "file": "shots\\desktop-13.png"
+        },
+        {
+          "y": 11340,
+          "file": "shots\\desktop-14.png"
+        }
+      ],
+      "interactions": {
+        "dropdownOpen": {
+          "open": "true",
+          "w": 900,
+          "h": 328,
+          "visible": "visible"
+        },
+        "dropdownClosed": "false",
+        "plannerInitial": "D1情侣路 · 香炉湾看日出 06:12 → 珠海渔女 → 野狸岛日月贝 → 晚上在香洲吃海鲜\nD2东澳岛 · 香洲港 10:00 船 → 南沙湾 → 大竹湾徒步 → 18:20 返程\nD3唐家湾 · 会同村青砖巷子 → 唐家湾老街午饭 →",
+        "plannerIsland": "D1东澳岛 · 香洲港 10:00 船 → 南沙湾 → 岛上看星星，住一晚\nD2外伶仃岛 · 08:40 船 → 石景山环岛步道 → 16:30 返程，船上补觉",
+        "plannerLabel": "两天"
+      },
+      "status": 200
+    },
+    "tablet": {
+      "layout": {
+        "title": "珠海 · 城市尽头是海｜百岛之城城市展示",
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "scrollHeight": 18208,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "cls": "nav-pop",
+            "right": 860,
+            "left": 0
+          },
+          {
+            "tag": "DIV",
+            "cls": "nav-pop__menu",
+            "right": 846,
+            "left": 14
+          },
+          {
+            "tag": "DIV",
+            "cls": "tiles__track",
+            "right": 2046,
+            "left": -18
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--1",
+            "right": 70,
+            "left": -18
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--8",
+            "right": 798,
+            "left": 710
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 771,
+            "left": 737
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--9",
+            "right": 902,
+            "left": 814
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 875,
+            "left": 841
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--10",
+            "right": 1006,
+            "left": 918
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 979,
+            "left": 945
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--1",
+            "right": 1110,
+            "left": 1022
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 1083,
+            "left": 1049
+          }
+        ],
+        "brokenImages": [
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-bridge.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-green.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/map-coast.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-oldtown.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-hengqin.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-tangjiawan.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-seascape.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-island2.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-fishing.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-opera-day.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-road.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-coast.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-harbor.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-road.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-fishing.jpg",
+            "ok": false,
+            "w": 0
+          }
+        ],
+        "fonts": [
+          "Noto Sans SC 300",
+          "Noto Sans SC 400 600",
+          "Inter 300",
+          "Inter 400",
+          "Inter 500"
+        ],
+        "heroVideo": {
+          "readyState": 4,
+          "paused": false,
+          "w": 1600,
+          "h": 900
+        },
+        "h1": "城市尽头\n是海",
+        "h2s": [
+          "珠海不只有海 / 还有山、岛和慢下来的时间",
+          "一条路 / 串起整座城",
+          "出门即海岛 / 转身是城市",
+          "沿着海岸线 / 读懂珠海",
+          "从渔村到湾区 / 每一种生活都能安放",
+          "把行程交给 / 一位本地向导",
+          "一座城的 / 100 种打开方式",
+          "湾区速度 / 海岛节奏",
+          "没有比珠海 / 更适合慢下来的地方",
+          "把一条路 / 骑成一种习惯",
+          "四季如春 / 风雨有时",
+          "珠海把你 / 照顾得很好",
+          "三天 / 够你把珠海走一遍"
+        ]
+      },
+      "shots": [
+        {
+          "y": 0,
+          "file": "shots\\tablet-00.png"
+        },
+        {
+          "y": 922,
+          "file": "shots\\tablet-01.png"
+        },
+        {
+          "y": 1844,
+          "file": "shots\\tablet-02.png"
+        },
+        {
+          "y": 2766,
+          "file": "shots\\tablet-03.png"
+        },
+        {
+          "y": 3688,
+          "file": "shots\\tablet-04.png"
+        },
+        {
+          "y": 4610,
+          "file": "shots\\tablet-05.png"
+        },
+        {
+          "y": 5532,
+          "file": "shots\\tablet-06.png"
+        },
+        {
+          "y": 6454,
+          "file": "shots\\tablet-07.png"
+        },
+        {
+          "y": 7376,
+          "file": "shots\\tablet-08.png"
+        },
+        {
+          "y": 8298,
+          "file": "shots\\tablet-09.png"
+        },
+        {
+          "y": 9220,
+          "file": "shots\\tablet-10.png"
+        },
+        {
+          "y": 10142,
+          "file": "shots\\tablet-11.png"
+        },
+        {
+          "y": 11064,
+          "file": "shots\\tablet-12.png"
+        },
+        {
+          "y": 11986,
+          "file": "shots\\tablet-13.png"
+        },
+        {
+          "y": 12908,
+          "file": "shots\\tablet-14.png"
+        },
+        {
+          "y": 13830,
+          "file": "shots\\tablet-15.png"
+        },
+        {
+          "y": 14752,
+          "file": "shots\\tablet-16.png"
+        },
+        {
+          "y": 15674,
+          "file": "shots\\tablet-17.png"
+        },
+        {
+          "y": 16596,
+          "file": "shots\\tablet-18.png"
+        },
+        {
+          "y": 17518,
+          "file": "shots\\tablet-19.png"
+        }
+      ],
+      "interactions": {
+        "accordion": {
+          "expanded": "true",
+          "state": "open",
+          "height": 192
+        },
+        "plannerInitial": "D1情侣路 · 香炉湾看日出 06:12 → 珠海渔女 → 野狸岛日月贝 → 晚上在香洲吃海鲜\nD2东澳岛 · 香洲港 10:00 船 → 南沙湾 → 大竹湾徒步 → 18:20 返程\nD3唐家湾 · 会同村青砖巷子 → 唐家湾老街午饭 →",
+        "plannerIsland": "D1东澳岛 · 香洲港 10:00 船 → 南沙湾 → 岛上看星星，住一晚\nD2外伶仃岛 · 08:40 船 → 石景山环岛步道 → 16:30 返程，船上补觉",
+        "plannerLabel": "两天"
+      },
+      "status": 200
+    },
+    "phone": {
+      "layout": {
+        "title": "珠海 · 城市尽头是海｜百岛之城城市展示",
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "scrollHeight": 15712,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "cls": "nav-pop",
+            "right": 860,
+            "left": 0
+          },
+          {
+            "tag": "DIV",
+            "cls": "nav-pop__menu",
+            "right": 846,
+            "left": 14
+          },
+          {
+            "tag": "DIV",
+            "cls": "nav-pop__aside",
+            "right": 493,
+            "left": 45
+          },
+          {
+            "tag": "P",
+            "cls": "eyebrow",
+            "right": 493,
+            "left": 77
+          },
+          {
+            "tag": "P",
+            "cls": "nav-pop__note",
+            "right": 493,
+            "left": 77
+          },
+          {
+            "tag": "DIV",
+            "cls": "tiles__track",
+            "right": 2020,
+            "left": -44
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--1",
+            "right": 44,
+            "left": -44
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 17,
+            "left": -17
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--5",
+            "right": 460,
+            "left": 372
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 433,
+            "left": 399
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--6",
+            "right": 564,
+            "left": 476
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 537,
+            "left": 503
+          }
+        ],
+        "brokenImages": [
+          {
+            "src": "http://127.0.0.1:4173/assets/img/map-coast.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-oldtown.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-hengqin.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-tangjiawan.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-seascape.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-island2.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-fishing.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-opera-day.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-road.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-coast.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-harbor.jpg",
+            "ok": false,
+            "w": 1200
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-road.jpg",
+            "ok": false,
+            "w": 0
+          },
+          {
+            "src": "http://127.0.0.1:4173/assets/img/card-fishing.jpg",
+            "ok": false,
+            "w": 0
+          }
+        ],
+        "fonts": [
+          "Noto Sans SC 300",
+          "Noto Sans SC 400 600",
+          "Inter 300",
+          "Inter 400",
+          "Inter 500"
+        ],
+        "heroVideo": {
+          "readyState": 4,
+          "paused": false,
+          "w": 1600,
+          "h": 900
+        },
+        "h1": "城市尽头\n是海",
+        "h2s": [
+          "珠海不只有海 / 还有山、岛和 / 慢下来的时间",
+          "一条路 / 串起整座城",
+          "出门即海岛 / 转身是城市",
+          "沿着海岸线 / 读懂珠海",
+          "从渔村到湾区 / 每一种生活都能安放",
+          "把行程交给 / 一位本地向导",
+          "一座城的 / 100 种打开方式",
+          "湾区速度 / 海岛节奏",
+          "没有比珠海 / 更适合慢下来的地方",
+          "把一条路 / 骑成一种习惯",
+          "四季如春 / 风雨有时",
+          "珠海把你 / 照顾得很好",
+          "三天 / 够你把珠海走一遍"
+        ]
+      },
+      "shots": [
+        {
+          "y": 0,
+          "file": "shots\\phone-00.png"
+        },
+        {
+          "y": 731,
+          "file": "shots\\phone-01.png"
+        },
+        {
+          "y": 1462,
+          "file": "shots\\phone-02.png"
+        },
+        {
+          "y": 2193,
+          "file": "shots\\phone-03.png"
+        },
+        {
+          "y": 2924,
+          "file": "shots\\phone-04.png"
+        },
+        {
+          "y": 3655,
+          "file": "shots\\phone-05.png"
+        },
+        {
+          "y": 4386,
+          "file": "shots\\phone-06.png"
+        },
+        {
+          "y": 5117,
+          "file": "shots\\phone-07.png"
+        },
+        {
+          "y": 5848,
+          "file": "shots\\phone-08.png"
+        },
+        {
+          "y": 6579,
+          "file": "shots\\phone-09.png"
+        },
+        {
+          "y": 7310,
+          "file": "shots\\phone-10.png"
+        },
+        {
+          "y": 8041,
+          "file": "shots\\phone-11.png"
+        },
+        {
+          "y": 8772,
+          "file": "shots\\phone-12.png"
+        },
+        {
+          "y": 9503,
+          "file": "shots\\phone-13.png"
+        },
+        {
+          "y": 10234,
+          "file": "shots\\phone-14.png"
+        },
+        {
+          "y": 10965,
+          "file": "shots\\phone-15.png"
+        },
+        {
+          "y": 11696,
+          "file": "shots\\phone-16.png"
+        },
+        {
+          "y": 12427,
+          "file": "shots\\phone-17.png"
+        },
+        {
+          "y": 13158,
+          "file": "shots\\phone-18.png"
+        },
+        {
+          "y": 13889,
+          "file": "shots\\phone-19.png"
+        },
+        {
+          "y": 14620,
+          "file": "shots\\phone-20.png"
+        },
+        {
+          "y": 15351,
+          "file": "shots\\phone-21.png"
+        }
+      ],
+      "interactions": {
+        "accordion": {
+          "expanded": "true",
+          "state": "open",
+          "height": 192
+        },
+        "plannerInitial": "D1情侣路 · 香炉湾看日出 06:12 → 珠海渔女 → 野狸岛日月贝 → 晚上在香洲吃海鲜\nD2东澳岛 · 香洲港 10:00 船 → 南沙湾 → 大竹湾徒步 → 18:20 返程\nD3唐家湾 · 会同村青砖巷子 → 唐家湾老街午饭 →",
+        "plannerIsland": "D1东澳岛 · 香洲港 10:00 船 → 南沙湾 → 岛上看星星，住一晚\nD2外伶仃岛 · 08:40 船 → 石景山环岛步道 → 16:30 返程，船上补觉",
+        "plannerLabel": "两天"
+      },
+      "status": 200
+    }
+  },
+  "console": [],
+  "failedRequests": [],
+  "notes": []
+}

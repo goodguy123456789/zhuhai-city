@@ -1,0 +1,29 @@
+// Generates sail.html — the sailing-TOC variant of index.html.
+// The two pages share all assets and scripts; only the navigation layer differs.
+import { readFile, writeFile } from 'node:fs/promises';
+
+const source = await readFile('../../index.html', 'utf8');
+let html = source;
+
+html = html.replace('<body>', '<body class="sail-mode">');
+html = html.replace(
+  '<a class="skip" href="#main">跳到主要内容</a>',
+  `<a class="skip" href="#main">跳到主要内容</a>
+
+<!-- 帆船目录（LeiBox sailing-toc 适配）：船沿虚线随滚动航行，点击跳转章节 -->
+<nav class="sail-toc" data-sail-toc aria-label="帆船目录">
+  <div class="sail-toc__rail" data-sail-rail></div>
+  <ul class="sail-links" data-sail-links></ul>
+</nav>`,
+);
+html = html.replace(
+  '<a class="sail-switch" href="sail.html">帆船版目录</a>',
+  '<a class="sail-switch" href="index.html">经典版</a>',
+);
+html = html.replace(
+  '<script type="module" src="src/main.js"></script>',
+  '<script type="module" src="src/main.js"></script>\n<script type="module" src="src/sail-toc.js"></script>',
+);
+
+await writeFile('../../sail.html', html);
+console.log('sail.html written');

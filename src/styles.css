@@ -815,6 +815,51 @@ section[id], .climate[id], #opera, #oldtown, #hengqin { scroll-margin-top: 72px;
 }
 .footer__credit a { color: rgba(255,255,255,.78); }
 
+
+/* ---------- 帆船目录版（sail.html） ---------- */
+.sail-toc {
+  position: fixed; left: 18px; top: 50%; transform: translateY(-50%);
+  height: min(72vh, 620px); width: 84px; z-index: 60; display: none;
+}
+@media (min-width: 1280px) { .sail-mode .sail-toc { display: block; } }
+.sail-toc__rail { position: absolute; inset: 0; }
+.sail-toc::before {
+  content: ""; position: absolute; inset: -24px -12px -24px -18px; z-index: -1;
+  background: radial-gradient(80% 60% at 30% 50%, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 75%);
+  pointer-events: none;
+}
+.sail-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sail-route-path { fill: none; stroke: rgba(255,255,255,.38); stroke-width: 1; stroke-dasharray: 2 5; }
+.sail-ship {
+  position: absolute; left: 34px; top: 0; width: 46px; height: 41px;
+  transform-origin: center; will-change: transform;
+}
+.sail-ship svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sail-ship > svg:last-child path { fill: #f7f2e7; stroke: #0a0f0d; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
+.sail-ship path.sail-line { fill: none; stroke: #0a0f0d; stroke-width: 1; }
+.sail-wake { position: absolute; inset: 0; overflow: visible; }
+.sail-wake ellipse { fill: none; stroke: rgba(255,255,255,.5); stroke-width: .7; opacity: 0; }
+.sail-stop {
+  position: absolute; left: 52px; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: #000;
+  transition: background-color .3s, border-color .3s, box-shadow .3s;
+}
+.sail-stop.is-active { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 10px rgba(43,217,163,.6); }
+.sail-links { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.sail-links li { position: absolute; left: 0; transform: translateY(-50%); }
+.sail-links a {
+  display: block; padding: 5px 2px; writing-mode: vertical-rl;
+  font-size: 10.5px; letter-spacing: .18em; color: rgba(255,255,255,.56);
+  transition: color .2s, transform .3s var(--ease-out);
+}
+.sail-links a:hover { color: rgba(255,255,255,.72); }
+.sail-links a.is-active { color: #fff; font-weight: 500; transform: translateX(2px); }
+.sail-switch { color: rgba(255,255,255,.62); text-decoration: underline; text-underline-offset: 3px; }
+.sail-switch:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .sail-links a { transition: none; }
+}
+
 /* ---------- pip video ---------- */
 .pip {
   position: fixed; right: 24px; bottom: 24px; z-index: 80; width: 212px;
