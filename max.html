@@ -66,6 +66,7 @@
     </a>
 
     <div class="nav__right">
+      <a class="nav__text-link" href="#daynight">日与夜</a>
       <a class="nav__text-link" href="#practical">实用信息</a>
       <a class="btn btn--sm" href="#planner">规划行程</a>
       <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单" data-burger>
@@ -356,6 +357,19 @@
     </div>
   </section>
 
+  <!-- ============ 5.5 · BRIDGE WAVE (max only) ============ -->
+  <section class="section" id="bridge">
+    <div class="daynight">
+      <div class="daynight__copy">
+        <p class="eyebrow">一小时生活圈</p>
+        <h2 class="h3 blur-text" data-reveal>桥这头是珠海<br><span class="dim">那头是香港</span></h2>
+        <p class="body-lg" data-reveal>按下「过桥」，一层水波把对岸推过来。再按一次，回珠海。</p>
+        <p class="daynight__state" data-bridge-state aria-live="polite">现在 · 珠海</p>
+      </div>
+      <div class="daynight__stage" data-bridgewave data-reveal></div>
+    </div>
+  </section>
+
   <!-- ============ 6 · GUIDE ============ -->
   <section class="section section--purple" id="planner">
     <h2 class="h2 blur-text" data-reveal>把行程交给<br>一位本地向导</h2>
@@ -384,7 +398,7 @@
       <article class="guide-card" data-reveal style="--d:120ms">
         <div class="guide-media">
           <img src="assets/img/card-seascape.jpg" alt="外伶仃岛外的海面，远处有小岛" loading="lazy" decoding="async" width="1200" height="900">
-          <button class="play" type="button" data-pip-play aria-label="播放：为什么是珠海">
+          <button class="play" type="button" data-pip-play aria-label="播放：为什么是珠海（带海声）">
             <span class="play__ring" aria-hidden="true"></span><span data-icon="play" aria-hidden="true"></span>
           </button>
           <div class="guide-media__meta">
@@ -394,7 +408,7 @@
         </div>
         <div class="guide-card__copy">
           <h3 class="guide-card__title">听听本地人怎么说</h3>
-          <p class="guide-card__text">三段短片，讲他们为什么留在岛上。</p>
+          <p class="guide-card__text">三段短片，带海声，讲他们为什么留在岛上。</p>
         </div>
       </article>
     </div>
@@ -490,6 +504,20 @@
         <p class="float-panel__meta">香洲港 · 还有 12 个座位</p>
       </div>
       <div class="orb" aria-hidden="true"></div>
+    </div>
+    <div class="gba" data-reveal>
+      <div class="gba__head">
+        <p class="eyebrow">大湾区</p>
+        <h3 class="h3">从珠海出发<br><span class="dim">一小时到四座城</span></h3>
+        <p class="body-lg">一桥连三地，一条口岸线接澳门。深中通道与黄茅海通道通车后，珠海成了湾区西岸的十字路口。</p>
+        <p class="note">横琴口岸 24 小时通关；澳门轻轨横琴线 2024 年接入。</p>
+      </div>
+      <ul class="gba__grid">
+        <li><span class="gba__time">40<small>min</small></span><b>香港</b><span>港珠澳大桥</span></li>
+        <li><span class="gba__time">24<small>h</small></span><b>澳门</b><span>横琴口岸 · 全天通关</span></li>
+        <li><span class="gba__time">60<small>min</small></span><b>深圳</b><span>深中通道 · 2024 通车</span></li>
+        <li><span class="gba__time">30<small>min</small></span><b>江门</b><span>黄茅海通道 · 2024 通车</span></li>
+      </ul>
     </div>
   </section>
 
@@ -641,6 +669,7 @@
       <div>
         <h3>关于</h3>
         <a href="#plan">关于本站</a>
+        <a href="max.html#daynight">日与夜 · 全效版</a>
         <a href="#planner" data-pip-play>看一段短片</a>
         <a href="#stats">数据说明</a>
         <a href="#top">回到顶部</a>
@@ -656,8 +685,10 @@
 <!-- floating "why zhuhai" video -->
 <aside class="pip" id="pip" hidden data-pip aria-label="为什么是珠海 短片">
   <video class="pip__video" src="assets/video/pip-loop.webm" poster="assets/img/card-island.jpg" muted loop playsinline preload="none"></video>
+  <audio class="pip__audio" src="assets/audio/sea-waves.ogg" loop preload="none"></audio>
   <div class="pip__bar">
     <button class="pip__play" type="button" data-pip-toggle aria-label="暂停短片"><span data-icon="play" aria-hidden="true"></span></button>
+    <button class="pip__sound" type="button" data-pip-sound aria-pressed="false" aria-label="打开声音"><span data-icon="volume-x" aria-hidden="true"></span></button>
     <span class="pip__label">为什么是珠海</span>
     <button class="pip__close" type="button" data-pip-close aria-label="关闭短片"><span data-icon="x" aria-hidden="true"></span></button>
   </div>

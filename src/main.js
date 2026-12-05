@@ -3,7 +3,7 @@ import { initCountUp } from './components/countup.js';
 import { initDropdown } from './components/dropdown.js';
 import { initAccordion } from './components/accordion.js';
 import { initPlanner } from './planner.js';
-import { initIslandDeck, initGuideOrb, initDayNight } from './components/leibox-mounts.js';
+import { initIslandDeck, initGuideOrb, initDayNight, initBridgeWave } from './components/leibox-mounts.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -92,6 +92,7 @@ initPlanner();
 initIslandDeck();
 initGuideOrb();
 initDayNight();
+initBridgeWave();
 
 /* ---------- tiles: keep the mask on an inner icon so the tile gradient survives ---------- */
 $$('.tile[data-icon]').forEach((tile) => {
@@ -112,10 +113,36 @@ $$('[data-marquee] .tiles__track').forEach((track) => {
 /* ---------- pip video ---------- */
 const pip = $('[data-pip]');
 const pipVideo = pip ? $('.pip__video', pip) : null;
+const pipAudio = pip ? $('.pip__audio', pip) : null;
 const pipToggle = $('[data-pip-toggle]');
+const pipSound = $('[data-pip-sound]');
 const pipClose = $('[data-pip-close]');
-const guidePlay = $('[data-pip-play]');
 let pipDismissed = false;
+let soundOn = false;
+
+const updateSoundUI = () => {
+  if (!pipSound) return;
+  const icon = pipSound.querySelector('[data-icon]');
+  if (icon) icon.dataset.icon = soundOn ? 'volume-2' : 'volume-x';
+  pipSound.setAttribute('aria-pressed', String(soundOn));
+  pipSound.setAttribute('aria-label', soundOn ? '关闭海声' : '打开海声');
+};
+
+const setSound = (on) => {
+  soundOn = on;
+  updateSoundUI();
+  if (!pipAudio) return;
+  pipAudio.muted = !on;
+  if (on) {
+    pipAudio.play().catch(() => {
+      soundOn = false;
+      pipAudio.muted = true;
+      updateSoundUI();
+    });
+  } else {
+    pipAudio.pause();
+  }
+};
 
 const setPipIcon = (playing) => {
   if (!pipToggle) return;
@@ -129,6 +156,7 @@ const showPip = () => {
   pip.hidden = false;
   requestAnimationFrame(() => pip.classList.add('is-in'));
   pipVideo.play().then(() => setPipIcon(true)).catch(() => setPipIcon(false));
+  setSound(true);
 };
 
 if (pip) {
@@ -146,12 +174,24 @@ if (pip) {
     }
   }, { passive: true });
   pipToggle.addEventListener('click', () => {
-    if (pipVideo.paused) pipVideo.play().catch(() => {});
-    else pipVideo.pause();
+    if (pipVideo.paused) {
+      pipVideo.play().catch(() => {});
+      if (soundOn && pipAudio) pipAudio.play().catch(() => {});
+    } else {
+      pipVideo.pause();
+      if (pipAudio) pipAudio.pause();
+    }
   });
+  if (pipSound) {
+    pipSound.addEventListener('click', () => {
+      setSound(!soundOn);
+      if (soundOn) pipVideo.play().catch(() => {});
+    });
+  }
   pipClose.addEventListener('click', () => {
     pipDismissed = true;
     pipVideo.pause();
+    setSound(false);
     pip.classList.remove('is-in');
     window.setTimeout(() => { pip.hidden = true; }, 320);
   });
@@ -160,6 +200,7 @@ if (pip) {
     pipDismissed = false;
     showPip();
     pipVideo.play().catch(() => {});
+    setSound(true);
   }));
 }
 

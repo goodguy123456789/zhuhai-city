@@ -30,7 +30,7 @@
 |---|---|---|
 | 经典版 | `index.html` | 顶部导航 + 下拉菜单，页面结构与 Shopify 参考一致 |
 | 帆船版 | `sail.html` | 经典版 + 左侧帆船目录：虚线航路随滚动弯曲，小船跟着章节航行，点击文字跳转 |
-| 全效版 | `max.html` | 经典版 + 帆船目录 + 「日与夜」WebGL 液体波纹转场 |
+| 全效版 | `max.html` | 经典版 + 帆船目录 + 「日与夜」「过桥」两次 WebGL 液体波纹转场 |
 
 三版共享同一套内容、样式和脚本；`sail.html` 与 `max.html` 分别由 `tools/build/make-sail.mjs`、`make-max.mjs` 从 `index.html` 生成，页脚可以在三版之间切换。改完 `index.html` 后重新生成：
 
@@ -48,6 +48,9 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 | 海岛卡组（LeiBox） | ![海岛卡组](docs/screenshots/deck.jpg) |
 | 帆船目录版（LeiBox） | ![帆船目录](docs/screenshots/sail.jpg) |
 | 全效版 · 日与夜波纹（LeiBox） | ![日与夜](docs/screenshots/daynight.jpg) |
+| 大湾区连接 | ![大湾区](docs/screenshots/gba.jpg) |
+| 全效版 · 过桥波纹 | ![过桥](docs/screenshots/bridge.jpg) |
+| 带海声的短片 | ![海声](docs/screenshots/audio.jpg) |
 | 数据与行程卡 | ![数据](docs/screenshots/stats.jpg) |
 
 | 移动端 | 移动端菜单 | 完整长图 |
@@ -65,7 +68,9 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
   - [React Bits · BlurText](https://reactbits.dev/text-animations/blur-text) → 章节标题逐字聚焦
   - [Transitions.dev · Streaming text](https://transitions.dev/transitions/streaming-text/) → 行程逐词流式写出
 - **可玩的行程生成器**：三天看海 / 两天跳岛 / 三天美食，切换后重新生成路线并流式输出。
-- **LeiBox 互动组件**：海岛照片卡组（拖动 / 点击 / 键盘切换）、向导粒子球（idle → thinking → done）、日与夜 WebGL 波纹转场，以及帆船版/全效版左侧随滚动航行的目录。
+- **LeiBox 互动组件**：海岛照片卡组（拖动 / 点击 / 键盘切换）、向导粒子球（idle → thinking → done）、日与夜 / 过桥两次 WebGL 波纹转场，以及帆船版/全效版左侧随滚动航行的目录。
+- **带海声的短片**：短片右下角可开关海声，播放/暂停/静音与短片同步；音频为 CC0 录音。
+- **大湾区板块**：40 min 香港、24 h 澳门、60 min 深圳、30 min 江门，附横琴口岸与澳门轻轨横琴线说明。
 - **三档响应式**：1440 / 768 / 375 实测无横向滚动；移动端全屏菜单、手风琴、汉堡切 X。
 - **无障碍**：axe 扫描 0 项违规，标题标点规范，键盘可达、Esc 关闭浮层、焦点返回。
 
@@ -77,7 +82,7 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 |---|---|---|---|
 | Card swap / 照片卡组 | 海岛章节「挑一座岛」 | 拖动、点击、Enter 切换；悬停暂停自动轮播 | LeiBox 源码包，上游未附许可；目录标记可再分发，已替换演示照片 |
 | Sailing TOC / 帆船目录 | `sail.html`、`max.html` 左侧 | 船随滚动航行、倾斜、尾迹；点击章节跳转；≥1280 显示 | LeiBox 源码包；设计 Emir Ayaz，许可证未单独提供 |
-| Distortion waves / 日与夜 | `max.html` 人文章节后的「日与夜」 | 按「入夜」触发 WebGL2 液体波纹，把白天照片推成夜景；再按回到白天 | MIT · © 2026 Jakub Antalik（distortion-waves@0.1.0） |
+| Distortion waves / 日与夜 + 过桥 | `max.html` 的「日与夜」与「过桥」两处 | 按「入夜 / 过桥」触发 WebGL2 液体波纹切换照片；再按返回 | MIT · © 2026 Jakub Antalik（distortion-waves@0.1.0） |
 | Thinking orb / 粒子球 | 向导卡头像 | idle → thinking（流式生成时）→ done（绿色对勾） | MIT · © 2026 Rayan Selmi（dissolve-ui@0.0.6） |
 
 源码在 `src/components/leibox/`，用 esbuild 打包成浏览器 ESM（`src/vendor/leibox/`）：
@@ -147,7 +152,10 @@ node tools/serve.mjs
 | 向导粒子球 | 生成时 thinking，完成后 done，1.6s 回到 idle |
 | 帆船目录 | 1440 显示、375 隐藏；点击「数据」跳转 `#stats`（top 64）；active/aria-current 同步；无控制台错误 |
 | 日与夜波纹（全效版） | WebGL2 上下文 640×520 建立；点「入夜」→ 夜晚、按钮变「天亮」、状态文案同步；再次点击可逆 |
-| 三版差异 | 经典版无目录/波纹；帆船版 6 个章节、无波纹；全效版 7 个章节（含「日夜」）+ 波纹 |
+| 三版差异 | 经典版无目录/波纹；帆船版 6 个章节、无波纹；全效版 8 个章节（含「日夜」「过桥」）+ 两处波纹 |
+| 海声 | 点击短片播放：`audio.paused=false`、`muted=false`、音量按钮 `aria-pressed=true`；关闭后暂停 |
+| 大湾区 | 四个连接与说明在三版均渲染；1440 两列、560 以下单列 |
+| 过桥波纹 | 点「过桥」→ 香港、按钮「回珠海」；再点返回珠海 |
 
 证据文件：[verification.json](docs/evidence/verification.json)、[behavior-measurements.json](docs/evidence/behavior-measurements.json)、[components-observed.json](docs/evidence/components-observed.json)。设计与参考取证见 [DESIGN.md](DESIGN.md)，独立视觉评审记录（7.1 → 7.3 / 10）见 [visual-review.md](docs/evidence/visual-review.md)。
 
@@ -180,6 +188,7 @@ assets-plan.json        素材计划与组件复用登记
 - **视频**：由上述照片本地合成，不含第三方影像素材。
 - **字体**：Noto Sans SC、Inter（SIL Open Font License 1.1）。
 - **图标**：Lucide（ISC）。
+- **音效**：海声来自 Wikimedia Commons `On a pebble beach.ogg`（Public domain）。
 - **LeiBox 组件**：Card swap、Sailing TOC（LeiBox 源码包，上游未附许可）、Thinking orb（MIT · Rayan Selmi）与 Distortion waves（MIT · Jakub Antalik）；详见 [CREDITS.md](CREDITS.md)。
 - **代码**：本仓库未附开源许可证，默认保留所有权利；如需 MIT / Apache-2.0 可在仓库添加 `LICENSE`。
 - 本项目为设计练习，与 Shopify Inc. 无关联，不使用其商标与商业素材。

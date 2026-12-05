@@ -16,6 +16,7 @@ const SECTIONS = [
   ['#islands', '海岛'],
   ['#culture', '人文'],
   ['#daynight', '日夜'],
+  ['#bridge', '过桥'],
   ['#planner', '向导'],
   ['#stats', '数据'],
   ['#plan', '行程'],
@@ -123,8 +124,8 @@ export function initSailingToc(root = document) {
     const center = clamp(y + (reducedMotion() ? 0 : Math.sin(phase * 2.2) * 0.85), padding, height - padding);
     const top = Math.max(0, center - 46);
     const bottom = Math.min(height, center + 46);
-    path.setAttribute('d', `M52 0 L52 ${top} C52 ${Math.max(0, center - 26)} 70 ${Math.max(0, center - 26)} 70 ${center} C70 ${Math.min(height, center + 26)} 52 ${Math.min(height, center + 26)} 52 ${bottom} L52 ${height}`);
-    ship.style.transform = `translateY(${center - 20}px) perspective(300px) rotateY(${yaw}deg) rotateZ(${roll}deg)`;
+    path.setAttribute('d', `M40 0 L40 ${top} C40 ${Math.max(0, center - 26)} 58 ${Math.max(0, center - 26)} 58 ${center} C58 ${Math.min(height, center + 26)} 40 ${Math.min(height, center + 26)} 40 ${bottom} L40 ${height}`);
+    ship.style.transform = `translateY(${center - 18}px) perspective(300px) rotateY(${yaw}deg) rotateZ(${roll}deg)`;
     wake.forEach((ellipse, index) => {
       const progress = ((phase / 2.4 + index / 2) % 1);
       ellipse.setAttribute('rx', String(24 + progress * 42));

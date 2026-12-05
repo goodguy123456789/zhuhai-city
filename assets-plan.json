@@ -191,6 +191,17 @@
       "mount": "src/components/leibox-mounts.js → initDayNight",
       "placement": "全效版 max.html 的「日与夜」区块",
       "interaction": "按钮触发 WebGL2 液体波纹转场，白天 ↔ 夜晚；onRevealedChange 同步状态；无 WebGL2 时淡变回退"
+    },
+    {
+      "id": "bridge-wave",
+      "page": "max",
+      "component": "Distortion waves (bridge reveal)",
+      "source": "LeiBox — distortion-waves@0.1.0, design/code by Jakub Antalik",
+      "license": "MIT License · Copyright (c) 2026 Jakub Antalik",
+      "target": "src/vendor/leibox/distortion-waves.js",
+      "mount": "src/components/leibox-mounts.js → initBridgeWave",
+      "placement": "全效版 max.html 的「一小时生活圈」过桥卡",
+      "interaction": "「过桥 / 回珠海」切换珠海横琴与香港维港；复用 mountWaveCard"
     }
   ]
 }

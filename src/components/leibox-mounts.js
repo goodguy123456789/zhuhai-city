@@ -110,14 +110,28 @@ export function initGuideOrb(root = document) {
 
 
 const DAY_NIGHT = {
-  day: { src: 'assets/img/card-opera-aerial.jpg', label: '白天 · 日月贝' },
-  night: { src: 'assets/img/card-opera.jpg', label: '夜晚 · 日月贝' },
+  before: { src: 'assets/img/card-opera-aerial.jpg', label: '白天 · 日月贝' },
+  after: { src: 'assets/img/card-opera.jpg', label: '夜晚 · 日月贝' },
+  beforeCta: '入夜',
+  afterCta: '天亮',
+  beforeAria: '切换到夜晚',
+  afterAria: '切换到白天',
+  beforeState: '现在 · 白天',
+  afterState: '现在 · 夜晚',
 };
 
-export function initDayNight(root = document) {
-  const host = root.querySelector('[data-daynight]');
-  if (!host) return null;
-  const stateEl = root.querySelector('[data-daynight-state]');
+const BRIDGE = {
+  before: { src: 'assets/img/card-hengqin.jpg', label: '珠海 · 横琴' },
+  after: { src: 'assets/img/card-hk.jpg', label: '香港 · 维港' },
+  beforeCta: '过桥',
+  afterCta: '回珠海',
+  beforeAria: '切换到香港',
+  afterAria: '回到珠海',
+  beforeState: '现在 · 珠海',
+  afterState: '现在 · 香港',
+};
+
+function mountWaveCard(host, stateEl, config) {
   const figure = ({ src, label }) => `
     <figure class="dw-photo">
       <img src="${src}" alt="${label}" loading="eager" decoding="async">
@@ -134,7 +148,7 @@ export function initDayNight(root = document) {
       onRevealedChange: (revealed) => sync(revealed),
     });
   } catch (error) {
-    console.warn('day/night wave unavailable', error);
+    console.warn('wave card unavailable', error);
     host.remove();
     return null;
   }
@@ -159,17 +173,28 @@ export function initDayNight(root = document) {
   const contentLayer = component.root.querySelector('[data-dw-layer="content"]');
   const revealedLayer = component.root.querySelector('[data-dw-layer="revealed"]');
   const cta = component.root.querySelector('[data-dw-cta]');
-  if (contentLayer) contentLayer.innerHTML = figure(DAY_NIGHT.day);
-  if (revealedLayer) revealedLayer.innerHTML = figure(DAY_NIGHT.night);
+  if (contentLayer) contentLayer.innerHTML = figure(config.before);
+  if (revealedLayer) revealedLayer.innerHTML = figure(config.after);
 
   function sync(revealed) {
     if (cta) {
-      cta.textContent = revealed ? '天亮' : '入夜';
-      cta.setAttribute('aria-label', revealed ? '切换到白天' : '切换到夜晚');
+      cta.textContent = revealed ? config.afterCta : config.beforeCta;
+      cta.setAttribute('aria-label', revealed ? config.afterAria : config.beforeAria);
     }
-    if (stateEl) stateEl.textContent = revealed ? '现在 · 夜晚' : '现在 · 白天';
+    if (stateEl) stateEl.textContent = revealed ? config.afterState : config.beforeState;
   }
   sync(false);
-
   return component;
+}
+
+export function initDayNight(root = document) {
+  const host = root.querySelector('[data-daynight]');
+  if (!host) return null;
+  return mountWaveCard(host, root.querySelector('[data-daynight-state]'), DAY_NIGHT);
+}
+
+export function initBridgeWave(root = document) {
+  const host = root.querySelector('[data-bridgewave]');
+  if (!host) return null;
+  return mountWaveCard(host, root.querySelector('[data-bridge-state]'), BRIDGE);
 }

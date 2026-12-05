@@ -6,7 +6,7 @@
         "title": "珠海 · 城市尽头是海｜百岛之城城市展示",
         "scrollWidth": 1440,
         "clientWidth": 1440,
-        "scrollHeight": 11848,
+        "scrollHeight": 12292,
         "overflow": [
           {
             "tag": "DIV",
@@ -233,6 +233,10 @@
         {
           "y": 11340,
           "file": "shots\\desktop-14.png"
+        },
+        {
+          "y": 12150,
+          "file": "shots\\desktop-15.png"
         }
       ],
       "interactions": {
@@ -254,7 +258,7 @@
         "title": "珠海 · 城市尽头是海｜百岛之城城市展示",
         "scrollWidth": 768,
         "clientWidth": 768,
-        "scrollHeight": 18208,
+        "scrollHeight": 18866,
         "overflow": [
           {
             "tag": "DIV",
@@ -271,62 +275,62 @@
           {
             "tag": "DIV",
             "cls": "tiles__track",
-            "right": 2038,
-            "left": -26
+            "right": 2020,
+            "left": -44
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--1",
-            "right": 62,
-            "left": -26
+            "right": 44,
+            "left": -44
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": 17,
+            "left": -17
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--8",
-            "right": 790,
-            "left": 702
+            "right": 772,
+            "left": 684
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--9",
-            "right": 894,
-            "left": 806
+            "right": 876,
+            "left": 788
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 867,
-            "left": 833
+            "right": 849,
+            "left": 815
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--10",
-            "right": 998,
-            "left": 910
+            "right": 980,
+            "left": 892
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 971,
-            "left": 937
+            "right": 953,
+            "left": 919
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--1",
-            "right": 1102,
-            "left": 1014
+            "right": 1084,
+            "left": 996
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 1075,
-            "left": 1041
-          },
-          {
-            "tag": "SPAN",
-            "cls": "tile tile--2",
-            "right": 1206,
-            "left": 1118
+            "right": 1057,
+            "left": 1023
           }
         ],
         "brokenImages": [
@@ -516,6 +520,10 @@
         {
           "y": 17518,
           "file": "shots\\tablet-19.png"
+        },
+        {
+          "y": 18440,
+          "file": "shots\\tablet-20.png"
         }
       ],
       "interactions": {
@@ -535,7 +543,7 @@
         "title": "珠海 · 城市尽头是海｜百岛之城城市展示",
         "scrollWidth": 375,
         "clientWidth": 375,
-        "scrollHeight": 15712,
+        "scrollHeight": 16702,
         "overflow": [
           {
             "tag": "DIV",
@@ -570,44 +578,44 @@
           {
             "tag": "DIV",
             "cls": "tiles__track",
-            "right": 1993,
-            "left": -71
+            "right": 1994,
+            "left": -70
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--1",
-            "right": 17,
-            "left": -71
+            "right": 18,
+            "left": -70
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": -10,
-            "left": -44
+            "right": -9,
+            "left": -43
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--5",
-            "right": 433,
-            "left": 345
+            "right": 434,
+            "left": 346
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 406,
-            "left": 372
+            "right": 407,
+            "left": 373
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--6",
-            "right": 537,
-            "left": 449
+            "right": 538,
+            "left": 450
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 510,
-            "left": 476
+            "right": 511,
+            "left": 477
           }
         ],
         "brokenImages": [

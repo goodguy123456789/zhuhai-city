@@ -27,6 +27,8 @@
 | card-huitong.jpg | 会同祠 | 古海岸遗址 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E4%BC%9A%E5%90%8C%E7%A5%A0.jpg) |
 | card-doumen.jpg | Doumen Old Street, Zhuhai | 钉钉 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Doumen_Old_Street,_Zhuhai.jpg) |
 
+| card-hk.jpg | Macau - panoramio (42)（文件原名如此，画面为香港维港） | Nelson Pérez | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Macau_-_panoramio_(42).jpg) |
+
 ## 交互组件
 
 | 组件 | 来源 | 许可 |
@@ -35,5 +37,11 @@
 | Thinking orb / 粒子球 | [LeiBox](https://leibox.pantoria.cn) · dissolve-ui@0.0.6 ThinkingOrb | MIT License · Copyright (c) 2026 Rayan Selmi |
 | Sailing TOC / 帆船目录 | [LeiBox](https://leibox.pantoria.cn) 组件包（`sailing-toc`）· 设计 Emir Ayaz | 上游未附独立许可；LeiBox 目录标记可再分发，本站保留设计署名 |
 | Distortion waves / 日与夜 | [LeiBox](https://leibox.pantoria.cn) · distortion-waves@0.1.0 | MIT License · Copyright (c) 2026 Jakub Antalik |
+
+## 音效
+
+| 文件 | 来源 | 许可 |
+|---|---|---|
+| assets/audio/sea-waves.ogg | Wikimedia Commons `On a pebble beach.ogg` | Public domain |
 
 图标来自 [Lucide](https://lucide.dev)（ISC 许可），通过 lucide-static 取得实际 SVG 文件。字体来自 Google Fonts 的 Noto Sans SC 与 Inter（SIL Open Font License 1.1），本地自托管。
