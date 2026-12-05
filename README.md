@@ -52,6 +52,8 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 | 全效版 · 过桥波纹 | ![过桥](docs/screenshots/bridge.jpg) |
 | 全效版 · 整屏换页水波 | ![换页](docs/screenshots/page-wave.jpg) |
 | 带海声的短片 | ![海声](docs/screenshots/audio.jpg) |
+| 珠海相册 + 灯箱 | ![相册](docs/screenshots/album.jpg) |
+| 小红书笔记墙 | ![笔记](docs/screenshots/notes.jpg) |
 | 数据与行程卡 | ![数据](docs/screenshots/stats.jpg) |
 
 | 移动端 | 移动端菜单 | 完整长图 |
@@ -73,6 +75,8 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 - **带海声的短片**：短片右下角可开关海声，播放/暂停/静音与短片同步；音频为 CC0 录音。
 - **整屏水波换页**：全效版点页脚的「经典版 / 帆船版」时，全屏水波扫过、显示目的地再跳转；Esc 可取消。
 - **大湾区板块**：40 min 香港、24 h 澳门、60 min 深圳、30 min 江门，附横琴口岸与澳门轻轨横琴线说明。
+- **珠海相册**：8 张公开授权实拍，瀑布流 + 灯箱（← → 切换、Esc 关闭），每张附机位与时间。
+- **小红书笔记**：4 篇公开笔记的转述与整理，附原笔记链接；配图使用站内实拍，不转载笔记图片。
 - **三档响应式**：1440 / 768 / 375 实测无横向滚动；移动端全屏菜单、手风琴、汉堡切 X。
 - **无障碍**：axe 扫描 0 项违规，标题标点规范，键盘可达、Esc 关闭浮层、焦点返回。
 
@@ -159,6 +163,8 @@ node tools/serve.mjs
 | 大湾区 | 四个连接与说明在三版均渲染；1440 两列、560 以下单列 |
 | 过桥波纹 | 点「过桥」→ 香港、按钮「回珠海」；再点返回珠海 |
 | 换页水波 | 全效版点「帆船版」→ 全屏水波覆盖 375/1440、显示目的地、自动跳转；Esc 取消后留在原页并解锁滚动 |
+| 相册灯箱 | 8 张照片；点击打开、→ 切到下一张、Esc 关闭并解锁、焦点回到缩略图；375 两列 |
+| 笔记墙 | 4 张笔记卡；外链 `target=_blank rel=noopener`；桌面四列、1024 两列、560 单列 |
 
 证据文件：[verification.json](docs/evidence/verification.json)、[behavior-measurements.json](docs/evidence/behavior-measurements.json)、[components-observed.json](docs/evidence/components-observed.json)。设计与参考取证见 [DESIGN.md](DESIGN.md)，独立视觉评审记录（7.1 → 7.3 / 10）见 [visual-review.md](docs/evidence/visual-review.md)。
 
@@ -172,6 +178,7 @@ src/sail-toc.js         帆船目录适配：航路、船、尾迹、章节绑�
 src/styles.css          设计令牌、布局、动效、响应式
 src/main.js             导航、进场、画中画、锚点
 src/planner.js          行程生成器
+src/album.js            相册灯箱
 src/components/         五项源码复用 + LeiBox 适配
 src/components/leibox/  LeiBox 源码（card-swap / thinking-orb）
 src/vendor/leibox/      打包后的浏览器 ESM
@@ -184,6 +191,11 @@ DESIGN.md               设计取证与实现说明
 CREDITS.md              摄影作者与许可
 assets-plan.json        素材计划与组件复用登记
 ```
+
+## 内容来源
+
+- 相册照片：Wikimedia Commons，拍摄者与许可见 [CREDITS.md](CREDITS.md)。
+- 小红书笔记：只做内容转述与整理，不使用笔记配图；原笔记链接在页面与 CREDITS 中保留。
 
 ## 素材与许可
 

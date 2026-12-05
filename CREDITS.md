@@ -29,6 +29,12 @@
 
 | card-hk.jpg | Macau - panoramio (42)（文件原名如此，画面为香港维港） | Nelson Pérez | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Macau_-_panoramio_(42).jpg) |
 
+| album-xianglu.jpg | HunLuBay.JPG | 见来源页 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:HunLuBay.JPG) |
+| album-fisher.jpg | Zhuhai Fisher Girl statue dllu.jpg | Dllu | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Zhuhai_Fisher_Girl_statue_dllu.jpg) |
+| album-qiao.jpg | 20251104 Qi’ao Tianhou Gong (165121).jpg | Yumeto | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:20251104_Qi%E2%80%99ao_Tianhou_Gong_(165121).jpg) |
+| album-meixi.jpg | 20260114 Meixi Shipaifang (141248).jpg | Yumeto | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:20260114_Meixi_Shipaifang_(141248).jpg) |
+| album-chimelong.jpg | 11145-Ocean-Kingdom.jpg | 见来源页 | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:11145-Ocean-Kingdom.jpg) |
+
 ## 交互组件
 
 | 组件 | 来源 | 许可 |
@@ -43,5 +49,14 @@
 | 文件 | 来源 | 许可 |
 |---|---|---|
 | assets/audio/sea-waves.ogg | Wikimedia Commons `On a pebble beach.ogg` | Public domain |
+
+## 内容参考（小红书）
+
+以下公开笔记仅用于内容整理与转述，站内不使用其配图：
+
+- [珠海一日游本地人带朋友路线，日出夜景全包](https://www.xiaohongshu.com/discovery/item/68347f420000000022037533)
+- [东澳岛一天游玩](https://www.xiaohongshu.com/discovery/item/69fc78e80000000022027f26)
+- [珠海小众古村逛吃攻略](https://www.xiaohongshu.com/discovery/item/6896fdc40000000023039d37)
+- [珠海香炉湾拍照机位](https://www.xiaohongshu.com/discovery/item/6a1fa479000000002103efdd)
 
 图标来自 [Lucide](https://lucide.dev)（ISC 许可），通过 lucide-static 取得实际 SVG 文件。字体来自 Google Fonts 的 Noto Sans SC 与 Inter（SIL Open Font License 1.1），本地自托管。

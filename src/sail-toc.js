@@ -20,6 +20,8 @@ const SECTIONS = [
   ['#planner', '向导'],
   ['#stats', '数据'],
   ['#plan', '行程'],
+  ['#album', '相册'],
+  ['#notes', '笔记'],
 ];
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));

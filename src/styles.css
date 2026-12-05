@@ -96,6 +96,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 }
 [data-icon="chevron-down"] { -webkit-mask-image: url("../assets/icons/chevron-down.svg"); mask-image: url("../assets/icons/chevron-down.svg"); }
 [data-icon="arrow-right"] { -webkit-mask-image: url("../assets/icons/arrow-right.svg"); mask-image: url("../assets/icons/arrow-right.svg"); }
+[data-icon="arrow-left"] { -webkit-mask-image: url("../assets/icons/arrow-left.svg"); mask-image: url("../assets/icons/arrow-left.svg"); }
 [data-icon="arrow-up-right"] { -webkit-mask-image: url("../assets/icons/arrow-up-right.svg"); mask-image: url("../assets/icons/arrow-up-right.svg"); }
 [data-icon="menu"] { -webkit-mask-image: url("../assets/icons/menu.svg"); mask-image: url("../assets/icons/menu.svg"); }
 [data-icon="x"] { -webkit-mask-image: url("../assets/icons/x.svg"); mask-image: url("../assets/icons/x.svg"); }
@@ -910,6 +911,57 @@ section[id], .climate[id], #opera, #oldtown, #hengqin { scroll-margin-top: 72px;
 }
 .page-wave.is-in { opacity: 1; pointer-events: auto; }
 .page-wave[hidden] { display: none; }
+
+
+/* ---------- 珠海相册 ---------- */
+.album__head .eyebrow { color: rgba(255,255,255,.62); }
+.album__head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: end; margin-bottom: 48px; }
+.album__grid { columns: 4; column-gap: 14px; }
+.shot { display: block; width: 100%; margin: 0 0 14px; break-inside: avoid; position: relative; border-radius: 12px; overflow: hidden; border: 0; padding: 0; background: #0b0d0e; cursor: zoom-in; text-align: left; }
+.shot img { display: block; width: 100%; height: auto; transition: transform 1s var(--ease-out); }
+.shot:hover img { transform: scale(1.04); }
+.shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.shot__cap { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 12px 14px; background: linear-gradient(0deg, rgba(0,0,0,.74), rgba(0,0,0,0)); font-size: 12px; color: #fff; pointer-events: none; }
+.shot__cap b { font-weight: 500; }
+.shot__cap i { font-style: normal; color: rgba(255,255,255,.62); font-size: 11px; }
+.album__hint { margin-top: 20px; font-size: 12px; color: var(--muted); }
+
+/* ---------- 小红书笔记 ---------- */
+.notes__lede { max-width: 34em; margin-bottom: 40px; }
+.notes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.note-card { background: #0A0F0D; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.note__cover { display: block; aspect-ratio: 1 / 1; overflow: hidden; }
+.note__cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+.note-card:hover .note__cover img { transform: scale(1.04); }
+.note__body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.note__kicker { font-size: 11px; color: var(--accent); letter-spacing: .04em; }
+.note__body h3 { font-size: 18px; font-weight: 500; line-height: 1.35; }
+.note__body p { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.note__tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.note__tags span { font-size: 11px; color: rgba(255,255,255,.58); background: rgba(255,255,255,.06); padding: 4px 10px; border-radius: 999px; }
+.note__src { margin-top: 10px; font-size: 12px; color: rgba(255,255,255,.72); text-decoration: underline; text-underline-offset: 3px; }
+.note__src:hover { color: #fff; }
+
+/* ---------- 灯箱 ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; background: rgba(3,5,4,.95); padding: 3vw; opacity: 0; transition: opacity .2s var(--ease-out); }
+.lightbox[hidden] { display: none; }
+.lightbox.is-in { opacity: 1; }
+.lightbox__figure { margin: 0; display: flex; flex-direction: column; gap: 14px; max-width: min(1200px, 94vw); max-height: 90vh; }
+.lightbox__figure img { max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 10px; }
+.lightbox__figure figcaption { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; font-size: 13px; color: var(--muted); }
+.lightbox__figure b { color: #fff; font-size: 15px; font-weight: 500; }
+.lightbox__close { position: fixed; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; }
+.lightbox__close:hover { background: rgba(255,255,255,.2); }
+.lightbox__close [data-icon] { width: 18px; height: 18px; }
+.lightbox__nav { position: fixed; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; }
+.lightbox__nav:hover { background: rgba(255,255,255,.2); }
+.lightbox__nav [data-icon] { width: 18px; height: 18px; }
+.lightbox__nav--prev { left: 16px; }
+.lightbox__nav--next { right: 16px; }
+@media (max-width: 1180px) { .notes-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1024px) { .album__head { grid-template-columns: 1fr; gap: 16px; } .album__grid { columns: 3; } }
+@media (max-width: 700px) { .album__grid { columns: 2; } }
+@media (max-width: 560px) { .notes-grid { grid-template-columns: 1fr; } .album__grid { columns: 2; } .lightbox__nav { width: 40px; height: 40px; } }
 
 /* ---------- pip video ---------- */
 .pip {
