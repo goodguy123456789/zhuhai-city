@@ -8,6 +8,7 @@ await mkdir('../../src/vendor/leibox', { recursive: true });
 const entries = [
   ['../../src/components/leibox/card-swap/CardSwap.ts', '../../src/vendor/leibox/card-swap.js'],
   ['../../src/components/leibox/thinking-orb/ThinkingOrb.ts', '../../src/vendor/leibox/thinking-orb.js'],
+  ['../../src/components/leibox/distortion-waves/DistortionWaves.ts', '../../src/vendor/leibox/distortion-waves.js'],
 ];
 
 for (const [entry, outfile] of entries) {

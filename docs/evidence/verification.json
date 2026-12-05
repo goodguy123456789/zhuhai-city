@@ -271,62 +271,62 @@
           {
             "tag": "DIV",
             "cls": "tiles__track",
-            "right": 2020,
-            "left": -44
+            "right": 2038,
+            "left": -26
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--1",
-            "right": 44,
-            "left": -44
-          },
-          {
-            "tag": "SPAN",
-            "cls": "",
-            "right": 17,
-            "left": -17
+            "right": 62,
+            "left": -26
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--8",
-            "right": 772,
-            "left": 684
+            "right": 790,
+            "left": 702
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--9",
-            "right": 876,
-            "left": 788
+            "right": 894,
+            "left": 806
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 849,
-            "left": 815
+            "right": 867,
+            "left": 833
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--10",
-            "right": 980,
-            "left": 892
+            "right": 998,
+            "left": 910
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 953,
-            "left": 919
+            "right": 971,
+            "left": 937
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--1",
-            "right": 1084,
-            "left": 996
+            "right": 1102,
+            "left": 1014
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 1057,
-            "left": 1023
+            "right": 1075,
+            "left": 1041
+          },
+          {
+            "tag": "SPAN",
+            "cls": "tile tile--2",
+            "right": 1206,
+            "left": 1118
           }
         ],
         "brokenImages": [
@@ -570,44 +570,44 @@
           {
             "tag": "DIV",
             "cls": "tiles__track",
-            "right": 2020,
-            "left": -44
+            "right": 1993,
+            "left": -71
           },
           {
             "tag": "SPAN",
             "cls": "tile tile--1",
-            "right": 44,
+            "right": 17,
+            "left": -71
+          },
+          {
+            "tag": "SPAN",
+            "cls": "",
+            "right": -10,
             "left": -44
           },
           {
             "tag": "SPAN",
-            "cls": "",
-            "right": 17,
-            "left": -17
+            "cls": "tile tile--5",
+            "right": 433,
+            "left": 345
           },
           {
             "tag": "SPAN",
-            "cls": "tile tile--5",
-            "right": 460,
+            "cls": "",
+            "right": 406,
             "left": 372
           },
           {
             "tag": "SPAN",
-            "cls": "",
-            "right": 433,
-            "left": 399
-          },
-          {
-            "tag": "SPAN",
             "cls": "tile tile--6",
-            "right": 564,
-            "left": 476
+            "right": 537,
+            "left": 449
           },
           {
             "tag": "SPAN",
             "cls": "",
-            "right": 537,
-            "left": 503
+            "right": 510,
+            "left": 476
           }
         ],
         "brokenImages": [

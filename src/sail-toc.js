@@ -15,6 +15,7 @@ const SECTIONS = [
   ['#overview', '城市'],
   ['#islands', '海岛'],
   ['#culture', '人文'],
+  ['#daynight', '日夜'],
   ['#planner', '向导'],
   ['#stats', '数据'],
   ['#plan', '行程'],

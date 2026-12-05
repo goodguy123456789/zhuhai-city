@@ -101,6 +101,12 @@
 
 实现为 LeiBox `sailing-toc` 的适配（`src/sail-toc.js`）：保留原组件的航路弯曲公式（船心附近向右鼓出）、弹簧跟随（180/24 参数）、滚动速度驱动的倾斜与尾迹扩散、active 链接位移；去掉它的 600×918 独立演示面、示例文章与内部滚动容器，改为绑定 `window.scroll` 与本站的 section 锚点。`sail.html` 由 `tools/build/make-sail.mjs` 从 `index.html` 生成，避免两份内容手工漂移。
 
+### 5.3 日与夜 · WebGL 波纹转场（2026-12-05 追加）
+
+`max.html`（全效版）中的 `#daynight` 区块用 LeiBox `distortion-waves`（MIT，Jakub Antalik）做一次真正的 WebGL2 转场：卡片里先放白天的日月贝航拍，按下「入夜」后，一段带 DOM 折射、色散与颗粒的液体波纹从下往上扫过，把夜景推上来；再按一次反向回到白天。
+
+该区块只注入全效版（`tools/build/daynight-section.html` + `make-max.mjs`），经典版与帆船版不含它；实现要点（`src/components/leibox-mounts.js` → `initDayNight`）：载入组件后把两层演示内容换成自己的照片与图注，隐藏类型/色板控件，把 CTA 改成白色胶囊「入夜 / 天亮」，并通过 `onRevealedChange` 同步按钮文案与左侧状态行。卡片尺寸、圆角与阴影通过注入 Shadow DOM 样式覆盖；无 WebGL2 或减少动态效果时组件自身回退为淡变。
+
 ## 6. 图片与文案
 
 - 摄影：Wikimedia Commons，CC BY-SA / CC0，逐张署名见 `CREDITS.md`；裁切与调色仅用于版式。

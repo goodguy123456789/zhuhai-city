@@ -17,8 +17,8 @@ html = html.replace(
 </nav>`,
 );
 html = html.replace(
-  '<a class="sail-switch" href="sail.html">帆船版目录</a>',
-  '<a class="sail-switch" href="index.html">经典版</a>',
+  '<span class="version-links">经典版 · <a href="sail.html">帆船版</a> · <a href="max.html">全效版</a></span>',
+  '<span class="version-links"><a href="index.html">经典版</a> · 帆船版 · <a href="max.html">全效版</a></span>',
 );
 html = html.replace(
   '<script type="module" src="src/main.js"></script>',

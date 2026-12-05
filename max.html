@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>珠海 · 城市尽头是海｜百岛之城城市展示</title>
+<meta name="description" content="珠海城市展示：146 座海岛、55 公里情侣路、690 公里海岸线。看海、上岛、吃一顿海鲜，把日子过慢。">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="珠海 · 城市尽头是海">
+<meta property="og:description" content="146 座海岛，55 公里情侣路，一座适合把日子过慢的城。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icons/waves.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/noto-sans-sc-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero-poster.jpg" as="image">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body class="sail-mode">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<!-- 帆船目录（LeiBox sailing-toc 适配）：船沿虚线随滚动航行，点击跳转章节 -->
+<nav class="sail-toc" data-sail-toc aria-label="帆船目录">
+  <div class="sail-toc__rail" data-sail-rail></div>
+  <ul class="sail-links" data-sail-links></ul>
+</nav>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav" data-nav>
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="珠海 ZHUHAI 首页">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M3 21c3.2-3.4 6.6-3.4 9.8 0 3.2 3.4 6.6 3.4 9.8 0 1.8-1.9 3.6-2.8 5.4-2.6"/>
+          <path d="M3 26c3.2-3.4 6.6-3.4 9.8 0 3.2 3.4 6.6 3.4 9.8 0 1.8-1.9 3.6-2.8 5.4-2.6"/>
+          <circle cx="16" cy="9" r="4.2"/>
+        </svg>
+      </span>
+      <span class="brand__text">珠海<span class="brand__en">ZHUHAI</span></span>
+    </a>
+
+    <nav class="nav__links" aria-label="主要导航">
+      <div class="nav__item">
+        <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-city" data-menu-trigger="city">城市
+          <span class="chev" data-icon="chevron-down" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="nav__item">
+        <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-islands" data-menu-trigger="islands">海岛
+          <span class="chev" data-icon="chevron-down" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="nav__item">
+        <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-culture" data-menu-trigger="culture">人文
+          <span class="chev" data-icon="chevron-down" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="nav__item">
+        <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-plan" data-menu-trigger="plan">行程
+          <span class="chev" data-icon="chevron-down" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+
+    <a class="pill pill--edition" href="#planner" data-nav-pill>
+      <span class="pill__dot" aria-hidden="true"></span>百岛之城 · 2026
+    </a>
+
+    <div class="nav__right">
+      <a class="nav__text-link" href="#practical">实用信息</a>
+      <a class="btn btn--sm" href="#planner">规划行程</a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单" data-burger>
+        <span data-icon="menu" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- morphing dropdown panel (Transitions.dev dropdown-menu-morph) -->
+  <div class="nav-pop" id="nav-pop" data-open="false" aria-hidden="true">
+    <div class="nav-pop__menu">
+      <div class="nav-pop__col" data-menu-panel="city" hidden>
+        <p class="eyebrow">城市</p>
+        <a href="#overview">城市概览<span>一座城与一片海</span></a>
+        <a href="#coast">情侣路<span>55 公里滨海线</span></a>
+        <a href="#hengqin">横琴<span>金融岛与口岸</span></a>
+        <a href="#oldtown">香洲老城<span>早茶与骑楼</span></a>
+      </div>
+      <div class="nav-pop__col" data-menu-panel="islands" hidden>
+        <p class="eyebrow">海岛</p>
+        <a href="#islands">东澳岛<span>40 分钟船程</span></a>
+        <a href="#islands">外伶仃岛<span>80 分钟船程</span></a>
+        <a href="#islands">桂山岛<span>海鲜与灯塔</span></a>
+        <a href="#ferry">跳岛航线<span>船班与票价</span></a>
+      </div>
+      <div class="nav-pop__col" data-menu-panel="culture" hidden>
+        <p class="eyebrow">人文</p>
+        <a href="#culture">珠海渔女<span>城市的第一张脸</span></a>
+        <a href="#culture">唐家湾<span>百年侨村</span></a>
+        <a href="#culture">会同村<span>青砖巷子</span></a>
+        <a href="#opera">日月贝<span>野狸岛上的剧院</span></a>
+      </div>
+      <div class="nav-pop__col" data-menu-panel="plan" hidden>
+        <p class="eyebrow">行程</p>
+        <a href="#planner">一日看海<span>日出到日落</span></a>
+        <a href="#planner">两日跳岛<span>住一晚岛上</span></a>
+        <a href="#planner">三日慢游<span>城市与海岛</span></a>
+        <a href="#practical">实用信息<span>船班 · 通关 · 天气</span></a>
+      </div>
+      <div class="nav-pop__aside">
+        <p class="eyebrow">本月推荐</p>
+        <p class="nav-pop__note">十一月到二月，是珠海最舒服的季节。海风凉，天色透。</p>
+        <a class="t-learn" href="#planner">看当季行程<span class="t-learn-chevron" data-icon="arrow-up-right" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" hidden data-mobile-menu>
+    <div class="mobile-menu__scroll">
+      <div class="acc" data-accordion>
+        <div class="acc__item">
+          <div class="acc__h"><button class="acc__trigger" type="button" aria-expanded="false" aria-controls="m-city">城市<span data-icon="chevron-down" aria-hidden="true"></span></button></div>
+          <div class="acc__panel" id="m-city"><div class="acc__inner">
+            <a href="#overview">城市概览</a><a href="#coast">情侣路</a><a href="#hengqin">横琴</a><a href="#oldtown">香洲老城</a>
+          </div></div>
+        </div>
+        <div class="acc__item">
+          <div class="acc__h"><button class="acc__trigger" type="button" aria-expanded="false" aria-controls="m-islands">海岛<span data-icon="chevron-down" aria-hidden="true"></span></button></div>
+          <div class="acc__panel" id="m-islands"><div class="acc__inner">
+            <a href="#islands">东澳岛</a><a href="#islands">外伶仃岛</a><a href="#islands">桂山岛</a><a href="#ferry">跳岛航线</a>
+          </div></div>
+        </div>
+        <div class="acc__item">
+          <div class="acc__h"><button class="acc__trigger" type="button" aria-expanded="false" aria-controls="m-culture">人文<span data-icon="chevron-down" aria-hidden="true"></span></button></div>
+          <div class="acc__panel" id="m-culture"><div class="acc__inner">
+            <a href="#culture">珠海渔女</a><a href="#culture">唐家湾</a><a href="#culture">会同村</a><a href="#opera">日月贝</a>
+          </div></div>
+        </div>
+        <div class="acc__item">
+          <div class="acc__h"><button class="acc__trigger" type="button" aria-expanded="false" aria-controls="m-plan">行程<span data-icon="chevron-down" aria-hidden="true"></span></button></div>
+          <div class="acc__panel" id="m-plan"><div class="acc__inner">
+            <a href="#planner">一日看海</a><a href="#planner">两日跳岛</a><a href="#planner">三日慢游</a><a href="#practical">实用信息</a>
+          </div></div>
+        </div>
+      </div>
+      <a class="btn btn--wide" href="#planner">规划行程</a>
+      <p class="mobile-menu__meta">百岛之城 · 2026</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__media">
+      <video class="hero__video" src="assets/video/hero-loop.webm" poster="assets/img/hero-poster.jpg"
+             muted playsinline autoplay loop preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <div class="hero__scrim" aria-hidden="true"></div>
+    </div>
+    <div class="hero__inner">
+      <p class="hero__eyebrow"><span class="dot"></span>珠海 · 北纬 22°</p>
+      <h1 class="hero__title" id="hero-title">城市尽头<br>是海</h1>
+      <p class="hero__sub">146 座海岛，55 公里情侣路，一座适合把日子过慢的城。</p>
+      <div class="hero__actions">
+        <a class="btn" href="#islands">上岛看看</a>
+      </div>
+      <a class="hero__secondary" href="#planner">
+        <span class="avatars" aria-hidden="true">
+          <span class="avatar avatar--a">海</span><span class="avatar avatar--b">珠</span><span class="avatar avatar--c">唐</span>
+        </span>
+        <span>本地人带路</span>
+      </a>
+    </div>
+    <div class="hero__hint" aria-hidden="true"><span>向下滚动</span><span class="hero__line"></span></div>
+  </section>
+
+  <!-- ============ 1 · SEE ============ -->
+  <section class="section section--lead" id="overview">
+    <h2 class="h2 blur-text" data-reveal>珠海不只有海<br><span class="dim">还有山、岛和<br class="m-only">慢下来的时间</span></h2>
+    <div class="media-row" data-reveal>
+      <figure class="media-card" id="opera">
+        <img src="assets/img/card-opera.jpg" alt="夜晚亮灯的珠海大剧院日月贝，倒影落在海面上" loading="lazy" decoding="async" width="1200" height="900">
+        <figcaption class="media-card__cap">日月贝 · 野狸岛</figcaption>
+      </figure>
+      <figure class="media-card">
+        <img src="assets/img/card-coast.jpg" alt="夜晚的情侣路与前山桥，灯光落在水面" loading="lazy" decoding="async" width="1200" height="900">
+        <figcaption class="media-card__cap">情侣路 · 香炉湾</figcaption>
+      </figure>
+      <figure class="media-card">
+        <img src="assets/img/card-gongbei.jpg" alt="拱北莲花路夜市的霓虹与人群" loading="lazy" decoding="async" width="1200" height="900">
+        <figcaption class="media-card__cap">拱北 · 莲花路</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 2 · COAST FEATURE CARD ============ -->
+  <section class="section" id="coast">
+    <div class="feature-card" data-reveal>
+      <div class="feature-card__copy">
+        <h2 class="h3">一条路<br>串起整座城</h2>
+        <p class="body-lg">55 公里情侣路，从香炉湾一直铺到唐家湾。骑一段，停一段，海一直在右手边。</p>
+        <a class="link" href="#stats">看骑行数据</a>
+      </div>
+      <div class="feature-card__visual">
+        <div class="route-card">
+          <div class="route-card__head">
+            <span class="route-card__kicker">情侣路 · 骑行</span>
+            <span class="route-card__badge">55 km</span>
+          </div>
+          <ol class="route-card__stops">
+            <li><span class="route-card__dot"></span><span>香炉湾</span><time>06:12</time></li>
+            <li><span class="route-card__dot"></span><span>珠海渔女</span><time>06:40</time></li>
+            <li><span class="route-card__dot"></span><span>野狸岛</span><time>07:25</time></li>
+            <li><span class="route-card__dot"></span><span>唐家湾</span><time>09:10</time></li>
+          </ol>
+          <div class="route-card__foot"><span>全程 3 小时</span><span class="route-card__line"></span><span>日出 06:12</span></div>
+        </div>
+        <span class="chip chip--float" aria-hidden="true"><span data-icon="sunrise"></span>海风 3 级</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 · ISLANDS ============ -->
+  <section class="section" id="islands">
+    <h2 class="h2 blur-text" data-reveal>出门即海岛<br><span class="dim">转身是城市</span></h2>
+    <div class="col-row">
+      <article class="col" data-reveal>
+        <div class="col__media">
+          <img src="assets/img/card-island.jpg" alt="东澳岛的海湾与山脊，海水呈深绿色" loading="lazy" decoding="async" width="1200" height="900">
+          <div class="ui ui--ferry" aria-hidden="true">
+            <div class="ui__row ui__row--head"><span>香洲港 → 东澳岛</span><span class="ui__tag">今日</span></div>
+            <div class="ui__row"><span>08:20</span><span class="ui__muted">满</span><b>¥85</b></div>
+            <div class="ui__row ui__row--active"><span>10:00</span><span class="ui__muted">余 32</span><b>¥85</b></div>
+            <div class="ui__row"><span>14:30</span><span class="ui__muted">余 58</span><b>¥85</b></div>
+            <div class="ui__btn">订一张船票</div>
+          </div>
+        </div>
+        <h3 class="col__title">跳岛航线</h3>
+        <p class="col__text">香洲港出发，40 分钟到东澳，80 分钟到外伶仃。<a class="u" href="#ferry">船班表</a></p>
+      </article>
+      <article class="col" data-reveal style="--d:80ms">
+        <div class="col__media">
+          <img src="assets/img/card-bridge.jpg" alt="港珠澳大桥跨越大海，桥塔立在雾色中" loading="lazy" decoding="async" width="1400" height="900">
+          <div class="ui ui--cross" aria-hidden="true">
+            <div class="ui__row ui__row--head"><span>一小时生活圈</span></div>
+            <div class="ui__cross-row"><span>港珠澳大桥</span><b>40 min</b><span class="ui__muted">到香港</span></div>
+            <div class="ui__cross-row"><span>拱北口岸</span><b>5 min</b><span class="ui__muted">到澳门</span></div>
+            <div class="ui__cross-row"><span>广珠城轨</span><b>59 min</b><span class="ui__muted">到广州南</span></div>
+          </div>
+        </div>
+        <h3 class="col__title">一小时生活圈</h3>
+        <p class="col__text">港珠澳大桥 40 分钟到香港，拱北口岸 5 分钟过关到澳门。<a class="u" href="#practical">通关时间</a></p>
+      </article>
+      <article class="col" data-reveal style="--d:160ms">
+        <div class="col__media">
+          <img src="assets/img/card-green.jpg" alt="野狸岛的绿道与跨海步桥，傍晚天色" loading="lazy" decoding="async" width="1200" height="900">
+          <div class="ui ui--trail" aria-hidden="true">
+            <div class="ui__trail-head"><span data-icon="bike"></span><b>野狸岛环线</b></div>
+            <svg class="ui__trailmap" viewBox="0 0 220 90" fill="none" aria-hidden="true">
+              <path d="M8 70C40 70 38 26 74 26s28 40 62 40 34-34 66-34" stroke="rgba(255,255,255,.25)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M8 70C40 70 38 26 74 26s28 40 62 40 34-34 66-34" stroke="#2BD9A3" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 7"/>
+              <circle cx="74" cy="26" r="4" fill="#2BD9A3"/><circle cx="136" cy="66" r="4" fill="#fff"/>
+            </svg>
+            <div class="ui__trail-foot"><span>8.6 km</span><span>·</span><span>爬升 40 m</span></div>
+          </div>
+        </div>
+        <h3 class="col__title">100 公里绿道</h3>
+        <p class="col__text">从海边的骑行道骑进凤凰山，全程不碰机动车。<a class="u" href="#stats">路线</a></p>
+      </article>
+    </div>
+
+    <div class="island-deck" data-reveal>
+      <div class="island-deck__copy">
+        <p class="eyebrow">挑一座岛</p>
+        <h3 class="h3">把周末<br>扔到海上</h3>
+        <p class="body-lg">四座岛，四种过法。拖动最上面那张照片，或者直接点一下——下一座岛会自己浮上来。</p>
+        <div class="island-deck__meta">
+          <span class="island-deck__index"><b data-deck-index>01</b> / 04</span>
+          <span class="island-deck__now" data-deck-now aria-live="polite">东澳岛 · 船程 40 分钟</span>
+        </div>
+      </div>
+      <div class="island-deck__stage">
+        <div class="island-swap" data-island-swap></div>
+        <p class="island-deck__hint">拖动 · 点击 · 方向键</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · MAP CARD ============ -->
+  <section class="section" id="ferry">
+    <h2 class="h2 blur-text" data-reveal>沿着海岸线<br>读懂珠海</h2>
+    <div class="map-card" data-reveal>
+      <div class="map-card__bg">
+        <img src="assets/img/map-coast.jpg" alt="从海面望向珠海海岸线与岛屿" loading="lazy" decoding="async" width="1600" height="900">
+      </div>
+      <div class="map-card__dots" aria-hidden="true"></div>
+      <span class="map-label map-label--city" aria-hidden="true">香洲</span>
+      <span class="map-label map-label--hengqin" aria-hidden="true">横琴</span>
+      <span class="map-label map-label--island" aria-hidden="true">东澳岛</span>
+      <span class="map-label map-label--island2" aria-hidden="true">外伶仃</span>
+      <div class="map-card__copy">
+        <h3 class="h3">跳岛航线</h3>
+        <p class="body-lg">从香洲港出发，一天可以跳三座岛。船不大，海很近，手机信号会断一会儿——这正是上岛的理由。</p>
+        <a class="link" href="#planner">看航线与船班</a>
+      </div>
+      <div class="ticket" aria-hidden="true">
+        <div class="ticket__top">
+          <span class="ticket__kicker">船票 · 单程</span>
+          <span class="ticket__no">No. 0781</span>
+        </div>
+        <div class="ticket__route"><b>香洲港</b><span class="ticket__arrow">→</span><b>东澳岛</b></div>
+        <div class="ticket__meta"><span>11 月 18 日</span><span>10:00</span><span>¥85</span></div>
+        <div class="ticket__stub" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · CULTURE ============ -->
+  <section class="section" id="culture">
+    <h2 class="h2 blur-text" data-reveal>从渔村到湾区<br><span class="dim">每一种生活都能安放</span></h2>
+    <div class="col-row">
+      <article class="col" id="oldtown" data-reveal>
+        <div class="col__media col__media--tall">
+          <img src="assets/img/card-oldtown.jpg" alt="香洲老城的城墙与中式楼阁，背景是新城高楼" loading="lazy" decoding="async" width="1200" height="900">
+        </div>
+        <h3 class="col__title">香洲老城</h3>
+        <p class="col__text">早茶、骑楼和菜市场，珠海最日常的一面。</p>
+      </article>
+      <article class="col" id="hengqin" data-reveal style="--d:80ms">
+        <div class="col__media col__media--tall">
+          <img src="assets/img/card-hengqin.jpg" alt="横琴新区的现代建筑群" loading="lazy" decoding="async" width="1200" height="900">
+        </div>
+        <h3 class="col__title">横琴</h3>
+        <p class="col__text">30 分钟车程，从海岛到金融岛。</p>
+      </article>
+      <article class="col" data-reveal style="--d:160ms">
+        <div class="col__media col__media--tall">
+          <img src="assets/img/card-tangjiawan.jpg" alt="唐家湾山房路的牌坊与步行街" loading="lazy" decoding="async" width="1200" height="900">
+        </div>
+        <h3 class="col__title">唐家湾</h3>
+        <p class="col__text">百年侨村，青砖巷子里藏着咖啡馆。</p>
+      </article>
+    </div>
+    <div class="center-cta" data-reveal><a class="pill pill--outline" href="#planner">查看完整行程</a></div>
+  </section>
+
+  <!-- ============ 5.1 · DAY / NIGHT ============ -->
+  <section class="section" id="daynight">
+    <div class="daynight">
+      <div class="daynight__copy">
+        <p class="eyebrow">日与夜</p>
+        <h2 class="h3 blur-text" data-reveal>同一座日月贝<br><span class="dim">两个时刻</span></h2>
+        <p class="body-lg" data-reveal>按下「入夜」，海面先起一层波纹，再把夜晚推上来。再按一次，天亮。</p>
+        <p class="daynight__state" data-daynight-state aria-live="polite">现在 · 白天</p>
+      </div>
+      <div class="daynight__stage" data-daynight data-reveal></div>
+    </div>
+  </section>
+
+  <!-- ============ 6 · GUIDE ============ -->
+  <section class="section section--purple" id="planner">
+    <h2 class="h2 blur-text" data-reveal>把行程交给<br>一位本地向导</h2>
+    <div class="guide-grid">
+      <article class="guide-card guide-card--main" data-reveal>
+        <div class="planner">
+          <div class="planner__screen">
+            <div class="planner__msg">
+              <span class="planner__orb" data-guide-orb aria-hidden="true"></span>
+              <p>想在珠海待<span id="plan-days-label">三天</span>，<span id="plan-mood-label">看海，不想赶</span>。</p>
+            </div>
+            <div class="planner__chips" role="group" aria-label="行程偏好">
+              <button class="chip chip--select is-on" type="button" data-days="3" data-mood="sea">三天 · 看海</button>
+              <button class="chip chip--select" type="button" data-days="2" data-mood="island">两天 · 跳岛</button>
+              <button class="chip chip--select" type="button" data-days="3" data-mood="food">三天 · 美食</button>
+            </div>
+            <div class="planner__out" data-plan-output aria-live="polite"></div>
+            <button class="planner__gen" type="button" data-plan-generate>重新生成一条路线<span data-icon="arrow-right" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="guide-card__copy">
+          <h3 class="guide-card__title">你的专属向导 <span class="spark" data-icon="sparkles" aria-hidden="true"></span></h3>
+          <p class="guide-card__text">说一句想看海，它给你一条不赶时间的路线。船班、日落时间和吃海鲜的地方，都在里面。</p>
+        </div>
+      </article>
+      <article class="guide-card" data-reveal style="--d:120ms">
+        <div class="guide-media">
+          <img src="assets/img/card-seascape.jpg" alt="外伶仃岛外的海面，远处有小岛" loading="lazy" decoding="async" width="1200" height="900">
+          <button class="play" type="button" data-pip-play aria-label="播放：为什么是珠海">
+            <span class="play__ring" aria-hidden="true"></span><span data-icon="play" aria-hidden="true"></span>
+          </button>
+          <div class="guide-media__meta">
+            <span class="guide-media__name">阿海</span>
+            <span class="guide-media__role">淇澳岛 · 带路 6 年</span>
+          </div>
+        </div>
+        <div class="guide-card__copy">
+          <h3 class="guide-card__title">听听本地人怎么说</h3>
+          <p class="guide-card__text">三段短片，讲他们为什么留在岛上。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 7 · TILE GRID ============ -->
+  <section class="section section--blue" id="things">
+    <div class="things__head">
+      <h2 class="h2 blur-text" data-reveal>一座城的<br>100 种打开方式</h2>
+      <p class="body-lg things__lede" data-reveal>从一碗及第粥到一场海上日落，珠海的可选项比想象中多。挑一个，明天就去。</p>
+    </div>
+    <div class="tiles" data-reveal>
+            <div class="tiles__row" data-marquee>
+        <div class="tiles__track">
+          <span class="tile tile--1" data-icon="utensils"></span>
+          <span class="tile tile--2" data-icon="fish"></span>
+          <span class="tile tile--3" data-icon="bike"></span>
+          <span class="tile tile--4" data-icon="sailboat"></span>
+          <span class="tile tile--5" data-icon="tent"></span>
+          <span class="tile tile--6" data-icon="coffee"></span>
+          <span class="tile tile--7" data-icon="camera"></span>
+          <span class="tile tile--8" data-icon="waves"></span>
+          <span class="tile tile--9" data-icon="music"></span>
+          <span class="tile tile--10" data-icon="landmark"></span>
+        </div>
+      </div>
+      <div class="tiles__row tiles__row--reverse" data-marquee>
+        <div class="tiles__track">
+          <span class="tile tile--11" data-icon="ship"></span>
+          <span class="tile tile--12" data-icon="leaf"></span>
+          <span class="tile tile--13" data-icon="mountain"></span>
+          <span class="tile tile--14" data-icon="sunrise"></span>
+          <span class="tile tile--15" data-icon="shell"></span>
+          <span class="tile tile--16" data-icon="wind"></span>
+          <span class="tile tile--17" data-icon="map"></span>
+          <span class="tile tile--18" data-icon="sun"></span>
+          <span class="tile tile--19" data-icon="anchor"></span>
+          <span class="tile tile--20" data-icon="sparkles"></span>
+        </div>
+      </div>
+      <div class="tiles__row" data-marquee>
+        <div class="tiles__track">
+          <span class="tile tile--21" data-icon="route"></span>
+          <span class="tile tile--22" data-icon="map-pin"></span>
+          <span class="tile tile--23" data-icon="clock"></span>
+          <span class="tile tile--24" data-icon="thermometer-sun"></span>
+          <span class="tile tile--25" data-icon="camera"></span>
+          <span class="tile tile--26" data-icon="tent"></span>
+          <span class="tile tile--27" data-icon="sailboat"></span>
+          <span class="tile tile--28" data-icon="music"></span>
+          <span class="tile tile--29" data-icon="utensils"></span>
+          <span class="tile tile--30" data-icon="sunrise"></span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ 8 · SPEED ============ -->
+  <section class="section" id="practical">
+    <div class="speed__head">
+      <h2 class="h2 blur-text" data-reveal>湾区速度<br><span class="dim">海岛节奏</span></h2>
+      <p class="body-lg" data-reveal>一条桥连着三座城，一张船票换一座岛。珠海把两种速度放在同一座城里。</p>
+      <div class="chip-row" data-reveal>
+        <span class="chip chip--ghost">查船班</span>
+        <span class="chip chip--ghost">看天气</span>
+        <span class="chip chip--ghost">找机位</span>
+      </div>
+    </div>
+    <div class="terminal-card" data-reveal>
+      <div class="terminal">
+        <div class="terminal__bar"><span></span><span></span><span></span><b>zhuhai — 行程终端</b></div>
+        <div class="terminal__body">
+          <p><span class="t-prompt">?</span> 从哪里出发</p>
+          <p class="t-line"><span class="t-check" data-icon="check" aria-hidden="true"></span>香洲港</p>
+          <p><span class="t-prompt">?</span> 想去哪座岛</p>
+          <p class="t-line"><span class="t-check" data-icon="check" aria-hidden="true"></span>东澳岛 · 10:00 班次</p>
+          <pre>success  route ready
+  08:40  香洲港 取票
+  10:00  出发 · 40 min
+  10:40  东澳岛 南沙湾
+  18:20  返程 · 看日落</pre>
+        </div>
+      </div>
+      <div class="float-panel float-panel--weather">
+        <p class="eyebrow">现在</p>
+        <div class="weather"><b>22°</b><span>多云 · 东北风 3 级</span></div>
+        <div class="weather__bar"><span style="width:64%"></span></div>
+        <p class="weather__note">适合上岛</p>
+      </div>
+      <div class="float-panel float-panel--ferry">
+        <p class="eyebrow">下一班</p>
+        <p class="float-panel__big">10:00</p>
+        <p class="float-panel__meta">香洲港 · 还有 12 个座位</p>
+      </div>
+      <div class="orb" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 9 · STATEMENT ============ -->
+  <section class="section section--statement" aria-label="城市宣言">
+    <h2 class="statement blur-text" data-reveal>没有比珠海<br>更适合慢下来的地方</h2>
+  </section>
+
+  <!-- ============ 10 · STATS ============ -->
+  <section class="section section--green" id="stats">
+    <div class="stats-grid">
+      <div class="stats__copy">
+        <p class="eyebrow eyebrow--green">中国最长的滨海路之一</p>
+        <h2 class="h3">把一条路<br>骑成一种习惯</h2>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat__label">情侣路</span>
+            <span class="stat__num"><span data-countup data-to="55">0</span><i>km</i></span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">海岛</span>
+            <span class="stat__num"><span data-countup data-to="146">0</span><i>座</i></span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">海岸线</span>
+            <span class="stat__num"><span data-countup data-to="690">0</span><i>km</i></span>
+          </div>
+        </div>
+        <p class="quote-line">从香炉湾的日出骑到唐家湾的日落，一天刚好。中间可以停下来吃三顿饭。</p>
+        <p class="note">数据来自珠海市公开资料，海岸线含海岛岸线</p>
+      </div>
+      <div class="stats__visual" data-reveal>
+        <div class="plan-card">
+          <div class="plan-card__head"><span>珠海 · 三日行程</span><span class="plan-card__tag">已生成</span></div>
+          <div class="plan-card__body">
+            <div class="plan-card__day"><b>D1</b><span>情侣路 · 日月贝</span><time>06:12</time></div>
+            <div class="plan-card__day"><b>D2</b><span>东澳岛 · 南沙湾</span><time>10:00</time></div>
+            <div class="plan-card__day"><b>D3</b><span>唐家湾 · 会同村</span><time>09:30</time></div>
+          </div>
+          <div class="plan-card__foot"><span>含船票与日落时间</span><span class="plan-card__btn">保存</span></div>
+        </div>
+        <img class="float-photo float-photo--1" src="assets/img/card-island2.jpg" alt="" aria-hidden="true" loading="lazy" width="1200" height="900">
+        <img class="float-photo float-photo--2" src="assets/img/card-fishing.jpg" alt="" aria-hidden="true" loading="lazy" width="1200" height="900">
+        <img class="float-photo float-photo--3" src="assets/img/card-opera-day.jpg" alt="" aria-hidden="true" loading="lazy" width="1200" height="900">
+        <img class="float-photo float-photo--4" src="assets/img/card-road.jpg" alt="" aria-hidden="true" loading="lazy" width="1200" height="900">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 · CLIMATE ============ -->
+  <section class="climate" id="climate">
+    <img class="climate__bg" src="assets/img/card-coast.jpg" alt="夜晚的珠海河道与桥梁灯光" loading="lazy" decoding="async" width="1200" height="900">
+    <div class="climate__scrim" aria-hidden="true"></div>
+    <div class="climate__inner">
+      <div class="climate__card" data-reveal>
+        <p class="eyebrow">现在适合来</p>
+        <div class="climate__now"><b>22<span>°C</span></b><span>多云 · 湿度 68%</span></div>
+        <div class="climate__rows">
+          <div><span>年平均气温</span><b>22.5°C</b></div>
+          <div><span>空气优良率</span><b>约 90%</b></div>
+          <div><span>最佳季节</span><b>11 — 2 月</b></div>
+        </div>
+      </div>
+      <div class="climate__copy">
+        <h2 class="h3 blur-text" data-reveal>四季如春<br><span class="dim">风雨有时</span></h2>
+        <p class="body-lg" data-reveal>冬天最冷也有十几度，五月到九月多雨。出门带伞，也带一件薄外套——海边的风比市区凉一点。</p>
+        <a class="link" href="#practical">看逐月天气</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12 · CARE ============ -->
+  <section class="section section--green" id="care">
+    <div class="care-grid">
+      <div class="care__visual" data-reveal>
+        <img src="assets/img/card-harbor.jpg" alt="珠海渔港边停靠的渔船与远处的城市" loading="lazy" decoding="async" width="1200" height="900">
+        <blockquote class="quote-card">
+          <p>搬来第三年，我还是会在下班后绕去海边坐一会儿。</p>
+          <footer><b>林小姐</b><span>从广州搬来 · 住在香洲</span></footer>
+        </blockquote>
+      </div>
+      <div class="care__copy">
+        <h2 class="h3 blur-text" data-reveal>珠海把你<br>照顾得很好</h2>
+        <div class="care__list" data-reveal>
+          <div class="care-row"><b>5 分钟</b><span>拱北口岸步行过关到澳门</span></div>
+          <div class="care-row"><b>40 分钟</b><span>港珠澳大桥直达香港</span></div>
+          <div class="care-row"><b>59 分钟</b><span>城轨到广州南，班次很密</span></div>
+        </div>
+        <p class="body-lg" data-reveal>机场、口岸、高铁站都在一小时车程内。想走就走，想回就回。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 13 · CTA ============ -->
+  <section class="section" id="plan">
+    <div class="cta-card" data-reveal>
+      <div class="cta-card__photos">
+        <img src="assets/img/card-road.jpg" alt="情侣路旁的绿道与海" loading="lazy" decoding="async" width="1200" height="900">
+        <img src="assets/img/card-fishing.jpg" alt="渔港里的小船与海面" loading="lazy" decoding="async" width="1200" height="900">
+      </div>
+      <div class="cta-card__copy">
+        <h2 class="h2">三天<br>够你把珠海走一遍</h2>
+        <ol class="steps">
+          <li><b>01</b><span>看一次海</span></li>
+          <li><b>02</b><span>上一座岛</span></li>
+          <li><b>03</b><span>吃一顿海鲜</span></li>
+        </ol>
+        <a class="btn" href="#planner">生成我的三日行程</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M3 21c3.2-3.4 6.6-3.4 9.8 0 3.2 3.4 6.6 3.4 9.8 0 1.8-1.9 3.6-2.8 5.4-2.6"/>
+          <path d="M3 26c3.2-3.4 6.6-3.4 9.8 0 3.2 3.4 6.6 3.4 9.8 0 1.8-1.9 3.6-2.8 5.4-2.6"/>
+          <circle cx="16" cy="9" r="4.2"/>
+        </svg>
+      </span>
+      <p>百岛之城，向海而生。</p>
+    </div>
+    <nav class="footer__cols" aria-label="页脚导航">
+      <div>
+        <h3>城市</h3>
+        <a href="#overview">城市概览</a>
+        <a href="#coast">情侣路</a>
+        <a href="#hengqin">横琴</a>
+        <a href="#oldtown">香洲老城</a>
+      </div>
+      <div>
+        <h3>海岛</h3>
+        <a href="#islands">东澳岛</a>
+        <a href="#islands">外伶仃岛</a>
+        <a href="#islands">桂山岛</a>
+        <a href="#ferry">跳岛航线</a>
+      </div>
+      <div>
+        <h3>实用</h3>
+        <a href="#practical">船班</a>
+        <a href="#practical">通关</a>
+        <a href="#climate">天气</a>
+        <a href="#care">交通</a>
+      </div>
+      <div>
+        <h3>关于</h3>
+        <a href="#plan">关于本站</a>
+        <a href="#planner" data-pip-play>看一段短片</a>
+        <a href="#stats">数据说明</a>
+        <a href="#top">回到顶部</a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer__bottom">
+    <p>© 2026 珠海城市展示 · 设计演示</p>
+    <p class="footer__credit">摄影图片来自 Wikimedia Commons（CC BY-SA / CC0），作者与许可见 <a class="u" href="CREDITS.md">CREDITS.md</a> · <span class="version-links"><a href="index.html">经典版</a> · <a href="sail.html">帆船版</a> · 全效版</span></p>
+  </div>
+</footer>
+
+<!-- floating "why zhuhai" video -->
+<aside class="pip" id="pip" hidden data-pip aria-label="为什么是珠海 短片">
+  <video class="pip__video" src="assets/video/pip-loop.webm" poster="assets/img/card-island.jpg" muted loop playsinline preload="none"></video>
+  <div class="pip__bar">
+    <button class="pip__play" type="button" data-pip-toggle aria-label="暂停短片"><span data-icon="play" aria-hidden="true"></span></button>
+    <span class="pip__label">为什么是珠海</span>
+    <button class="pip__close" type="button" data-pip-close aria-label="关闭短片"><span data-icon="x" aria-hidden="true"></span></button>
+  </div>
+</aside>
+
+<script type="module" src="src/main.js"></script>
+<script type="module" src="src/sail-toc.js"></script>
+</body>
+</html>

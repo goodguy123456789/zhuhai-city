@@ -521,6 +521,18 @@ section[id], .climate[id], #opera, #oldtown, #hengqin { scroll-margin-top: 72px;
   .island-swap { width: 100%; }
 }
 
+
+/* ---------- 日与夜 · LeiBox distortion-waves 适配 ---------- */
+.daynight { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: center; padding: 24px 0 8px; }
+.daynight__copy .eyebrow { color: rgba(255,255,255,.62); }
+.daynight__copy .h3 { margin: 4px 0 22px; }
+.daynight__state { margin-top: 26px; font-family: var(--font-en); font-size: 11px; letter-spacing: .14em; color: var(--accent); }
+.daynight__stage { position: relative; width: 100%; max-width: 720px; justify-self: end; }
+@media (max-width: 1024px) {
+  .daynight { grid-template-columns: 1fr; gap: 28px; }
+  .daynight__stage { justify-self: start; }
+}
+
 /* ---------- map card ---------- */
 .map-card {
   position: relative; border-radius: var(--radius); overflow: hidden; min-height: 640px;
@@ -856,6 +868,8 @@ section[id], .climate[id], #opera, #oldtown, #hengqin { scroll-margin-top: 72px;
 .sail-links a.is-active { color: #fff; font-weight: 500; transform: translateX(2px); }
 .sail-switch { color: rgba(255,255,255,.62); text-decoration: underline; text-underline-offset: 3px; }
 .sail-switch:hover { color: #fff; }
+.version-links a { color: rgba(255,255,255,.62); text-decoration: underline; text-underline-offset: 3px; }
+.version-links a:hover { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .sail-links a { transition: none; }
 }

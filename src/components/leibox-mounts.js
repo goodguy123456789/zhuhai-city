@@ -9,6 +9,7 @@
  */
 import { mount as mountCardSwap } from '../vendor/leibox/card-swap.js';
 import { mount as mountThinkingOrb } from '../vendor/leibox/thinking-orb.js';
+import { mount as mountDistortionWaves } from '../vendor/leibox/distortion-waves.js';
 
 const ISLANDS = [
   { title: '东澳岛', meta: '船程 40 分钟 · 南沙湾', src: 'assets/img/card-island.jpg' },
@@ -104,5 +105,71 @@ export function initGuideOrb(root = document) {
     setState('done');
     window.setTimeout(() => setState('idle'), 1600);
   });
+  return component;
+}
+
+
+const DAY_NIGHT = {
+  day: { src: 'assets/img/card-opera-aerial.jpg', label: '白天 · 日月贝' },
+  night: { src: 'assets/img/card-opera.jpg', label: '夜晚 · 日月贝' },
+};
+
+export function initDayNight(root = document) {
+  const host = root.querySelector('[data-daynight]');
+  if (!host) return null;
+  const stateEl = root.querySelector('[data-daynight-state]');
+  const figure = ({ src, label }) => `
+    <figure class="dw-photo">
+      <img src="${src}" alt="${label}" loading="eager" decoding="async">
+      <figcaption>${label}</figcaption>
+    </figure>`;
+
+  let component;
+  try {
+    component = mountDistortionWaves(host, {
+      type: 'vertical',
+      palette: 'green',
+      revealed: false,
+      showControls: false,
+      onRevealedChange: (revealed) => sync(revealed),
+    });
+  } catch (error) {
+    console.warn('day/night wave unavailable', error);
+    host.remove();
+    return null;
+  }
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .dw-scene { background: transparent !important; min-height: 0 !important; padding: 0 !important; height: auto !important; }
+    .dw-stage { width: 100% !important; }
+    .dw-card { width: 100% !important; max-width: 640px !important; height: clamp(360px, 44vw, 520px) !important; border-radius: 20px !important; background: #0a0f0d !important; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+    .dw-layer { height: 100% !important; }
+    .dw-photo { position: relative; width: 100%; height: 100%; margin: 0; }
+    .dw-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .dw-photo figcaption { position: absolute; left: 18px; top: 18px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.52); color: #fff; font-size: 12px; letter-spacing: .04em; font-family: "Noto Sans SC", "PingFang SC", sans-serif; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .dw-overlay { padding: 16px !important; justify-content: flex-end !important; align-items: flex-end !important; }
+    .dw-cta { width: auto !important; align-self: flex-end !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; background: #fff !important; color: #000 !important; border: 0 !important; border-radius: 999px !important; min-height: 44px !important; padding: 0 24px !important; font-size: 14px !important; font-weight: 500 !important; font-family: "Noto Sans SC", "PingFang SC", sans-serif !important; cursor: pointer; }
+    .dw-cta:hover { background: #e6e6e6 !important; }
+    .dw-cta svg, .dw-cta span[aria-hidden] { display: none !important; }
+    .dw-controls { display: none !important; }
+  `;
+  component.root.append(style);
+
+  const contentLayer = component.root.querySelector('[data-dw-layer="content"]');
+  const revealedLayer = component.root.querySelector('[data-dw-layer="revealed"]');
+  const cta = component.root.querySelector('[data-dw-cta]');
+  if (contentLayer) contentLayer.innerHTML = figure(DAY_NIGHT.day);
+  if (revealedLayer) revealedLayer.innerHTML = figure(DAY_NIGHT.night);
+
+  function sync(revealed) {
+    if (cta) {
+      cta.textContent = revealed ? '天亮' : '入夜';
+      cta.setAttribute('aria-label', revealed ? '切换到白天' : '切换到夜晚');
+    }
+    if (stateEl) stateEl.textContent = revealed ? '现在 · 夜晚' : '现在 · 白天';
+  }
+  sync(false);
+
   return component;
 }
