@@ -54,7 +54,7 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 | 带海声的短片 | ![海声](docs/screenshots/audio.jpg) |
 | 珠海相册 + 灯箱 | ![相册](docs/screenshots/album.jpg) |
 | 小红书笔记墙 | ![笔记](docs/screenshots/notes.jpg) |
-| 机位地图 | ![地图](docs/screenshots/map.jpg) |
+| 真实比例机位地图 | ![地图](docs/screenshots/map.jpg) |
 | 全效版 · 纪念品 | ![纪念品](docs/screenshots/keepsakes.jpg) |
 | 四段海岸线 | ![手风琴](docs/screenshots/accordion.jpg) |
 | 原片 / 海报 | ![对比](docs/screenshots/compare.jpg) |
@@ -81,7 +81,7 @@ cd tools/build && node make-sail.mjs && node make-max.mjs
 - **大湾区板块**：40 min 香港、24 h 澳门、60 min 深圳、30 min 江门，附横琴口岸与澳门轻轨横琴线说明。
 - **珠海相册**：8 张公开授权实拍，瀑布流 + 灯箱（← → 切换、Esc 关闭），每张附机位与时间。
 - **小红书笔记**：4 篇公开笔记的转述与整理，附原笔记链接；配图使用站内实拍，不转载笔记图片。
-- **机位地图**：8 个坐标点，点圆点或按 Tab 选中后 Enter，直接打开对应照片。
+- **真实比例机位地图**：Natural Earth 10m 海岸线 + Leaflet，真实经纬度与比例尺；可拖拽、滚轮缩放；8 个机位分市区 / 离岛，叠一条 35 km、6 站的一日路线；点数字或列表项看照片。
 - **全效版「把珠海带走」**：3 张自制的珠海邮票、5 个悬挂相框、3 张撕边旅行便签；全部用站内实拍与本地排版生成。
 - **三档响应式**：1440 / 768 / 375 实测无横向滚动；移动端全屏菜单、手风琴、汉堡切 X。
 - **无障碍**：axe 扫描 0 项违规，标题标点规范，键盘可达、Esc 关闭浮层、焦点返回。
@@ -173,7 +173,7 @@ node tools/serve.mjs
 | 换页水波 | 全效版点「帆船版」→ 全屏水波覆盖 375/1440、显示目的地、自动跳转；Esc 取消后留在原页并解锁滚动 |
 | 相册灯箱 | 8 张照片；点击打开、→ 切到下一张、Esc 关闭并解锁、焦点回到缩略图；375 两列 |
 | 笔记墙 | 4 张笔记卡；外链 `target=_blank rel=noopener`；桌面四列、1024 两列、560 单列 |
-| 机位地图 | 8 个 pin；点击/键盘都能打开灯箱；与相册顺序一一对应 |
+| 机位地图 | 真实经纬度/比例尺；鼠标拖拽改变地图位移、滚轮缩放；市区 cluster 点击放大到 14 级显示 1–4；路线开关可移除/恢复 polyline；列表 8 项都能开灯箱 |
 | 四段海岸线 | image-accordion 四张照片；悬停/点按展开，键盘可操作 |
 | 同构图对比 | image-compare 拖动分隔线；原片与海报同构图 |
 | 纪念品 | 3 张邮票、5 个相框、3 张便签；仅全效版，375 宽无横向滚动 |
@@ -191,6 +191,9 @@ src/styles.css          设计令牌、布局、动效、响应式
 src/main.js             导航、进场、画中画、锚点
 src/planner.js          行程生成器
 src/album.js            相册灯箱
+src/real-map.js         真实比例地图 + 一日路线
+assets/map/             裁剪后的 Natural Earth 海岸线
+assets/vendor/leaflet/  Leaflet 1.9.4（BSD-2）
 src/components/         五项源码复用 + LeiBox 适配
 src/components/leibox/  LeiBox 源码（card-swap / thinking-orb）
 src/vendor/leibox/      打包后的浏览器 ESM
@@ -205,6 +208,8 @@ assets-plan.json        素材计划与组件复用登记
 ```
 
 ## 组件与自建说明
+
+- 地图底图：Natural Earth 1:10m land（public domain），按 113.0–114.3E / 21.6–22.8N 裁剪并简化；Leaflet 1.9.4（BSD-2-Clause）本地托管，无第三方瓦片请求。
 
 - `image-accordion`、`image-compare` 使用 LeiBox 的 MIT 源码（Lorenzo Cabra），已按站点深色主题覆写阴影样式。
 - 邮票、悬挂相框、撕边便签为自建实现：原 LeiBox 组件（perforated-stamp-cards / hanging-art-gallery / crumpled-paper）不可再分发或未附独立许可，未复制其源码与插画；邮票画面由站内实拍 + 本地排版生成。

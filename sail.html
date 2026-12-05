@@ -13,7 +13,8 @@
 <link rel="preload" href="assets/fonts/noto-sans-sc-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-poster.jpg" as="image">
-<link rel="stylesheet" href="src/styles.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="src/styles.css">
 </head>
 <body class="sail-mode">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -667,33 +668,19 @@
     </div>
     <div class="spot-map" data-spot-map>
       <div class="spot-map__head">
-        <p class="eyebrow">机位地图</p>
-        <p class="body-lg">八个点，按海风的方向排。点坐标看照片。</p>
+        <div>
+          <p class="eyebrow">机位地图</p>
+          <h3 class="h3">八个点<br><span class="dim">一条一日路线</span></h3>
+          <p class="body-lg">拖拽移动，滚轮缩放。数字是顺序，点开看照片。</p>
+        </div>
+        <div class="spot-map__meta">
+          <p class="spot-map__stat"><b data-route-km>—</b><span data-route-label>直线 · 6 站</span></p>
+          <button class="map-toggle" type="button" data-route-toggle aria-pressed="true"><span class="map-toggle__dot" aria-hidden="true"></span>一日路线</button>
+        </div>
       </div>
-      <div class="spot-map__canvas">
-        <svg viewBox="0 0 1000 520" role="group" aria-label="珠海机位示意地图">
-          <path class="map-water" d="M0 330 C120 300 190 340 260 312 C330 284 360 240 430 250 C500 260 520 316 590 330 C660 344 700 300 760 312 C820 324 860 360 1000 340" />
-          <path class="map-coast" d="M0 320 C120 290 190 330 260 302 C330 274 360 230 430 240 C500 250 520 306 590 320 C660 334 700 290 760 302 C820 314 860 350 1000 330" />
-          <path class="map-coast map-coast--soft" d="M0 348 C120 318 190 358 260 330 C330 302 360 258 430 268 C500 278 520 334 590 348 C660 362 700 318 760 330 C820 342 860 378 1000 358" />
-          <ellipse class="map-island" cx="720" cy="382" rx="46" ry="22" />
-          <ellipse class="map-island" cx="812" cy="300" rx="34" ry="16" />
-          <ellipse class="map-island" cx="640" cy="160" rx="58" ry="24" />
-          <ellipse class="map-island" cx="520" cy="408" rx="40" ry="18" />
-          <path class="map-route" d="M402 214 C520 240 610 300 712 372" />
-          <path class="map-route" d="M402 214 C520 210 640 220 806 292" />
-          <text class="map-sea" x="820" y="430">南海</text>
-          <text class="map-sea" x="120" y="430">珠江口</text>
-          <g class="map-pin" data-pin="0" tabindex="0" role="button" aria-label="香炉湾日出"><circle class="hit" cx="318" cy="238" r="22" /><circle cx="318" cy="238" r="7" /><circle class="pulse" cx="318" cy="238" r="14" /><text x="318" y="266">香炉湾</text></g>
-          <g class="map-pin" data-pin="1" tabindex="0" role="button" aria-label="珠海渔女"><circle class="hit" cx="292" cy="276" r="22" /><circle cx="292" cy="276" r="7" /><text x="292" y="304">渔女</text></g>
-          <g class="map-pin" data-pin="2" tabindex="0" role="button" aria-label="日月贝蓝调"><circle class="hit" cx="376" cy="204" r="22" /><circle cx="376" cy="204" r="7" /><text x="376" y="232">日月贝</text></g>
-          <g class="map-pin" data-pin="3" tabindex="0" role="button" aria-label="东澳岛南沙湾"><circle class="hit" cx="720" cy="382" r="22" /><circle cx="720" cy="382" r="7" /><text x="720" y="410">东澳岛</text></g>
-          <g class="map-pin" data-pin="4" tabindex="0" role="button" aria-label="淇澳岛天后宫"><circle class="hit" cx="640" cy="160" r="22" /><circle cx="640" cy="160" r="7" /><text x="640" y="188">淇澳岛</text></g>
-          <g class="map-pin" data-pin="5" tabindex="0" role="button" aria-label="梅溪牌坊"><circle class="hit" cx="222" cy="170" r="22" /><circle cx="222" cy="170" r="7" /><text x="222" y="198">梅溪牌坊</text></g>
-          <g class="map-pin" data-pin="6" tabindex="0" role="button" aria-label="情侣路骑行"><circle class="hit" cx="266" cy="318" r="22" /><circle cx="266" cy="318" r="7" /><text x="266" y="346">情侣路</text></g>
-          <g class="map-pin" data-pin="7" tabindex="0" role="button" aria-label="横琴长隆"><circle class="hit" cx="520" cy="408" r="22" /><circle cx="520" cy="408" r="7" /><text x="520" y="436">长隆</text></g>
-        </svg>
-      </div>
-      <p class="spot-map__hint">点圆点或按 Tab 选中，Enter 查看大图</p>
+      <div class="spot-map__canvas"><div class="real-map" data-real-map></div></div>
+      <ol class="map-list" data-map-list aria-label="机位列表"></ol>
+      <p class="spot-map__hint">拖拽移动 · 滚轮缩放 · 点数字看大图</p>
     </div>
 
     <p class="album__hint">点击任意照片放大 · ← → 切换 · Esc 关闭</p>

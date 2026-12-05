@@ -127,7 +127,7 @@
 
 ### 5.8 地图、手风琴、同构图与纪念品（2026-12-05 追加）
 
-- `#album` 增加机位地图：自绘 SVG 海岸线 + 8 个 pin，点击调用灯箱的 `openAt(index)`；键盘 Enter/Space 可用。
+- `#album` 的机位地图改为真实比例：Natural Earth 10m 海岸线裁剪成 `assets/map/zhuhai-land.json`，用 Leaflet 1.9.4 渲染（本地托管、无瓦片请求），真实经纬度 + 公制比例尺；8 个机位分市区 cluster / 离岛，叠一条 6 站、约 35 km 的一日路线（可开关），点数字或列表项调用灯箱 `openAt(index)`。
 - `image-accordion`（MIT, Lorenzo Cabra）四段海岸线，`images` 传入 4 张站内实拍；深色主题下透明场景、圆角 16。
 - `image-compare`（MIT）原片 vs 海报，海报由同一张照片本地调色与排版生成，保证构图一致。
 - 全效版新增 `#keepsakes`：3 张自制邮票（站内实拍 + 本地排版 + 邮戳）、5 个 CSS 3D 悬挂相框、3 张撕边便签；均未复制不可再分发组件的源码或插画。

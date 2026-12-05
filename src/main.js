@@ -1,5 +1,6 @@
 import { initBlurText } from './components/blurtext.js';
-import { initAlbum, initSpotMap } from './album.js';
+import { initAlbum } from './album.js';
+import { initRealMap } from './real-map.js';
 import { initCountUp } from './components/countup.js';
 import { initDropdown } from './components/dropdown.js';
 import { initAccordion } from './components/accordion.js';
@@ -75,7 +76,7 @@ if (burger && mobileMenu) {
 /* ---------- blur text + reveal ---------- */
 initBlurText();
 const albumApi = initAlbum();
-initSpotMap(albumApi);
+initRealMap(albumApi);
 const revealTargets = $$('[data-reveal], .blur-text');
 if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const io = new IntersectionObserver((entries) => {

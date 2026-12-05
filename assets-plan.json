@@ -237,11 +237,12 @@
     {
       "id": "spot-map",
       "page": "all",
-      "component": "Custom SVG photo-spot map",
-      "source": "Original",
+      "component": "Real-scale Leaflet photo-spot map + one-day route",
+      "source": "Leaflet 1.9.4 (BSD-2) + Natural Earth 10m land (public domain)",
       "license": "Original",
-      "mount": "initSpotMap",
-      "placement": "相册章节机位地图"
+      "mount": "initRealMap",
+      "placement": "相册章节真实比例地图",
+      "target": "src/real-map.js, assets/map/zhuhai-land.json"
     },
     {
       "id": "keepsakes",

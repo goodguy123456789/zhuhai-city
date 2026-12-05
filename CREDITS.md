@@ -35,6 +35,15 @@
 | album-meixi.jpg | 20260114 Meixi Shipaifang (141248).jpg | Yumeto | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:20260114_Meixi_Shipaifang_(141248).jpg) |
 | album-chimelong.jpg | 11145-Ocean-Kingdom.jpg | 见来源页 | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:11145-Ocean-Kingdom.jpg) |
 
+## 地图
+
+| 资源 | 来源 | 许可 |
+|---|---|---|
+| Leaflet 1.9.4 | leafletjs.com | BSD-2-Clause |
+| Natural Earth 1:10m land | naturalearthdata.com | Public domain |
+
+海岸线数据按 Zhuhai / Macau 周边裁剪并简化，运行时无第三方瓦片请求。
+
 ## 自建与重制
 
 - 机位地图：自绘 SVG 示意图。
