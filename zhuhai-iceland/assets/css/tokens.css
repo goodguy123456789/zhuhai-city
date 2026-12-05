@@ -1,0 +1,68 @@
+/* ---------- 珠海 · 城市门户
+   设计令牌：按 inspiredbyiceland.com 实测值做角色映射（场域色 / 纸色 / 雾字 / 酸色 / 警示色），
+   中文排版按字面宽度重算字号与行高。实测记录见 ref/recon/tokens-*.json 与 DESIGN.md。
+
+   2026-12-05 调整：显示字由无衬线改为宋体（Noto Serif SC），场域色由亮宝蓝改为深海靛，
+   酸绿改为沙金、警示红改为陶红，并把最浅一级文字压深到小字可读。
+   ------------------------------------------------------------------ */
+:root {
+  /* 场域（参考 #383BD0，换为珠江口的深海靛） */
+  --field: #14406f;
+  --field-deep: #0d2c4f;
+  --field-ink: #0b1b3a;
+  /* 纸色（参考 #EEEEF1，换为珠海日照下的暖白） */
+  --paper: #f3efe4;
+  --paper-2: #e7e1d2;
+  /* 场域上的雾字（参考 #B9B9C8） */
+  --on-field: #b7c4dc;
+  --on-field-strong: #e3e8f2;
+  /* 沙金 / 陶红 / 辅助 */
+  --brass: #e5c87b;
+  --lime: #e5c87b;          /* 遗留别名：卡片标签与旧引用沿用这一支暖金 */
+  --red: #c2543c;
+  --violet: #6b5aa0;
+  --teal: #2e7d84;
+  --amber: #a9762f;
+  /* 墨色 */
+  --ink: #101c2e;
+  --ink-2: #34435a;
+  --ink-3: #586880;
+  /* 线 */
+  --line: rgba(16, 28, 46, 0.12);
+  --line-soft: rgba(16, 28, 46, 0.07);
+  --line-on-field: rgba(0, 0, 0, 0.26);
+
+  /* 版式：桌面 */
+  --page: 24px;
+  --col: calc((100vw - var(--page) * 2) / 5);
+  --nav-h: 96px;
+  --rail-card-w: 256px;
+  --rail-card-h: 520px;
+
+  /* 字族：宋体显示 + 无衬线正文 + 等宽微标签 */
+  --font-sans: "Noto Sans SC", "PingFang SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "SimSun", serif;
+  --font-display: "Archivo", "Noto Sans SC", sans-serif;
+  --font-mono: "Fragment Mono", "Noto Sans SC", ui-monospace, monospace;
+
+  /* 缓动（参考站为 Framer 弹簧近似，实测见 DESIGN.md） */
+  --ease-out: cubic-bezier(0.16, 0.84, 0.28, 1);
+  --ease-in-out: cubic-bezier(0.66, 0, 0.34, 1);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --page: 20px;
+    --nav-h: 72px;
+    --rail-card-w: 232px;
+    --rail-card-h: 470px;
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --page: 16px;
+    --rail-card-w: 214px;
+    --rail-card-h: 430px;
+  }
+}

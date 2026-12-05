@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "site": "zhuhai-iceland",
+  "reference": "https://www.inspiredbyiceland.com/",
+  "theme": "珠海城市展示",
+  "note": "素材与组件记录。照片逐张署名见 CREDITS.md；本文件的 component_reuse 按页登记实际源码复用。",
+  "assets": {
+    "photography": {
+      "source": "Wikimedia Commons（CC BY-SA 3.0/4.0、CC0、Public domain）",
+      "license_file": "CREDITS.md",
+      "processing": "ffmpeg 裁切到目标比例 + 统一对比度/饱和度（eq=contrast=1.04~1.07:saturation=0.85~1.0）",
+      "files": 27
+    },
+    "video": {
+      "generated_from": "站内照片",
+      "tool": "ffmpeg 6.1.1（zoompan / xfade）",
+      "items": [
+        {
+          "file": "assets/video/gate-island.mp4",
+          "size": "600x1000",
+          "duration": "8s",
+          "use": "门户海岛列，悬停播放"
+        },
+        {
+          "file": "assets/video/gate-oldtown.mp4",
+          "size": "600x1000",
+          "duration": "8s",
+          "use": "门户老城列"
+        },
+        {
+          "file": "assets/video/gate-taste.mp4",
+          "size": "600x1000",
+          "duration": "8s",
+          "use": "门户风味列"
+        },
+        {
+          "file": "assets/video/gate-culture.mp4",
+          "size": "600x1000",
+          "duration": "8s",
+          "use": "门户人文列"
+        },
+        {
+          "file": "assets/video/gate-newcity.mp4",
+          "size": "600x1000",
+          "duration": "8s",
+          "use": "门户新城列"
+        },
+        {
+          "file": "assets/video/taste-loop.mp4",
+          "size": "1600x760",
+          "duration": "12s",
+          "use": "首页风味卡"
+        },
+        {
+          "file": "assets/video/hero-loop.mp4",
+          "size": "1600x900",
+          "duration": "12s",
+          "use": "城市页首屏"
+        }
+      ]
+    },
+    "fonts": {
+      "generator": "tools/build-fonts.mjs",
+      "families": [
+        "Noto Serif SC 700/900（显示字）",
+        "Noto Sans SC 400/700/900（正文与控件）",
+        "Archivo 700/900（拉丁字标）",
+        "Fragment Mono 400（等宽微标签）"
+      ],
+      "license": "SIL Open Font License 1.1",
+      "subset": "仅含本站 HTML 中出现的字形（含中文与拉丁），运行时由脚本重新生成"
+    },
+    "icons": {
+      "library": "Lucide v0.469.0",
+      "license": "ISC",
+      "build": "tools/build-icons.mjs 内联为 SVG sprite（41 个 symbol）"
+    },
+    "illustration": {
+      "map": "visit.html 内联 SVG 海图（示意，非导航）"
+    }
+  },
+  "component_reuse": {
+    "version": 1,
+    "pages": [
+      {
+        "id": "home",
+        "entry": "index.html",
+        "url": "http://127.0.0.1:4177/"
+      },
+      {
+        "id": "visit",
+        "entry": "visit.html",
+        "url": "http://127.0.0.1:4177/visit.html"
+      }
+    ],
+    "components": [
+      {
+        "id": "carousel-home",
+        "page": "home",
+        "kind": "component",
+        "source_url": "https://ui.shadcn.com/docs/components/carousel",
+        "source_component": "Carousel",
+        "source_file": "ref/components/shadcn-carousel.tsx",
+        "license": "MIT（shadcn/ui），embla-carousel 8.6.0 MIT",
+        "version": "2026-12-05 读取 main 分支 registry/bases/radix/ui/carousel.tsx",
+        "target_file": "src/js/components/ui.js",
+        "third_party": {
+          "file": "assets/js/vendor/embla-carousel.umd.js",
+          "license": "MIT",
+          "version": "8.6.0"
+        },
+        "usage": {
+          "file": "src/js/home.js",
+          "excerpt": "document.querySelectorAll('[data-carousel]').forEach(root => initCarousel(root));",
+          "retained_excerpt": "aria-roledescription"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/0"
+        }
+      },
+      {
+        "id": "tooltip-home",
+        "page": "home",
+        "kind": "component",
+        "source_url": "https://ui.shadcn.com/docs/components/tooltip",
+        "source_component": "Tooltip",
+        "source_file": "ref/components/shadcn-tooltip.tsx",
+        "license": "MIT（shadcn/ui，Radix Tooltip 原语）",
+        "version": "2026-12-05 读取 main 分支",
+        "target_file": "src/js/components/ui.js",
+        "usage": {
+          "file": "src/js/home.js",
+          "excerpt": "initTooltips();",
+          "retained_excerpt": "aria-describedby"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/1"
+        }
+      },
+      {
+        "id": "accordion-home",
+        "page": "home",
+        "kind": "component",
+        "source_url": "https://ui.shadcn.com/docs/components/accordion",
+        "source_component": "Accordion",
+        "source_file": "ref/components/shadcn-accordion.tsx",
+        "license": "MIT（shadcn/ui，Radix Accordion 原语）",
+        "version": "2026-12-05 读取 main 分支",
+        "target_file": "src/js/components/ui.js",
+        "usage": {
+          "file": "src/js/gate.js",
+          "excerpt": "new Accordion(mobile, {\n    onChange: index => sync(index),\n  });",
+          "retained_excerpt": "aria-expanded"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/2"
+        }
+      },
+      {
+        "id": "badge-home",
+        "page": "home",
+        "kind": "component",
+        "source_url": "https://ui.shadcn.com/docs/components/badge",
+        "source_component": "Badge",
+        "source_file": "ref/components/shadcn-badge.tsx",
+        "license": "MIT（shadcn/ui）",
+        "version": "2026-12-05 读取 main 分支",
+        "target_file": "src/js/components/ui.js",
+        "usage": {
+          "file": "src/js/home.js",
+          "excerpt": "initBadges();",
+          "retained_excerpt": "data-variant"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/3"
+        }
+      },
+      {
+        "id": "scrollvelocity-home",
+        "page": "home",
+        "kind": "component",
+        "source_url": "https://reactbits.dev/text-animations/scroll-velocity",
+        "source_component": "ScrollVelocity",
+        "source_file": "ref/components/reactbits-scrollvelocity.jsx",
+        "license": "MIT + Commons Clause（React Bits）",
+        "version": "2026-12-05 读取 DavidHDev/react-bits main 分支 src/content/TextAnimations/ScrollVelocity",
+        "target_file": "src/js/components/scroll-velocity.js",
+        "usage": {
+          "file": "src/js/home.js",
+          "excerpt": "new ScrollVelocity(el, { axis: 'y', baseVelocity: 38, copies: 3 });",
+          "retained_excerpt": "const wrap = (min, max, v)"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/4"
+        }
+      },
+      {
+        "id": "tabs-visit",
+        "page": "visit",
+        "kind": "component",
+        "source_url": "https://ui.shadcn.com/docs/components/tabs",
+        "source_component": "Tabs",
+        "source_file": "ref/components/shadcn-tabs.tsx",
+        "license": "MIT（shadcn/ui，Radix Tabs 原语）",
+        "version": "2026-12-05 读取 main 分支",
+        "target_file": "src/js/components/ui.js",
+        "usage": {
+          "file": "src/js/visit.js",
+          "excerpt": "const tabs = new Tabs(root, { orientation: 'horizontal' });",
+          "retained_excerpt": "aria-selected"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/5"
+        }
+      },
+      {
+        "id": "carousel-visit",
+        "page": "visit",
+        "kind": "component",
+        "source_url": "https://ui.shadcn.com/docs/components/carousel",
+        "source_component": "Carousel next/previous",
+        "source_file": "ref/components/shadcn-carousel.tsx",
+        "license": "MIT（shadcn/ui），embla-carousel 8.6.0 MIT",
+        "version": "2026-12-05 读取 main 分支",
+        "target_file": "src/js/components/ui.js",
+        "usage": {
+          "file": "src/js/visit.js",
+          "excerpt": "document.querySelectorAll('[data-carousel]').forEach(root => initCarousel(root));",
+          "retained_excerpt": "data-carousel-next"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/6"
+        }
+      },
+      {
+        "id": "tooltip-visit",
+        "page": "visit",
+        "kind": "component",
+        "source_url": "https://ui.shadcn.com/docs/components/tooltip",
+        "source_component": "Tooltip",
+        "source_file": "ref/components/shadcn-tooltip.tsx",
+        "license": "MIT（shadcn/ui，Radix Tooltip 原语）",
+        "version": "2026-12-05 读取 main 分支",
+        "target_file": "src/js/components/ui.js",
+        "usage": {
+          "file": "src/js/visit.js",
+          "excerpt": "initTooltips();",
+          "retained_excerpt": "data-tooltip="
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/7"
+        }
+      },
+      {
+        "id": "badge-visit",
+        "page": "visit",
+        "kind": "component",
+        "source_url": "https://ui.shadcn.com/docs/components/badge",
+        "source_component": "Badge",
+        "source_file": "ref/components/shadcn-badge.tsx",
+        "license": "MIT（shadcn/ui）",
+        "version": "2026-12-05 读取 main 分支",
+        "target_file": "src/js/components/ui.js",
+        "usage": {
+          "file": "src/js/visit.js",
+          "excerpt": "initBadges();",
+          "retained_excerpt": "data-badge"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/8"
+        }
+      },
+      {
+        "id": "scrollvelocity-visit",
+        "page": "visit",
+        "kind": "component",
+        "source_url": "https://reactbits.dev/text-animations/scroll-velocity",
+        "source_component": "ScrollVelocity vertical",
+        "source_file": "ref/components/reactbits-scrollvelocity.jsx",
+        "license": "MIT + Commons Clause（React Bits）",
+        "version": "2026-12-05 读取 main 分支",
+        "target_file": "src/js/components/scroll-velocity.js",
+        "usage": {
+          "file": "src/js/visit.js",
+          "excerpt": "new ScrollVelocity(el, { axis: 'y', baseVelocity: 38, copies: 3 });",
+          "retained_excerpt": "baseVelocity * (delta / 1000)"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/9"
+        }
+      }
+    ]
+  },
+  "leibox_components": {
+    "version": 1,
+    "note": "本次按用户要求从 LeiBox 实时目录检索、下载并接入的组件。与 component_reuse 的五项开源配额分开记录；两项均已实际运行并由 ref/components-observed.json 取证。",
+    "retrieved_at": "2026-12-05",
+    "bundles": "tools/build-leibox.mjs（esbuild 打包为浏览器 ESM）",
+    "components": [
+      {
+        "id": "sailing-toc",
+        "page": "visit",
+        "source": "https://leibox.pantoria.cn",
+        "source_component": "sailing-toc / Sailing Scroll Contents（帆船滚动目录）",
+        "source_path": "src/components/leibox/sailing-toc/",
+        "design_reference": "https://x.com/emirayaz/status/2113414926911881647/video/1",
+        "design_author": "Emir Ayaz",
+        "license": "LeiBox 目录未附独立许可；保留源码声明与设计参考署名",
+        "distribution": "installFromThisSite: true",
+        "target_file": "src/js/sail-toc.js",
+        "usage": {
+          "file": "src/js/visit.js",
+          "excerpt": "initSailToc(document.querySelector('[data-sail-toc]'), ["
+        },
+        "reuse": {
+          "kept": "船体 SVG 路径、尾迹椭圆、虚线航路、按当前章节定位船只、点击跳转",
+          "adapted": "组件原为自包含可滚动文档（内嵌演示条款正文）；改为固定在视口左下的「航线读数」，用页面滚动进度驱动"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/11"
+        }
+      },
+      {
+        "id": "stamp-cards",
+        "page": "home",
+        "source": "https://leibox.pantoria.cn",
+        "source_component": "perforated-stamp-cards（齿孔邮票卡片）",
+        "source_path": "src/components/leibox/stamp-cards/",
+        "design_reference": "https://x.com/devxnuj/status/2004205160231587851/photo/1",
+        "design_author": "@devxnuj",
+        "license": "LeiBox 目录注明「代码包保留提交的素材，再分发许可尚未核实」；保留源码声明与设计参考署名",
+        "distribution": "installFromThisSite: true",
+        "target_file": "src/js/postcards.js",
+        "bundle": "assets/js/vendor/leibox-stamp-cards.js",
+        "usage": {
+          "file": "src/js/postcards.js",
+          "excerpt": "mountPerforatedStampCards(target, {"
+        },
+        "reuse": {
+          "kept": "齿孔遮罩、纸面高光、弹簧倾斜、键盘可聚焦的三张卡片结构，以及 cards 选项",
+          "adapted": "替换三张珠海实拍照片与中文文案；把组件深色演示台改为透明以贴合纸面章节"
+        },
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/5"
+        }
+      }
+    ]
+  }
+}

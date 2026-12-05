@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>珠海 · 海，比你想象的更近</title>
+<meta name="description" content="珠海城市展示：146 座海岛、唐家湾的老街、凌晨的渔港、日月贝与港珠澳大桥。五个章节，四季路线，一张船票的距离。">
+<meta name="theme-color" content="#1b4fd6">
+<link rel="preload" href="assets/fonts/noto-sans-sc-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/vendor/leaflet.css">
+<link rel="stylesheet" href="assets/css/visit.css">
+</head>
+<body class="page-visit">
+<div data-icon-sprite aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8" />
+  <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+  <circle cx="12" cy="5" r="3" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol><symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5" />
+  <circle cx="5.5" cy="17.5" r="3.5" />
+  <circle cx="15" cy="5" r="1" />
+  <path d="M12 17.5V14l-3-3 4-3 2 3h2" /></symbol><symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+  <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" /></symbol><symbol id="i-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2" />
+  <path d="M14 2v2" />
+  <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+  <path d="M6 2v2" /></symbol><symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+  <circle cx="12" cy="12" r="10" /></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-corner-down-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 10 20 15 15 20" />
+  <path d="M4 4v7a4 4 0 0 0 4 4h12" /></symbol><symbol id="i-fish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" />
+  <path d="M18 12v.5" />
+  <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" />
+  <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" />
+  <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" />
+  <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></symbol><symbol id="i-ice-cream-cone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11" />
+  <path d="M17 7A5 5 0 0 0 7 7" />
+  <path d="M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4" /></symbol><symbol id="i-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22" />
+  <line x1="6" x2="6" y1="18" y2="11" />
+  <line x1="10" x2="10" y1="18" y2="11" />
+  <line x1="14" x2="14" y1="18" y2="11" />
+  <line x1="18" x2="18" y1="18" y2="11" />
+  <polygon points="12 2 20 7 4 7" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />
+  <path d="M15 5.764v15" />
+  <path d="M9 3.236v15" /></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" /></symbol><symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></symbol><symbol id="i-move-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H19V11" />
+  <path d="M19 5L5 19" /></symbol><symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" />
+  <circle cx="6" cy="18" r="3" />
+  <circle cx="18" cy="16" r="3" /></symbol><symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" rx="1" />
+  <rect x="6" y="4" rx="1" /></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3" />
+  <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+  <circle cx="18" cy="5" r="3" /></symbol><symbol id="i-sailboat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z" />
+  <path d="M21 14 10 2 3 14h18Z" />
+  <path d="M10 2v16" /></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-shell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 11a2 2 0 1 1-4 0 4 4 0 0 1 8 0 6 6 0 0 1-12 0 8 8 0 0 1 16 0 10 10 0 1 1-20 0 11.93 11.93 0 0 1 2.42-7.22 2 2 0 1 1 3.16 2.44" /></symbol><symbol id="i-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10.189V14" />
+  <path d="M12 2v3" />
+  <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
+  <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76" />
+  <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" /></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-sunrise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8" />
+  <path d="m4.93 10.93 1.41 1.41" />
+  <path d="M2 18h2" />
+  <path d="M20 18h2" />
+  <path d="m19.07 10.93-1.41 1.41" />
+  <path d="M22 22H2" />
+  <path d="m8 6 4-4 4 4" />
+  <path d="M16 18a4 4 0 0 0-8 0" /></symbol><symbol id="i-tent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 21 14 3" />
+  <path d="M20.5 21 10 3" />
+  <path d="M15.5 21 12 15l-3.5 6" />
+  <path d="M2 21h20" /></symbol><symbol id="i-thermometer-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9a4 4 0 0 0-2 7.5" />
+  <path d="M12 3v2" />
+  <path d="m6.6 18.4-1.4 1.4" />
+  <path d="M20 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
+  <path d="M4 13H2" />
+  <path d="M6.34 7.34 4.93 5.93" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+  <path d="M7 2v20" />
+  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></symbol><symbol id="i-waves" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+  <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+  <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /></symbol><symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" />
+  <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />
+  <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol></svg></div>
+<main id="top">
+  <!-- ============ 首屏 ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <header class="nav">
+      <a class="nav__brand brand brand--light" href="index.html" aria-label="珠海 首页">
+        <span class="brand__cn">珠海</span>
+        <span class="brand__en">Zhuhai</span>
+      </a>
+      <span class="nav__mark mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <nav class="nav__links" aria-label="城市章节">
+        <a class="nav__link" href="#islands" aria-current="page">海岛</a>
+        <a class="nav__link" href="#oldtown">老城</a>
+        <a class="nav__link" href="#taste">风味</a>
+        <a class="nav__link" href="#culture">人文</a>
+        <a class="nav__link" href="#newcity">新城</a>
+      </nav>
+      <p class="nav__meta">北纬 22°16′ · 东经 113°34′</p>
+    </header>
+
+    <div class="hero__body">
+      <p class="hero__intro">出站先闻到咸味。两天，够上一次岛、吃两顿海鲜、把情侣路从北骑到南。</p>
+      <h1 class="hero__title display" id="hero-title">海<span class="l">比你想象的</span><span class="l">更近</span></h1>
+    </div>
+
+    <div class="hero__media rise-clip">
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="assets/video/hero-loop.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <div class="paper">
+    <div class="guides" aria-hidden="true"></div>
+
+    <!-- ============ 五个入口 ============ -->
+    <section class="quick" aria-labelledby="quick-title">
+      <div class="quick__aside">
+        <h2 class="quick__title" id="quick-title">一次<br>海岛假期</h2>
+        <p class="body-sm">从香洲港出发，四十分钟到东澳岛，七十分钟到外伶仃。船班每天有，夏天多两班。</p>
+        <a class="btn btn--ghost" href="#map">看船班路线<span class="btn__icon" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span></a>
+      </div>
+      <ul class="quick__list">
+        <li><a class="quick__link" href="#islands"><span class="quick__num mono">01</span>海岛<span class="quick__en mono">Islands</span></a></li>
+        <li><a class="quick__link" href="#oldtown"><span class="quick__num mono">02</span>老城<span class="quick__en mono">Old town</span></a></li>
+        <li><a class="quick__link" href="#taste"><span class="quick__num mono">03</span>风味<span class="quick__en mono">Taste</span></a></li>
+        <li><a class="quick__link" href="#culture"><span class="quick__num mono">04</span>人文<span class="quick__en mono">Culture</span></a></li>
+        <li><a class="quick__link" href="#newcity"><span class="quick__num mono">05</span>新城<span class="quick__en mono">New city</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ============ 五个章节 ============ -->
+    <div class="chapters">
+      <article class="chapter" id="islands">
+        <div class="chapter__head">
+          <p class="chapter__index mono">01 / Islands</p>
+          <h2 class="chapter__title">一百四十六座岛，<br>五座有人常住</h2>
+        </div>
+        <div class="chapter__body">
+          <figure class="chapter__figure">
+            <img src="assets/img/news-island.jpg" alt="东澳岛海边的礁石与海水" width="900" height="1200" loading="lazy">
+          </figure>
+          <div class="chapter__text">
+            <p class="body-md">第一次跳岛，去东澳。40 分钟的船，把城市甩在身后。沙细，岛上只有一条主路。外伶仃最远，70 分钟，换一段安静。桂山岛的白灯塔不声不响，绕一圈一小时。</p>
+            <dl class="facts">
+              <div><dt class="mono">海岛</dt><dd>146 座</dd></div>
+              <div><dt class="mono">每日船班</dt><dd>26 班</dd></div>
+              <div><dt class="mono">到东澳岛</dt><dd>40 分钟</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter chapter--flip" id="oldtown">
+        <div class="chapter__head">
+          <p class="chapter__index mono">02 / Old town</p>
+          <h2 class="chapter__title">骑楼、祠堂，<br>和一条山房路</h2>
+        </div>
+        <div class="chapter__body">
+          <figure class="chapter__figure">
+            <img src="assets/img/chapter-oldtown.jpg" alt="唐家湾山房路的牌坊与老街铺面" width="1200" height="900" loading="lazy">
+          </figure>
+          <div class="chapter__text">
+            <p class="body-md">山房路二十分钟走完。清末的铺面还开着，红漆牌坊底下坐着卖凉茶的阿婆。会同村的祠堂是青砖的，石板被脚步磨亮，踩上去会响。香洲的老城墙只剩几百米，像一句话的尾音，挨着新马路。</p>
+            <dl class="facts">
+              <div><dt class="mono">山房路</dt><dd>清末民初</dd></div>
+              <div><dt class="mono">会同村</dt><dd>清代村落</dd></div>
+              <div><dt class="mono">唐家湾</dt><dd>历史文化名镇</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter" id="taste">
+        <div class="chapter__head">
+          <p class="chapter__index mono">03 / Taste</p>
+          <h2 class="chapter__title">早上喝早茶，<br>凌晨吃海鲜</h2>
+        </div>
+        <div class="chapter__body">
+          <figure class="chapter__figure">
+            <img src="assets/img/news-taste.jpg" alt="香洲渔港里停泊的渔船" width="900" height="1200" loading="lazy">
+          </figure>
+          <div class="chapter__text">
+            <p class="body-md">吃海鲜，四点半去香洲渔港等船靠岸。六点前进市场，挑好拎到隔壁加工，从船上到桌上只隔一条街。早茶七点开门，虾饺趁热。横琴蚝要等秋天，炭烧最稳。</p>
+            <dl class="facts">
+              <div><dt class="mono">香洲渔港</dt><dd>凌晨靠岸</dd></div>
+              <div><dt class="mono">横琴蚝</dt><dd>10 月至 3 月</dd></div>
+              <div><dt class="mono">早茶</dt><dd>7:00 开门</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter chapter--flip" id="culture">
+        <div class="chapter__head">
+          <p class="chapter__index mono">04 / Culture</p>
+          <h2 class="chapter__title">渔女站在海边，<br>日月贝在夜里发亮</h2>
+        </div>
+        <div class="chapter__body">
+          <figure class="chapter__figure">
+            <img src="assets/img/chapter-culture.jpg" alt="夜里亮灯的日月贝与海面" width="1200" height="900" loading="lazy">
+          </figure>
+          <div class="chapter__text">
+            <p class="body-md">渔女 1982 年站到这里，举着一颗珍珠，脚下就是潮水。日月贝是珠海大剧院，两片贝壳朝着海，天黑就亮，像有人把夜掀开一角。双数年十一月航展，飞机贴着海面飞。</p>
+            <dl class="facts">
+              <div><dt class="mono">珠海渔女</dt><dd>1982 年</dd></div>
+              <div><dt class="mono">日月贝</dt><dd>2017 年启用</dd></div>
+              <div><dt class="mono">中国航展</dt><dd>双数年 11 月</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter" id="newcity">
+        <div class="chapter__head">
+          <p class="chapter__index mono">05 / New city</p>
+          <h2 class="chapter__title">一座桥，<br>一片新区</h2>
+        </div>
+        <div class="chapter__body">
+          <figure class="chapter__figure">
+            <img src="assets/img/news-newcity.jpg" alt="横琴的高层建筑" width="900" height="1200" loading="lazy">
+          </figure>
+          <div class="chapter__text">
+            <p class="body-md">桥 2018 年通车，55 公里，开到香港四十五分钟。它横在海上，把两座城市缝在一起。桥上不能停，想拍它，去情侣路或海滨公园。桥西是横琴，和澳门只隔一条水道。</p>
+            <dl class="facts">
+              <div><dt class="mono">港珠澳大桥</dt><dd>55 公里</dd></div>
+              <div><dt class="mono">通车</dt><dd>2018 年</dd></div>
+              <div><dt class="mono">横琴</dt><dd>与澳门一水之隔</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============ 四季 ============ -->
+    <section class="seasons" id="seasons" data-tabs aria-labelledby="seasons-title">
+      <h2 class="seasons__title" id="seasons-title">一年四季，<br>都适合往海边走</h2>
+
+      <div class="seasons__tabs" role="tablist" aria-label="四季">
+        <button class="seasons__tab" role="tab" id="season-tab-0" aria-controls="season-panel-0" aria-selected="true">春</button>
+        <button class="seasons__tab" role="tab" id="season-tab-1" aria-controls="season-panel-1" aria-selected="false">夏</button>
+        <button class="seasons__tab" role="tab" id="season-tab-2" aria-controls="season-panel-2" aria-selected="false">秋</button>
+        <button class="seasons__tab" role="tab" id="season-tab-3" aria-controls="season-panel-3" aria-selected="false">冬</button>
+      </div>
+
+      <div class="seasons__panel" role="tabpanel" id="season-panel-0" aria-labelledby="season-tab-0">
+        <p class="seasons__cap">三月木棉先开。情侣路上骑车的人比开车的多。风还凉，外套别收。</p>
+        <div class="seasons__grid">
+          <figure><img src="assets/img/season-spring-1.jpg" alt="野狸岛上的绿道与树荫" width="1200" height="900" loading="lazy"><figcaption class="mono">野狸岛</figcaption></figure>
+          <figure><img src="assets/img/season-spring-2.jpg" alt="情侣路边的棕榈与海边步道" width="1200" height="900" loading="lazy"><figcaption class="mono">情侣路</figcaption></figure>
+          <figure><img src="assets/img/season-spring-3.jpg" alt="斗门旧街的骑楼与红灯笼" width="1200" height="900" loading="lazy"><figcaption class="mono">斗门旧街</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="seasons__panel" role="tabpanel" id="season-panel-1" aria-labelledby="season-tab-1" hidden>
+        <p class="seasons__cap">六月水最暖。跳岛的船一班接一班。沙滩要等太阳软下来，下午四点后才空。</p>
+        <div class="seasons__grid">
+          <figure><img src="assets/img/season-summer-1.jpg" alt="从高处看香炉湾的沙滩弧线、海湾与绿岬" width="1200" height="900" loading="lazy"><figcaption class="mono">香炉湾</figcaption></figure>
+          <figure><img src="assets/img/season-summer-2.jpg" alt="落日下的渔女剪影与海面光柱" width="1200" height="900" loading="lazy"><figcaption class="mono">珠海渔女</figcaption></figure>
+          <figure><img src="assets/img/season-summer-3.jpg" alt="情侣路尽头的沙滩与海岬" width="1200" height="900" loading="lazy"><figcaption class="mono">情侣路</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="seasons__panel" role="tabpanel" id="season-panel-2" aria-labelledby="season-tab-2" hidden>
+        <p class="seasons__cap">航展年，天空比海滩挤。金湾的房，提前订。</p>
+        <div class="seasons__grid">
+          <figure><img src="assets/img/season-autumn-1.jpg" alt="白石桥的夜间灯光与远处的澳门塔" width="1200" height="900" loading="lazy"><figcaption class="mono">白石桥</figcaption></figure>
+          <figure><img src="assets/img/season-autumn-2.jpg" alt="拱北蓝调时刻的礁石与城市灯火" width="1200" height="900" loading="lazy"><figcaption class="mono">拱北</figcaption></figure>
+          <figure><img src="assets/img/season-autumn-3.jpg" alt="横琴的夜间天际线与水面倒影" width="1200" height="900" loading="lazy"><figcaption class="mono">横琴</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="seasons__panel" role="tabpanel" id="season-panel-3" aria-labelledby="season-tab-3" hidden>
+        <p class="seasons__cap">候鸟来了。淇澳岛的红树林里，人比鸟安静。带上望远镜。</p>
+        <div class="seasons__grid">
+          <figure><img src="assets/img/season-winter-1.jpg" alt="白天的日月贝：两片贝壳朝着海面" width="1200" height="900" loading="lazy"><figcaption class="mono">日月贝</figcaption></figure>
+          <figure><img src="assets/img/season-winter-2.jpg" alt="外伶仃岛外的海面与天空" width="1200" height="900" loading="lazy"><figcaption class="mono">外伶仃</figcaption></figure>
+          <figure><img src="assets/img/season-winter-3.jpg" alt="淇澳大桥跨海连接淇澳岛，远处是山" width="1200" height="900" loading="lazy"><figcaption class="mono">淇澳岛</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 海边的时间 ============ -->
+    <section class="tide" aria-labelledby="tide-title">
+      <div class="tide__head">
+        <p class="eyebrow tide__eyebrow">海边的时间 / Golden hour</p>
+        <h2 class="tide__title" id="tide-title">天黑之前，<br>海会换两次颜色</h2>
+      </div>
+      <div class="tide__strip">
+        <figure class="tide__item">
+          <img src="assets/img/tide-1.jpg" alt="外伶仃海面上的落日与一条金色水道" width="1500" height="1125" loading="lazy">
+          <figcaption class="mono"><span>18:52</span><span>外伶仃岛</span></figcaption>
+        </figure>
+        <figure class="tide__item">
+          <img src="assets/img/tide-2.jpg" alt="夜里金湾艺术中心在水面的完整倒影" width="1500" height="1125" loading="lazy">
+          <figcaption class="mono"><span>20:40</span><span>金湾艺术中心</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 三张主题地图 + 小红书原帖 ============ -->
+    <section class="guide" id="map" aria-labelledby="guide-title" data-guide>
+      <div class="guide__head">
+        <p class="eyebrow guide__eyebrow">地图与笔记 / Field notes</p>
+        <h2 class="guide__title" id="guide-title">吃、喝、骑，<br>都沿着海</h2>
+      </div>
+
+      <div class="guide__tabs" role="tablist" aria-label="主题地图">
+        <button class="guide__tab" role="tab" id="guide-tab-0" aria-controls="guide-panel-0" aria-selected="true">美食</button>
+        <button class="guide__tab" role="tab" id="guide-tab-1" aria-controls="guide-panel-1" aria-selected="false">酒鬼</button>
+        <button class="guide__tab" role="tab" id="guide-tab-2" aria-controls="guide-panel-2" aria-selected="false">骑行</button>
+      </div>
+
+      <!-- 美食 -->
+      <div class="guide__panel" role="tabpanel" id="guide-panel-0" aria-labelledby="guide-tab-0">
+        <div class="guide__stage">
+          <div class="guide__map" data-map="food" role="application" aria-label="美食地图，可拖拽与缩放"></div>
+          <p class="guide__hint mono">拖拽平移 · 点击地图后滚轮缩放 · 点位按推荐指数排序</p>
+        </div>
+        <aside class="guide__side">
+          <h3 class="guide__side-title">原帖</h3>
+          <ol class="notes">
+            <li class="note">
+              <p class="note__title"><a href="https://www.xiaohongshu.com/discovery/item/68beeeda000000001c00d086" target="_blank" rel="noopener noreferrer">珠海之2天15顿！一顿也没踩雷（纯吃攻略版）</a></p>
+              <p class="note__why">推荐理由：两天十五顿，菜名和价格都记了。海之鲜的大排档、珠珑入水的糖水都在里面，照着点就行。</p>
+              <p class="note__meta"><span class="note__author">小红书</span><a class="note__src" href="https://www.xiaohongshu.com/discovery/item/68beeeda000000001c00d086" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p>
+            </li>
+            <li class="note">
+              <p class="note__title"><a href="https://www.xiaohongshu.com/discovery/item/6888c88c0000000004001f11" target="_blank" rel="noopener noreferrer">BNBU学姐珠海美食推荐（第一弹）</a></p>
+              <p class="note__why">推荐理由：唐家湾古镇那几家小店写得最细。潮牛欣的牛肉火锅、醒面包，连店在巷子哪一头都标了。</p>
+              <p class="note__meta"><span class="note__author">小红书</span><a class="note__src" href="https://www.xiaohongshu.com/discovery/item/6888c88c0000000004001f11" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p>
+            </li>
+          </ol>
+          <h3 class="guide__side-title">点位 · 推荐指数</h3>
+          <ol class="spots">
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="food" data-n="01" aria-label="在地图上查看 唐家湾古镇">
+                <span class="spot__n">01</span>
+                <span class="spot__name">唐家湾古镇</span>
+                <span class="spot__score">5.0</span>
+                <span class="spot__area">唐家湾</span>
+                <span class="spot__note">推荐理由：三篇笔记重复提到：潮牛欣牛肉火锅、醒面包、巷口那家炸生蚝。一条街二十分钟走完。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/6888c88c0000000004001f11" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="food" data-n="02" aria-label="在地图上查看 横琴红旗村海河街">
+                <span class="spot__n">02</span>
+                <span class="spot__name">横琴红旗村海河街</span>
+                <span class="spot__score">4.8</span>
+                <span class="spot__area">横琴</span>
+                <span class="spot__note">推荐理由：海河街 6 栋一带全是加工店，人均 80 上下，明码标价、免费停车，开到 24 点。</span>
+              </button>
+              <a class="spot__src" href="http://www.rednote.com/discovery/item/69f0958c000000001f002413" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="food" data-n="03" aria-label="在地图上查看 海之鲜大排档">
+                <span class="spot__n">03</span>
+                <span class="spot__name">海之鲜大排档</span>
+                <span class="spot__score">4.7</span>
+                <span class="spot__area">横琴长隆</span>
+                <span class="spot__note">推荐理由：长隆门口，蒜蓉烤生蚝、避风塘炒蟹、椒盐皮皮虾；三个人点四个菜刚好。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/68beeeda000000001c00d086" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="food" data-n="04" aria-label="在地图上查看 君怡大排档">
+                <span class="spot__n">04</span>
+                <span class="spot__name">君怡大排档</span>
+                <span class="spot__score">4.5</span>
+                <span class="spot__area">香洲 · 日月贝</span>
+                <span class="spot__note">推荐理由：看完日月贝走过来十分钟，炒菜和海鲜一家店解决；饭点要等位，跟着排队的本地人准没错。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/6842ee880000000012007773" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="food" data-n="05" aria-label="在地图上查看 珠珑入水·手作糖水">
+                <span class="spot__n">05</span>
+                <span class="spot__name">珠珑入水·手作糖水</span>
+                <span class="spot__score">4.3</span>
+                <span class="spot__area">香洲</span>
+                <span class="spot__note">推荐理由：广式糖水做新花样，杨枝甘露和双皮奶都稳，价格亲民，吃完海鲜来一碗刚好。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/68beeeda000000001c00d086" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="food" data-n="06" aria-label="在地图上查看 圆满海南鸡饭">
+                <span class="spot__n">06</span>
+                <span class="spot__name">圆满海南鸡饭</span>
+                <span class="spot__score">4.1</span>
+                <span class="spot__area">香洲</span>
+                <span class="spot__note">推荐理由：本地人常来的小店，鸡皮黄亮、肉白通透，一份饭配一碗汤，店面不大但干净。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/6880a500000000002400d2ac" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+          </ol>
+        </aside>
+      </div>
+
+      <!-- 酒鬼 -->
+      <div class="guide__panel" role="tabpanel" id="guide-panel-1" aria-labelledby="guide-tab-1" hidden>
+        <div class="guide__stage">
+          <div class="guide__map" data-map="bar" role="application" aria-label="酒鬼地图，可拖拽与缩放"></div>
+          <p class="guide__hint mono">拖拽平移 · 点击地图后滚轮缩放 · 点位按推荐指数排序</p>
+        </div>
+        <aside class="guide__side">
+          <h3 class="guide__side-title">原帖</h3>
+          <ol class="notes">
+            <li class="note">
+              <p class="note__title"><a href="https://www.xiaohongshu.com/discovery/item/693c20e6000000001e029be8" target="_blank" rel="noopener noreferrer">拱北宝藏民谣吧！微醺感直接拉满</a></p>
+              <p class="note__why">推荐理由：人均 50 出头，驻唱半小时一轮。开车来也不亏，烤串和炒乌冬被写了一整段。</p>
+              <p class="note__meta"><span class="note__author">小红书</span><a class="note__src" href="https://www.xiaohongshu.com/discovery/item/693c20e6000000001e029be8" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p>
+            </li>
+            <li class="note">
+              <p class="note__title"><a href="https://www.xiaohongshu.com/discovery/item/69f2fbc2000000001a0358c7" target="_blank" rel="noopener noreferrer">珠海｜23楼高空清吧 随手拍都是大片</a></p>
+              <p class="note__why">推荐理由：香洲英迪格 23 楼。落地窗外整片夜景，八点后灯光起，靠窗位得提前问。</p>
+              <p class="note__meta"><span class="note__author">小红书</span><a class="note__src" href="https://www.xiaohongshu.com/discovery/item/69f2fbc2000000001a0358c7" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p>
+            </li>
+          </ol>
+          <h3 class="guide__side-title">点位 · 推荐指数</h3>
+          <ol class="spots">
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="bar" data-n="01" aria-label="在地图上查看 民谣江湖酒吧">
+                <span class="spot__n">01</span>
+                <span class="spot__name">民谣江湖酒吧</span>
+                <span class="spot__score">5.0</span>
+                <span class="spot__area">拱北</span>
+                <span class="spot__note">推荐理由：驻唱一小时两轮，烤牛肉串、烤鱿鱼、招牌炒乌冬被反复点名；人均 50 出头。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/693c20e6000000001e029be8" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="bar" data-n="02" aria-label="在地图上查看 英迪格 23 楼清吧">
+                <span class="spot__n">02</span>
+                <span class="spot__name">英迪格 23 楼清吧</span>
+                <span class="spot__score">4.8</span>
+                <span class="spot__area">香洲</span>
+                <span class="spot__note">推荐理由：高空落地窗，八点后灯光起，整面城市夜景；酒体双重过滤，坐窗边最值。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/69f2fbc2000000001a0358c7" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="bar" data-n="03" aria-label="在地图上查看 吉大餐酒小馆">
+                <span class="spot__n">03</span>
+                <span class="spot__name">吉大餐酒小馆</span>
+                <span class="spot__score">4.6</span>
+                <span class="spot__area">吉大</span>
+                <span class="spot__note">推荐理由：藏在深巷，金属暗调；精酿、机打鸡尾、high ball 都有，九点后氛围灯亮起来更好看。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/691f18e1000000001b0301bd" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="bar" data-n="04" aria-label="在地图上查看 corner 清吧">
+                <span class="spot__n">04</span>
+                <span class="spot__name">corner 清吧</span>
+                <span class="spot__score">4.4</span>
+                <span class="spot__area">前山</span>
+                <span class="spot__note">推荐理由：没有驻唱、没有游戏，只放英文慢歌；吧台高脚凳点酒，适合两个人说话。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/670e2c89000000001b03fb1f" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="bar" data-n="05" aria-label="在地图上查看 83 号酒吧">
+                <span class="spot__n">05</span>
+                <span class="spot__name">83 号酒吧</span>
+                <span class="spot__score">4.2</span>
+                <span class="spot__area">唐家湾</span>
+                <span class="spot__note">推荐理由：白马烤鱼对面，门脸很小；夏季特饮、百香果金汤力，坐到半夜也没人催。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/68580571000000001202ee65" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="bar" data-n="06" aria-label="在地图上查看 梦幻音乐酒馆">
+                <span class="spot__n">06</span>
+                <span class="spot__name">梦幻音乐酒馆</span>
+                <span class="spot__score">3.9</span>
+                <span class="spot__area">拱北 · 水湾路</span>
+                <span class="spot__note">推荐理由：水湾路，离口岸很近；驻唱半小时一轮，人多了会合唱，一个人来也不尴尬。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/68ac6c01000000001b036943" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+          </ol>
+        </aside>
+      </div>
+
+      <!-- 骑行 -->
+      <div class="guide__panel" role="tabpanel" id="guide-panel-2" aria-labelledby="guide-tab-2" hidden>
+        <div class="guide__stage">
+          <div class="guide__map" data-map="ride" role="application" aria-label="骑行地图，可拖拽与缩放"></div>
+          <p class="guide__hint mono">拖拽平移 · 点击地图后滚轮缩放 · 点位按推荐指数排序</p>
+        </div>
+        <aside class="guide__side">
+          <h3 class="guide__side-title">原帖</h3>
+          <ol class="notes">
+            <li class="note">
+              <p class="note__title"><a href="https://www.xiaohongshu.com/discovery/item/69f4da160000000035022693" target="_blank" rel="noopener noreferrer">五一假期·淇澳岛·情侣骑行</a></p>
+              <p class="note__why">推荐理由：后环湿地公园停车三小时十块。环岛不难，桥看着陡，骑上去很快，适合两个人慢慢骑。</p>
+              <p class="note__meta"><span class="note__author">小红书</span><a class="note__src" href="https://www.xiaohongshu.com/discovery/item/69f4da160000000035022693" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p>
+            </li>
+            <li class="note">
+              <p class="note__title"><a href="https://www.xiaohongshu.com/discovery/item/69dcdb7a000000001d01fc72" target="_blank" rel="noopener noreferrer">City Ride｜春天适合骑行的地方</a></p>
+              <p class="note__why">推荐理由：情侣北路进淇澳，来回四五十公里。沿途半岛驿站公园、淇澳大桥、红树林，要有基础。</p>
+              <p class="note__meta"><span class="note__author">小红书</span><a class="note__src" href="https://www.xiaohongshu.com/discovery/item/69dcdb7a000000001d01fc72" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p>
+            </li>
+          </ol>
+          <h3 class="guide__side-title">点位 · 推荐指数</h3>
+          <ol class="spots">
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="ride" data-n="01" aria-label="在地图上查看 情侣路">
+                <span class="spot__n">01</span>
+                <span class="spot__name">情侣路</span>
+                <span class="spot__score">5.0</span>
+                <span class="spot__area">香洲 · 15 km</span>
+                <span class="spot__note">推荐理由：一条直路串起渔女、爱情邮局、日月贝；单程 15 公里，日落时往南骑，逆光刚好。</span>
+              </button>
+              <a class="spot__src" href="https://mp.weixin.qq.com/s/q67_I4cut6yw3HnaS7xIOA" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="ride" data-n="02" aria-label="在地图上查看 野狸岛环岛">
+                <span class="spot__n">02</span>
+                <span class="spot__name">野狸岛环岛</span>
+                <span class="spot__score">4.9</span>
+                <span class="spot__area">香洲 · 3 km</span>
+                <span class="spot__note">推荐理由：共享单车进不去；步行环岛一小时，观光车二十分钟 39 元，岛上没有遮阳。</span>
+              </button>
+              <a class="spot__src" href="http://live.16fan.com/info/619377.html" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="ride" data-n="03" aria-label="在地图上查看 香炉湾沙滩段">
+                <span class="spot__n">03</span>
+                <span class="spot__name">香炉湾沙滩段</span>
+                <span class="spot__score">4.7</span>
+                <span class="spot__area">香洲</span>
+                <span class="spot__note">推荐理由：沙滩、椰林和日月贝同框；下午四点后光线最软，拍照的人最多。</span>
+              </button>
+              <a class="spot__src" href="http://live.16fan.com/info/635095.html" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="ride" data-n="04" aria-label="在地图上查看 爱情邮局—渔女">
+                <span class="spot__n">04</span>
+                <span class="spot__name">爱情邮局—渔女</span>
+                <span class="spot__score">4.6</span>
+                <span class="spot__area">香洲</span>
+                <span class="spot__note">推荐理由：灯塔下有邮筒，写完投进去，邮戳是当天的；日落那会儿人最多，早半小时到。</span>
+              </button>
+              <a class="spot__src" href="http://live.16fan.com/info/635095.html" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="ride" data-n="05" aria-label="在地图上查看 淇澳岛环岛">
+                <span class="spot__n">05</span>
+                <span class="spot__name">淇澳岛环岛</span>
+                <span class="spot__score">4.4</span>
+                <span class="spot__area">唐家湾 · 12 km</span>
+                <span class="spot__note">推荐理由：红树林、古村、湿地连着；后环湿地公园能停三小时十块，下午去不晒。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/69f4da160000000035022693" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+            <li class="spot">
+              <button class="spot__go" type="button" data-spot="ride" data-n="06" aria-label="在地图上查看 情侣北路 → 淇澳">
+                <span class="spot__n">06</span>
+                <span class="spot__name">情侣北路 → 淇澳</span>
+                <span class="spot__score">4.2</span>
+                <span class="spot__area">唐家湾 · 45–50 km</span>
+                <span class="spot__note">推荐理由：来回四五十公里的长线，经过半岛驿站公园和淇澳大桥；海风大，带件防风。</span>
+              </button>
+              <a class="spot__src" href="https://www.xiaohongshu.com/discovery/item/69dcdb7a000000001d01fc72" target="_blank" rel="noopener noreferrer">原帖</a>
+            </li>
+          </ol>
+        </aside>
+      </div>
+
+      <p class="guide__foot mono">原帖标题与链接来自小红书公开检索结果，点「原帖」可核对；点位为大致位置，不用于导航；推荐指数是本站按多篇笔记的推荐频次与体验给的编辑评分，不是平台分数。</p>
+    </section>
+
+    <!-- ============ 看看珠海的 ============ -->
+    <section class="inspire" id="rail" aria-labelledby="inspire-title">
+      <div class="guides" aria-hidden="true"></div>
+      <div class="inspire__left" aria-hidden="true"></div>
+
+      <div class="inspire__controls">
+        <button class="rail-btn" type="button" aria-label="上一则" data-tooltip="上一则" data-carousel-prev data-tooltip-side="top">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+        </button>
+        <button class="rail-btn" type="button" aria-label="下一则" data-tooltip="下一则" data-carousel-next data-tooltip-side="top">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </button>
+      </div>
+
+      <div class="inspire__right">
+        <h2 class="inspire__title display" id="inspire-title"><span>看看</span><span>珠海的</span></h2>
+      </div>
+
+      <div class="rail" data-carousel aria-roledescription="轮播" aria-label="珠海故事">
+          <div class="rail__viewport" data-carousel-viewport>
+            <div class="rail__track" data-carousel-track>
+              <div class="rail__slide">
+                <a class="card" href="#islands">
+                  <img class="card__img" src="assets/img/quicklink-card.jpg" alt="香洲港一带的港湾与船只" loading="lazy" width="900" height="1200">
+                  <span class="card__badge" data-badge="default">最新</span>
+                  <span class="card__body"><span class="card__title">四点半，船回来了</span><span class="card__meta">4 分钟阅读</span></span>
+                </a>
+              </div>
+              <div class="rail__slide">
+                <a class="card" href="#oldtown">
+                  <img class="card__img" src="assets/img/scene-jintai.jpg" alt="斗门金台寺的山门" loading="lazy" width="900" height="1200">
+                  <span class="card__body"><span class="card__title">金台寺的山门</span><span class="card__meta">5 分钟阅读</span></span>
+                </a>
+              </div>
+              <div class="rail__slide">
+                <a class="card" href="#culture">
+                  <img class="card__img" src="assets/img/news-night.jpg" alt="夜里的桥与城市" loading="lazy" width="900" height="1200">
+                  <span class="card__body"><span class="card__title">前山河的桥灯</span><span class="card__meta">3 分钟阅读</span></span>
+                </a>
+              </div>
+              <div class="rail__slide">
+                <a class="card" href="#newcity">
+                  <img class="card__img" src="assets/img/scene-xianglu.jpg" alt="从高处看香炉湾的海湾与沙滩" loading="lazy" width="900" height="1200">
+                  <span class="card__body"><span class="card__title">从山上看香炉湾</span><span class="card__meta">5 分钟阅读</span></span>
+                </a>
+              </div>
+              <div class="rail__slide">
+                <a class="card" href="#islands">
+                  <img class="card__img" src="assets/img/story-island.jpg" alt="岛上的海湾、山路与沙滩" loading="lazy" width="900" height="1200">
+                  <span class="card__body"><span class="card__title">东澳岛，一条路</span><span class="card__meta">3 分钟阅读</span></span>
+                </a>
+              </div>
+              <div class="rail__slide">
+                <a class="card" href="#taste">
+                  <img class="card__img" src="assets/img/news-oldtown.jpg" alt="香洲老城墙" loading="lazy" width="900" height="1200">
+                  <span class="card__body"><span class="card__title">七点早茶，坐到十点</span><span class="card__meta">4 分钟阅读</span></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="words" data-words aria-hidden="true">
+          <div class="words__track" data-sv-track>
+            <span class="words__item" data-c="teal">海岛</span>
+            <span class="words__item" data-c="red">老城</span>
+            <span class="words__item" data-c="amber">风味</span>
+            <span class="words__item" data-c="violet">人文</span>
+            <span class="words__item" data-c="blue">新城</span>
+            <span class="words__item" data-c="teal">潮汐</span>
+            <span class="words__item" data-c="red">渔火</span>
+          </div>
+        </div>
+    </section>
+  </div>
+
+  <!-- 红色 CTA 条 -->
+  <a class="cta" href="https://www.inspiredbyiceland.com/" target="_blank" rel="noreferrer noopener">
+    <span>船班、天气和人流 · 出发前查一遍官方信息</span>
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+  </a>
+
+  <!-- 帆船航线读数（LeiBox「帆船滚动目录」适配） -->
+  <div class="sail" data-sail-toc aria-hidden="true"></div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__eyebrow eyebrow">Zhuhai · 珠海 · 中国</p>
+    <div class="footer__wordmark" aria-hidden="true">
+      <span class="footer__wordmark-cn">珠海</span>
+      <span class="footer__wordmark-en">Zhuhai</span>
+    </div>
+
+    <div class="footer__cols">
+      <div>
+        <h2 class="footer__group-title">去哪</h2>
+        <nav class="footer__links" aria-label="章节">
+          <a href="#islands">海岛</a>
+          <a href="#oldtown">老城</a>
+          <a href="#taste">风味</a>
+          <a href="#culture">人文</a>
+          <a href="#newcity">新城</a>
+        </nav>
+      </div>
+      <div>
+        <h2 class="footer__group-title">实用</h2>
+        <nav class="footer__links" aria-label="实用信息">
+          <a href="#map">路线与船班</a>
+          <a href="#seasons">四季</a>
+          <a href="#rail">故事</a>
+        </nav>
+      </div>
+      <div>
+        <h2 class="footer__group-title">关于</h2>
+        <nav class="footer__links" aria-label="关于本站">
+          <a href="index.html">门户</a>
+          <a href="README.md">设计说明</a>
+          <a href="https://www.inspiredbyiceland.com/" target="_blank" rel="noreferrer noopener">参考网站</a>
+        </nav>
+      </div>
+      <p class="footer__fact">港珠澳大桥全长 <b>55 公里</b>，是世界上最长的跨海大桥。</p>
+    </div>
+
+    <div class="footer__bottom">
+      <span>城市展示练习 · 摄影 CC BY-SA / CC0，见 CREDITS.md</span>
+      <span>© <span data-year>2026</span> Zhuhai</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/vendor/embla-carousel.umd.js"></script>
+<script src="assets/js/vendor/leaflet.js"></script>
+<script type="module" src="src/js/visit.js"></script>
+</body>
+</html>
