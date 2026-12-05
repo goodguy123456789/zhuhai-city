@@ -3,6 +3,7 @@ import { initCountUp } from './components/countup.js';
 import { initDropdown } from './components/dropdown.js';
 import { initAccordion } from './components/accordion.js';
 import { initPlanner } from './planner.js';
+import { initIslandDeck, initGuideOrb } from './components/leibox-mounts.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -88,6 +89,8 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
 
 initCountUp();
 initPlanner();
+initIslandDeck();
+initGuideOrb();
 
 /* ---------- tiles: keep the mask on an inner icon so the tile gradient survives ---------- */
 $$('.tile[data-icon]').forEach((tile) => {

@@ -8,15 +8,38 @@
     "media_sources": "ref/media-sources.json",
     "image_map": "ref/media-map.json",
     "videos": [
-      { "file": "assets/video/hero-loop.webm", "method": "本地合成：两张实拍照片的缓慢推近与交叉淡入，Playwright 录制", "duration_s": 15.2, "size": "1600x900" },
-      { "file": "assets/video/pip-loop.webm", "method": "本地合成：三张实拍照片串联，Playwright 录制", "duration_s": 10.4, "size": "640x400" }
+      {
+        "file": "assets/video/hero-loop.webm",
+        "method": "本地合成：两张实拍照片的缓慢推近与交叉淡入，Playwright 录制",
+        "duration_s": 15.2,
+        "size": "1600x900"
+      },
+      {
+        "file": "assets/video/pip-loop.webm",
+        "method": "本地合成：三张实拍照片串联，Playwright 录制",
+        "duration_s": 10.4,
+        "size": "640x400"
+      }
     ],
-    "fonts": ["assets/fonts/noto-sans-sc-300.woff2", "assets/fonts/noto-sans-sc-400.woff2", "assets/fonts/inter-300.woff2", "assets/fonts/inter-400.woff2", "assets/fonts/inter-500.woff2", "assets/fonts/inter-600.woff2"],
+    "fonts": [
+      "assets/fonts/noto-sans-sc-300.woff2",
+      "assets/fonts/noto-sans-sc-400.woff2",
+      "assets/fonts/inter-300.woff2",
+      "assets/fonts/inter-400.woff2",
+      "assets/fonts/inter-500.woff2",
+      "assets/fonts/inter-600.woff2"
+    ],
     "icons": "assets/icons/*.svg（Lucide ISC）"
   },
   "component_reuse": {
     "version": 1,
-    "pages": [{ "id": "home", "entry": "index.html", "url": "http://127.0.0.1:4173/" }],
+    "pages": [
+      {
+        "id": "home",
+        "entry": "index.html",
+        "url": "http://127.0.0.1:4173/"
+      }
+    ],
     "components": [
       {
         "id": "nav-dropdown-morph",
@@ -33,7 +56,10 @@
           "excerpt": "const dropdown = initDropdown({ nav, pop, triggers, panels });",
           "retained_excerpt": "--morph-open-dur: 350ms;"
         },
-        "evidence": { "file": "ref/components-observed.json", "pointer": "/nodes/1" }
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/1"
+        }
       },
       {
         "id": "mobile-accordion",
@@ -50,7 +76,10 @@
           "excerpt": "const accordion = mobileMenu ? initAccordion(mobileMenu) : null;",
           "retained_excerpt": "accordion-trigger"
         },
-        "evidence": { "file": "ref/components-observed.json", "pointer": "/nodes/9" }
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/9"
+        }
       },
       {
         "id": "countup",
@@ -67,7 +96,10 @@
           "excerpt": "countUp(el, { to, duration: Number(el.dataset.duration || 2) });",
           "retained_excerpt": "cubicBezier(0.33, 1, 0.68, 1)"
         },
-        "evidence": { "file": "ref/components-observed.json", "pointer": "/nodes/2" }
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/2"
+        }
       },
       {
         "id": "blur-text",
@@ -88,7 +120,10 @@
             "reason": "原组件用 motion/react 生成三帧关键帧；本站为静态站点，改为 CSS 变量 + keyframes 表达同一段 blur→near-blur→sharp 过程"
           }
         },
-        "evidence": { "file": "ref/components-observed.json", "pointer": "/nodes/4" }
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/4"
+        }
       },
       {
         "id": "streaming-text",
@@ -105,8 +140,35 @@
           "excerpt": "cancel = streamText(span, `${line.title} · ${line.text}`, {",
           "retained_excerpt": ".t-stream-w.is-in"
         },
-        "evidence": { "file": "ref/components-observed.json", "pointer": "/nodes/5" }
+        "evidence": {
+          "file": "ref/components-observed.json",
+          "pointer": "/nodes/5"
+        }
       }
     ]
-  }
+  },
+  "leibox_components": [
+    {
+      "id": "island-card-swap",
+      "page": "home",
+      "component": "Card swap / photo stack",
+      "source": "LeiBox (leibox skill) — src/components/leibox/card-swap",
+      "license": "No upstream license supplied; LeiBox catalog marks the source package redistributable. Bundled demo photos replaced with project photography.",
+      "target": "src/vendor/leibox/card-swap.js",
+      "mount": "src/components/leibox-mounts.js → initIslandDeck",
+      "placement": "海岛章节「挑一座岛」",
+      "interaction": "拖动 / 点击 / 键盘 Enter 切换；悬停暂停自动轮播；prefers-reduced-motion 停自动"
+    },
+    {
+      "id": "guide-thinking-orb",
+      "page": "home",
+      "component": "Thinking orb",
+      "source": "LeiBox — dissolve-ui@0.0.6 ThinkingOrb by Rayan Selmi",
+      "license": "MIT License · Copyright (c) 2026 Rayan Selmi",
+      "target": "src/vendor/leibox/thinking-orb.js",
+      "mount": "src/components/leibox-mounts.js → initGuideOrb",
+      "placement": "向导卡头像；生成时 thinking，完成时 done",
+      "interaction": "idle → thinking（流式生成）→ done（绿色对勾）→ idle"
+    }
+  ]
 }

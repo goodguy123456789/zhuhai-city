@@ -57,12 +57,13 @@ export function initPlanner(root = document) {
     if (daysLabel) daysLabel.textContent = `${ZH[plan.days - 1]}天`;
     if (moodLabel) moodLabel.textContent = plan.mood;
 
+    output.dispatchEvent(new CustomEvent('plan:start', { bubbles: true }));
     const lines = plan.plan.map((d) => ({ ...d, text: d.text }));
     // 轮换时把顺序往后挪一位，让“重新生成”真的有变化
     if (variant % 2 === 1) lines.reverse();
 
     const write = (index) => {
-      if (index >= lines.length) { cancel = null; return; }
+      if (index >= lines.length) { cancel = null; output.dispatchEvent(new CustomEvent('plan:done', { bubbles: true })); return; }
       const line = lines[index];
       const row = document.createElement('div');
       row.className = 'plan-day';

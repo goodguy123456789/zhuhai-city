@@ -1,0 +1,20 @@
+﻿{
+  "captured_at": "2026-12-05T09:12:00+08:00",
+  "leibox": {
+    "island_deck": {
+      "initial": "01 东澳岛",
+      "after_click": "02 外伶仃岛",
+      "after_touch": "02 外伶仃岛",
+      "after_keyboard_enter": "03 桂山岛",
+      "auto_advance_paused_on_hover": true,
+      "aria_label_example": "东澳岛 · 移到最下面"
+    },
+    "guide_orb": {
+      "size": 46,
+      "states": ["idle", "thinking", "done"],
+      "color": "#2BD9A3",
+      "during_generation": "thinking",
+      "after_generation": "done -> idle (1600ms)"
+    }
+  }
+}

@@ -84,6 +84,17 @@
 | BlurText | React Bits | `src/components/blurtext.js` | 所有章节标题 |
 | Streaming text | Transitions.dev | `src/components/streamtext.js` | 向导卡行程输出 |
 
+### 5.1 LeiBox 互动组件（2026-12-05 追加）
+
+用 `leibox` skill 的实时目录检索后接入两个组件，保留现有设计语言，只在已有章节里增加局部互动：
+
+| 组件 | 机制 | 落点 | 验证 |
+|---|---|---|---|
+| Card swap（照片卡组） | 指针拖动带橡胶带位移，松手按距离/速度切换；点击与 Enter 也可换牌；悬停暂停自动轮播 | 海岛章节「挑一座岛」，4 座岛 | 点击 01→02、触摸 02、Enter 03；计数与说明同步 |
+| Thinking orb（粒子球） | 180 球面粒子在 idle / thinking / done 间形变，颜色取站点强调色 | 向导卡头像 | 生成时 thinking，完成 done，1.6s 回 idle；axe 无新增违规 |
+
+源码 `src/components/leibox/`，`tools/build/build.mjs` 用 esbuild 打包到 `src/vendor/leibox/`；Shadow DOM 内部背景改为透明以融入暗色页面。许可：LeiBox 源码包（上游未附许可，目录标记可再分发）与 MIT（Rayan Selmi）。
+
 ## 6. 图片与文案
 
 - 摄影：Wikimedia Commons，CC BY-SA / CC0，逐张署名见 `CREDITS.md`；裁切与调色仅用于版式。
@@ -103,6 +114,7 @@
 - 行程生成器：初始 3 天、切到「两天 · 跳岛」后输出 2 天并更新标签。
 - 首屏视频 readyState 4、自动播放且 currentTime 递进；hover 无位移（`transform: none`）。
 - 截图：`shots/desktop-*.png`（14 屏）、`shots/tablet-*.png`、`shots/phone-*.png`，以及 `shots/desktop-menu.png`、`shots/component-*.png`。
+- 追加 LeiBox 组件后仍为控制台 0 错误、0 失败请求，三档无横向滚动；axe 0 违规；卡组点击/触摸/键盘与粒子球状态切换均已实测。
 - axe 扫描 0 项违规；标题标点检查通过；16 个站内锚点全部有目标。
 
 ## 8. 与参考的偏差与未完成项

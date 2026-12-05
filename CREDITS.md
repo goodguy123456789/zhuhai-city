@@ -27,4 +27,11 @@
 | card-huitong.jpg | 会同祠 | 古海岸遗址 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E4%BC%9A%E5%90%8C%E7%A5%A0.jpg) |
 | card-doumen.jpg | Doumen Old Street, Zhuhai | 钉钉 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Doumen_Old_Street,_Zhuhai.jpg) |
 
+## 交互组件
+
+| 组件 | 来源 | 许可 |
+|---|---|---|
+| Card swap / 照片卡组 | [LeiBox](https://leibox.pantoria.cn) 组件包（`card-swap`） | 上游未附许可；LeiBox 目录标记该源码包可再分发，站内演示照片已替换为本站摄影 |
+| Thinking orb / 粒子球 | [LeiBox](https://leibox.pantoria.cn) · dissolve-ui@0.0.6 ThinkingOrb | MIT License · Copyright (c) 2026 Rayan Selmi |
+
 图标来自 [Lucide](https://lucide.dev)（ISC 许可），通过 lucide-static 取得实际 SVG 文件。字体来自 Google Fonts 的 Noto Sans SC 与 Inter（SIL Open Font License 1.1），本地自托管。

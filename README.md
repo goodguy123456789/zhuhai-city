@@ -31,6 +31,7 @@
 | 三张媒体卡 | ![章节](docs/screenshots/section.jpg) |
 | 海岛与交通 | ![海岛](docs/screenshots/islands.jpg) |
 | 本地向导 / 行程生成器 | ![向导](docs/screenshots/guide.jpg) |
+| 海岛卡组（LeiBox） | ![海岛卡组](docs/screenshots/deck.jpg) |
 | 数据与行程卡 | ![数据](docs/screenshots/stats.jpg) |
 
 | 移动端 | 移动端菜单 | 完整长图 |
@@ -48,8 +49,24 @@
   - [React Bits · BlurText](https://reactbits.dev/text-animations/blur-text) → 章节标题逐字聚焦
   - [Transitions.dev · Streaming text](https://transitions.dev/transitions/streaming-text/) → 行程逐词流式写出
 - **可玩的行程生成器**：三天看海 / 两天跳岛 / 三天美食，切换后重新生成路线并流式输出。
+- **LeiBox 互动组件**：海岛照片卡组（拖动 / 点击 / 键盘切换）与向导粒子球（idle → thinking → done）。
 - **三档响应式**：1440 / 768 / 375 实测无横向滚动；移动端全屏菜单、手风琴、汉堡切 X。
 - **无障碍**：axe 扫描 0 项违规，标题标点规范，键盘可达、Esc 关闭浮层、焦点返回。
+
+## LeiBox 互动组件
+
+用 [LeiBox](https://leibox.pantoria.cn) 的实时组件库按用途检索后接入两个组件（`leibox` skill）：
+
+| 组件 | 位置 | 交互 | 来源与许可 |
+|---|---|---|---|
+| Card swap / 照片卡组 | 海岛章节「挑一座岛」 | 拖动、点击、Enter 切换；悬停暂停自动轮播 | LeiBox 源码包，上游未附许可；目录标记可再分发，已替换演示照片 |
+| Thinking orb / 粒子球 | 向导卡头像 | idle → thinking（流式生成时）→ done（绿色对勾） | MIT · © 2026 Rayan Selmi（dissolve-ui@0.0.6） |
+
+源码在 `src/components/leibox/`，用 esbuild 打包成浏览器 ESM（`src/vendor/leibox/`）：
+
+```bash
+cd tools/build && npm install && npm run build
+```
 
 ## 技术栈
 
@@ -108,6 +125,8 @@ node tools/serve.mjs
 | 数字计数 | 最终 55 / 146 / 690 |
 | 无障碍扫描 | axe 0 violations |
 | 站内锚点 | 16 / 16 可达 |
+| 海岛卡组 | 点击 → 02 外伶仃岛；触摸 → 02；Enter → 03；键盘与指针均可用 |
+| 向导粒子球 | 生成时 thinking，完成后 done，1.6s 回到 idle |
 
 证据文件：[verification.json](docs/evidence/verification.json)、[behavior-measurements.json](docs/evidence/behavior-measurements.json)、[components-observed.json](docs/evidence/components-observed.json)。设计与参考取证见 [DESIGN.md](DESIGN.md)，独立视觉评审记录（7.1 → 7.3 / 10）见 [visual-review.md](docs/evidence/visual-review.md)。
 
@@ -118,9 +137,12 @@ index.html              页面结构与文案
 src/styles.css          设计令牌、布局、动效、响应式
 src/main.js             导航、进场、画中画、锚点
 src/planner.js          行程生成器
-src/components/         五项源码复用
+src/components/         五项源码复用 + LeiBox 适配
+src/components/leibox/  LeiBox 源码（card-swap / thinking-orb）
+src/vendor/leibox/      打包后的浏览器 ESM
 assets/img|video|fonts|icons
 tools/serve.mjs         本地静态服务
+tools/build/            esbuild 打包脚本
 docs/screenshots/       README 用截图
 docs/evidence/          验证 JSON 与评审记录
 DESIGN.md               设计取证与实现说明
@@ -134,6 +156,7 @@ assets-plan.json        素材计划与组件复用登记
 - **视频**：由上述照片本地合成，不含第三方影像素材。
 - **字体**：Noto Sans SC、Inter（SIL Open Font License 1.1）。
 - **图标**：Lucide（ISC）。
+- **LeiBox 组件**：Card swap（LeiBox 源码包，上游未附许可）与 Thinking orb（MIT · Rayan Selmi）；详见 [CREDITS.md](CREDITS.md)。
 - **代码**：本仓库未附开源许可证，默认保留所有权利；如需 MIT / Apache-2.0 可在仓库添加 `LICENSE`。
 - 本项目为设计练习，与 Shopify Inc. 无关联，不使用其商标与商业素材。
 
