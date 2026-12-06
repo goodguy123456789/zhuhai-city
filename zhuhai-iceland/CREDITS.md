@@ -26,6 +26,15 @@
 | assets/img/pile-3.jpg | 珠海夜景.jpg | EditQ | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E7%8F%A0%E6%B5%B7%E5%A4%9C%E6%99%AF.jpg) |
 | assets/img/pile-4.jpg | 珠海香炉湾沙滩 - 2026-05-10 02.jpg | 瑞丽江的河水 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E7%8F%A0%E6%B5%B7%E9%A6%99%E7%82%89%E6%B9%BE%E6%B2%99%E6%BB%A9_-_2026-05-10_02.jpg) |
 
+## 城里的四个地方
+
+| 站内文件 | 原图 | 作者 | 许可 | 来源 |
+|---|---|---|---|---|
+| assets/img/spot-chimelong.jpg | 11145-Ocean-Kingdom.jpg | xiquinhosilva | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:11145-Ocean-Kingdom.jpg) |
+| assets/img/spot-yuanming.jpg | JyunMingSanJyun.jpg | CRCHF | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:JyunMingSanJyun.jpg) |
+| assets/img/spot-airshow.jpg | WZ-8 at Airshow China Zhuhai 2022.jpg | Infinty 0 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:WZ-8_at_Airshow_China_Zhuhai_2022.jpg) |
+| assets/img/spot-hotspring.jpg | 珠海 海泉湾 Ocean Spring Metropark Hotel - panoramio.jpg | wanghongliu | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:珠海_海泉湾_Ocean_Spring_Metropark_Hotel_-_panoramio.jpg) |
+
 ## 四季图（2026-12-05 重选）
 
 | 站内文件 | 原图 | 作者 | 许可 | 来源 |
