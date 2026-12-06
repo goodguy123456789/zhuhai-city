@@ -145,7 +145,9 @@
     const c = clamp(p / 0.9, 0, 1);
     hero.style.transform = 'translate3d(0,' + (c * 40).toFixed(1) + 'px,0)';
     hero.style.opacity = (1 - c * 0.55).toFixed(3);
-    depthNum.textContent = String(Math.round(p * 42));
+    // 深度从穿过水面（约 55%）才开始读数
+    const dive = Math.max(0, (p - 0.55) / 0.45);
+    depthNum.textContent = String(Math.round(dive * 42));
   };
 
   const loop = () => { paint(); requestAnimationFrame(loop); };
