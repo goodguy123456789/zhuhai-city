@@ -3,16 +3,29 @@ import { initCarousel, initTooltips, initBadges } from './components/ui.js';
 import { ScrollVelocity } from './components/scroll-velocity.js';
 import { initPostcards } from './postcards.js';
 import { initPhotoPile } from './photo-pile.js';
+import { runIntro } from './intro.js';
 
 const ready = () => {
   document.documentElement.classList.add('is-ready');
   document.body.classList.add('is-ready');
 };
 
-if (document.readyState === 'complete') ready();
-else window.addEventListener('load', ready, { once: true });
+// 开场动画播完（或跳过）之后，再放门扉的入场动画
+let readyDone = false;
+const finish = () => {
+  if (readyDone) return;
+  readyDone = true;
+  ready();
+};
+
+const boot = () => {
+  runIntro().then(finish).catch(finish);
+};
+
+if (document.readyState === 'complete') boot();
+else window.addEventListener('load', boot, { once: true });
 // 兜底：字体/视频很慢时也保证首屏可读
-window.setTimeout(ready, 1800);
+window.setTimeout(finish, 10000);
 
 initGate();
 

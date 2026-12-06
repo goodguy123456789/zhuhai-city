@@ -131,3 +131,5 @@ Lucide（ISC 许可，v0.469.0，经 lucide-static 取得 SVG，构建时内联�
 |---|---|---|---|
 | TextLoop（环带回绕文字） | [React Bits](https://reactbits.dev) | MIT，React Bits（reactbits.dev）；本项目为原生 JS 移植 | `src/js/text-loop.js`、`assets/css/text-loop.css` |
 | gsap 3.13.0 | [GreenSock](https://gsap.com) | GreenSock 标准许可（免费用于商业项目） | `assets/js/vendor/gsap.min.js` |
+
+| assets/video/intro-dive.mp4 | **即梦 Seedance 2.5 首尾帧生成（80 积分）**；首帧为珠海渔女石雕照片（公有领域，Brücke-Osteuropa / Wikimedia Commons） | 4s / 720p，裁掉左上「AI 生成」角标后放大到 1920×1080；开场自动播放 |

@@ -12,8 +12,23 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/home.css">
 <link rel="stylesheet" href="assets/css/text-loop.css">
+<link rel="stylesheet" href="assets/css/intro.css">
 </head>
 <body class="page-home">
+
+<!-- 开场：渔女 → 穿水 → 水底，播完自动露出首页 -->
+<div class="intro" data-intro>
+  <video class="intro__video" data-intro-video muted playsinline preload="auto" poster="assets/img/intro-poster.jpg" aria-hidden="true" tabindex="-1">
+    <source src="assets/video/intro-dive.mp4" type="video/mp4">
+  </video>
+  <div class="intro__scrim" aria-hidden="true"></div>
+  <div class="intro__ui">
+    <p class="intro__label">珠海 · 水线以下</p>
+    <button type="button" class="intro__skip" data-intro-skip>跳过 <span aria-hidden="true">→</span></button>
+  </div>
+  <p class="intro__counter" aria-hidden="true"><span data-intro-progress>00</span><i>/100</i></p>
+</div>
+
 <div data-icon-sprite aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8" />
   <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
   <circle cx="12" cy="5" r="3" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" />
