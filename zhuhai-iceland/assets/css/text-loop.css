@@ -1,0 +1,78 @@
+/* TextLoop —— 与 React Bits 原版 CSS 一致，追加本站在主图里的排版约束 */
+.text-loop {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.text-loop--draggable {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.text-loop-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.text-loop-text {
+  user-select: none;
+}
+
+.text-loop-measure {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ===== 首页「环带」区块 ===== */
+.loopband {
+  position: relative;
+  padding: 96px 0 88px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.loopband__stage {
+  width: 100%;
+  margin: -6% auto -12%;
+}
+.loopband__caption {
+  max-width: var(--page-max, 1280px);
+  margin: 18px auto 0;
+  padding: 0 var(--page, 64px);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  color: var(--ink-3, #6b7280);
+}
+.loopband__hint { opacity: .7; }
+
+@media (max-width: 767px) {
+  .loopband { padding: 56px 0 52px; }
+  .loopband__caption { flex-direction: column; gap: 6px; }
+}
+
+/* ===== 城市页：细线条带（描边文字，斜置） ===== */
+.loopband--ticker {
+  height: 200px;
+  position: relative;
+  margin-top: 72px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  overflow: hidden;
+}
+.loopband--ticker .text-loop { height: auto; }
+.loopband--ticker .text-loop-svg { height: auto; }
+
+@media (max-width: 767px) {
+  .loopband--ticker { margin-top: 44px; }
+  .loopband--ticker { height: 150px; }
+  .loopband--ticker .loopband__stage { margin-top: -250px; }
+}
+
+.loopband--ticker .loopband__stage { margin: -226px auto 0; }

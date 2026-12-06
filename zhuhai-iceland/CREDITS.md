@@ -124,3 +124,10 @@ Lucide（ISC 许可，v0.469.0，经 lucide-static 取得 SVG，构建时内联�
 视觉语言参考 [Inspired by Iceland](https://www.inspiredbyiceland.com/)（构图、栅格、控件层级与交互机制），未使用其商标、文案、字体（Stafir Sans）或影像素材。本站为设计练习，与 Inspired by Iceland、Business Iceland 无关。
 
 本仓库代码未附开源许可证，默认保留所有权利。
+
+### 动效组件
+
+| 组件 | 来源 | 许可与署名 | 落地文件 |
+|---|---|---|---|
+| TextLoop（环带回绕文字） | [React Bits](https://reactbits.dev) | MIT，React Bits（reactbits.dev）；本项目为原生 JS 移植 | `src/js/text-loop.js`、`assets/css/text-loop.css` |
+| gsap 3.13.0 | [GreenSock](https://gsap.com) | GreenSock 标准许可（免费用于商业项目） | `assets/js/vendor/gsap.min.js` |

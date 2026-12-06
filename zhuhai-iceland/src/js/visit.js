@@ -60,3 +60,29 @@ initSailToc(document.querySelector('[data-sail-toc]'), [
   ['#culture', '人文'],
   ['#newcity', '新城'],
 ]);
+
+// ===== 环带：TextLoop 细线版（描边 + 斜置） =====
+const tickerStage = document.querySelector('[data-text-loop-ticker]');
+if (tickerStage) {
+  import('./text-loop.js').then(({ mountTextLoop }) => {
+    mountTextLoop(tickerStage, {
+      text: '珠海 ZHUHAI 百岛之城 浪漫之都',
+      shape: 'line',
+      speed: 42,
+      direction: 'reverse',
+      separator: '·',
+      tilt: -2.4,
+      fontSize: 34,
+      fontWeight: 600,
+      letterSpacing: 6,
+      uppercase: true,
+      ribbon: false,
+      color: '#14406f',
+      outline: true,
+      outlineWidth: 0.9,
+      edgeFade: 0.55,
+      draggable: false,
+      scrollBoost: 260,
+    });
+  }).catch(err => console.warn('TextLoop 未加载', err));
+}

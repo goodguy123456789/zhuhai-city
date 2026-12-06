@@ -31,3 +31,30 @@ initPhotoPile();
 
 // 页脚年份
 document.querySelectorAll('[data-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
+
+// ===== 环带：TextLoop（React Bits 原生移植） =====
+const loopStage = document.querySelector('[data-text-loop]');
+if (loopStage) {
+  import('./text-loop.js').then(({ mountTextLoop }) => {
+    mountTextLoop(loopStage, {
+      text: '百岛之城 浪漫之都 珠海',
+      shape: 'wave',
+      speed: 78,
+      direction: 'forward',
+      separator: '✦',
+      curviness: 64,
+      tilt: 0,
+      fontSize: 58,
+      fontWeight: 600,
+      letterSpacing: 3,
+      uppercase: false,
+      ribbon: true,
+      ribbonColor: '#14406f',
+      ribbonWidth: 96,
+      edgeFade: 0.35,
+      pauseOnHover: true,
+      draggable: true,
+      scrollBoost: 420,
+    });
+  }).catch(err => console.warn('TextLoop 未加载', err));
+}

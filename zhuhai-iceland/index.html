@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/text-loop.css">
 </head>
 <body class="page-home">
 <div data-icon-sprite aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8" />
@@ -408,6 +409,15 @@
     <div class="pile__stage" data-photo-pile></div>
   </section>
 
+  <!-- 环带：TextLoop（React Bits 原生移植），放页脚之前 -->
+  <section class="loopband" aria-label="珠海 · 百岛之城 浪漫之都">
+    <div class="loopband__stage" data-text-loop></div>
+    <div class="loopband__caption">
+      <span>城市环带 / The Loop</span>
+      <span class="loopband__hint">可以拖 · 鼠标停住会停</span>
+    </div>
+  </section>
+
   <!-- 黄昏带：实拍，把浪漫留在页脚之前 -->
   <section class="dusk" aria-labelledby="dusk-quote">
     <img src="assets/img/dusk-band.jpg" alt="黄茅海跨海通道的黄昏：粉橘色天空、远处亮起的桥灯与村庄灯火" width="1800" height="560" loading="lazy">
@@ -462,6 +472,7 @@
   </div>
 </footer>
 
+<script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/embla-carousel.umd.js"></script>
 <script type="module" src="src/js/home.js"></script>
 </body>
