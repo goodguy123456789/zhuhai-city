@@ -33,8 +33,20 @@
   background: var(--paper);
 }
 .loopband__stage {
+  position: relative;
   width: 100%;
-  margin: -6% auto -12%;
+  height: clamp(180px, 30vw, 430px);
+  overflow: hidden;
+}
+.loopband__stage.is-ring { height: clamp(240px, 40vw, 580px); }
+
+.loopband__stage .text-loop-svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: auto;
 }
 .loopband__caption {
   max-width: var(--page-max, 1280px);
@@ -76,3 +88,40 @@
 }
 
 .loopband--ticker .loopband__stage { margin: -226px auto 0; }
+
+/* ===== 形状切换控件 ===== */
+.loopband__controls {
+  max-width: var(--page-max, 1280px);
+  margin: 26px auto 0;
+  padding: 0 var(--page, 64px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  align-items: center;
+}
+.loopband__group { display: flex; gap: 6px; flex-wrap: wrap; }
+.loopband__btn {
+  appearance: none;
+  border: 1px solid var(--line, rgba(16, 28, 46, .18));
+  background: transparent;
+  color: var(--ink-2, #46536b);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.loopband__btn:hover { border-color: var(--ink-2, #46536b); color: var(--ink, #101c2e); }
+.loopband__btn:focus-visible { outline: 2px solid #14406f; outline-offset: 2px; }
+.loopband__btn.is-on {
+  background: #14406f;
+  border-color: #14406f;
+  color: #f3efe4;
+}
+@media (max-width: 767px) {
+  .loopband__controls { margin-top: 18px; gap: 8px 16px; }
+  .loopband__btn { padding: 6px 11px; font-size: 11.5px; }
+}

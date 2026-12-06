@@ -36,9 +36,8 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = String
 const loopStage = document.querySelector('[data-text-loop]');
 if (loopStage) {
   import('./text-loop.js').then(({ mountTextLoop }) => {
-    mountTextLoop(loopStage, {
+    const base = {
       text: '百岛之城 浪漫之都 珠海',
-      shape: 'wave',
       speed: 78,
       direction: 'forward',
       separator: '✦',
@@ -48,13 +47,57 @@ if (loopStage) {
       fontWeight: 600,
       letterSpacing: 3,
       uppercase: false,
-      ribbon: true,
       ribbonColor: '#14406f',
       ribbonWidth: 96,
       edgeFade: 0.35,
       pauseOnHover: true,
       draggable: true,
       scrollBoost: 420,
-    });
+    };
+
+    const state = { shape: 'wave', cross: false, outline: false, ribbon: true };
+    let instance = null;
+
+    const render = () => {
+      instance?.destroy();
+      const ring = state.shape === 'circle' || state.shape === 'infinity';
+      loopStage.classList.toggle('is-ring', ring);
+      instance = mountTextLoop(loopStage, {
+        ...base,
+        shape: state.shape,
+        cross: state.cross,
+        outline: state.outline,
+        ribbon: state.ribbon,
+        // 闭合形状周长短，词短一点、字小一点，不然挤成一团
+        text: ring ? '百岛之城 ✦ 浪漫之都' : base.text,
+        fontSize: ring ? 38 : state.shape === 'line' ? 48 : base.fontSize,
+        curviness: ring ? 100 : base.curviness,
+        ribbonWidth: ring ? 72 : base.ribbonWidth,
+        edgeFade: ring ? 0 : base.edgeFade,
+      });
+    };
+
+    render();
+
+    const bar = document.querySelector('[data-loop-controls]');
+    if (bar) {
+      bar.addEventListener('click', event => {
+        const btn = event.target.closest('button');
+        if (!btn) return;
+
+        if (btn.dataset.shape) {
+          state.shape = btn.dataset.shape;
+          bar.querySelectorAll('[data-shape]').forEach(b => b.classList.toggle('is-on', b === btn));
+        } else if (btn.dataset.flag) {
+          const key = btn.dataset.flag;
+          state[key] = !state[key];
+          btn.classList.toggle('is-on', state[key]);
+          btn.setAttribute('aria-pressed', String(state[key]));
+        } else {
+          return;
+        }
+        render();
+      });
+    }
   }).catch(err => console.warn('TextLoop 未加载', err));
 }

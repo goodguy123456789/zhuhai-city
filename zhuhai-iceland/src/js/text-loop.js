@@ -467,7 +467,7 @@ export const mountTextLoop = (root, options = {}) => {
   const glide = hovered => {
     const target = hovered ? 0 : 1;
     const duration = (hovered ? 0.6 : 0.9) * 1000;
-    hoverTween?.cancel();
+    if (typeof hoverTween?.cancel === 'function') hoverTween.cancel();
     if (window.gsap) {
       hoverTween = window.gsap.to(hover, {
         scale: target,
