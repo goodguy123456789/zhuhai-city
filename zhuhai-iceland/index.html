@@ -261,6 +261,29 @@
   <div class="paper">
     <div class="guides" aria-hidden="true"></div>
 
+    <!-- 环带：TextLoop（React Bits 原生移植），门扉之下、纸面开头 -->
+    <section class="loopband loopband--lead" id="loop" aria-label="珠海 · 百岛之城 浪漫之都">
+      <div class="loopband__stage" data-text-loop></div>
+      <div class="loopband__caption">
+        <span>城市环带 / The Loop</span>
+        <span class="loopband__hint">可以拖 · 鼠标停住会停</span>
+      </div>
+      <div class="loopband__controls" data-loop-controls>
+        <div class="loopband__group" role="group" aria-label="形状">
+          <button type="button" class="loopband__btn is-on" data-shape="wave">波浪</button>
+          <button type="button" class="loopband__btn" data-shape="circle">圆环</button>
+          <button type="button" class="loopband__btn" data-shape="infinity">无限</button>
+          <button type="button" class="loopband__btn" data-shape="arch">拱形</button>
+          <button type="button" class="loopband__btn" data-shape="line">直线</button>
+        </div>
+        <div class="loopband__group" role="group" aria-label="样式">
+          <button type="button" class="loopband__btn" data-flag="cross" aria-pressed="false">双带交叉</button>
+          <button type="button" class="loopband__btn" data-flag="outline" aria-pressed="false">描边</button>
+          <button type="button" class="loopband__btn" data-flag="ribbon" aria-pressed="true">缎带</button>
+        </div>
+      </div>
+    </section>
+
     <!-- 风味卡 -->
     <section class="feature" aria-labelledby="feature-title">
       <a class="feature__card" href="visit.html#taste">
@@ -407,29 +430,6 @@
       </div>
     </div>
     <div class="pile__stage" data-photo-pile></div>
-  </section>
-
-  <!-- 环带：TextLoop（React Bits 原生移植），放页脚之前 -->
-  <section class="loopband" id="loop" aria-label="珠海 · 百岛之城 浪漫之都">
-    <div class="loopband__stage" data-text-loop></div>
-    <div class="loopband__caption">
-      <span>城市环带 / The Loop</span>
-      <span class="loopband__hint">可以拖 · 鼠标停住会停</span>
-    </div>
-    <div class="loopband__controls" data-loop-controls>
-      <div class="loopband__group" role="group" aria-label="形状">
-        <button type="button" class="loopband__btn is-on" data-shape="wave">波浪</button>
-        <button type="button" class="loopband__btn" data-shape="circle">圆环</button>
-        <button type="button" class="loopband__btn" data-shape="infinity">无限</button>
-        <button type="button" class="loopband__btn" data-shape="arch">拱形</button>
-        <button type="button" class="loopband__btn" data-shape="line">直线</button>
-      </div>
-      <div class="loopband__group" role="group" aria-label="样式">
-        <button type="button" class="loopband__btn" data-flag="cross" aria-pressed="false">双带交叉</button>
-        <button type="button" class="loopband__btn" data-flag="outline" aria-pressed="false">描边</button>
-        <button type="button" class="loopband__btn" data-flag="ribbon" aria-pressed="true">缎带</button>
-      </div>
-    </div>
   </section>
 
   <!-- 黄昏带：实拍，把浪漫留在页脚之前 -->
