@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>离海更近一点 · 珠海</title>
+<style>
+  :root{
+    --paper:#f6f3ea; --ink:#0e1a26;
+    --mono: ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    --serif: "Noto Serif SC",serif; --sans:"Noto Sans SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#04121f;color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+
+  .ocean{position:relative;height:480vh}
+  .ocean__stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#08202f;isolation:isolate}
+  .ocean__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .ocean__grade{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(10,30,50,.55) 0%,rgba(10,30,50,.18) 34%,rgba(4,14,26,.45) 100%)}
+  .ocean__fallback{position:absolute;inset:0;display:none;
+    background:radial-gradient(140% 70% at 50% -10%,rgba(150,220,235,.4),rgba(6,28,46,0) 60%),linear-gradient(180deg,#1b6a7d,#07223c 70%,#04121f)}
+
+  .nav{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(20px,4vw,44px);z-index:6;color:#fff}
+  .nav__brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:17px;text-decoration:none;color:#fff}
+  .nav__mark{width:22px;height:22px;border:1px solid rgba(255,255,255,.8);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:9px}
+  .nav__links{display:none;gap:26px;font-size:12.5px}
+  .nav__links a{color:rgba(255,255,255,.88);text-decoration:none}
+  .nav__cta{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 18px;font-size:12px;
+    color:#fff;text-decoration:none;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+  @media (min-width:820px){ .nav__links{display:flex} }
+
+  .hero{position:absolute;left:0;right:0;top:clamp(84px,16vh,180px);padding:0 clamp(20px,4vw,44px);z-index:5;
+    color:#fff;pointer-events:none;will-change:transform,opacity}
+  .hero__sup{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:rgba(255,255,255,.72);margin-bottom:14px}
+  .hero__title{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(38px,7.2vw,104px);
+    line-height:1.02;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,26,46,.45)}
+  .hero__sub{margin:20px 0 0;max-width:26em;font-size:clamp(13px,1.15vw,15.5px);line-height:1.8;color:rgba(255,255,255,.86)}
+  .hero__actions{display:flex;align-items:center;gap:20px;margin-top:28px;pointer-events:auto}
+  .btn-fill{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;
+    background:#f6f3ea;color:#0e1a26;font-size:13px;font-weight:600;text-decoration:none}
+  .btn-play{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;color:rgba(255,255,255,.92);text-decoration:none}
+  .btn-play i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center}
+  .btn-play i::before{content:"";width:0;height:0;border-left:7px solid #fff;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+
+  .hud{position:absolute;inset:auto 0 22px;display:flex;justify-content:space-between;padding:0 clamp(20px,4vw,44px);
+    z-index:6;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:rgba(255,255,255,.72)}
+  .hud b{font-weight:400;color:#fff}
+  .hud .live{display:inline-flex;align-items:center;gap:7px}
+  .hud .dot{width:5px;height:5px;border-radius:50%;background:#8ff0c0;box-shadow:0 0 8px #8ff0c0}
+
+  .after{position:relative;background:linear-gradient(180deg,#04121f,#020b14);padding:16vh clamp(20px,4vw,44px) 22vh}
+  .after__mono{margin:0 0 18px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(230,244,255,.45)}
+  .after h2{margin:0 0 18px;font-family:var(--serif);font-size:clamp(28px,3.4vw,48px);line-height:1.3;font-weight:600}
+  .after p{max-width:38em;line-height:1.95;color:rgba(230,244,255,.72);margin:0 0 12px}
+</style>
+</head>
+<body>
+
+<section class="ocean" id="ocean">
+  <div class="ocean__stage">
+    <video class="ocean__video" id="clip" muted playsinline preload="auto"
+      data-src="assets/video/dive-loop.mp4" poster="assets/img/dive-surface.jpg"></video>
+    <div class="ocean__fallback" id="fallback"></div>
+    <div class="ocean__grade"></div>
+
+    <header class="nav">
+      <a class="nav__brand" href="index.html"><span class="nav__mark">珠</span>珠海</a>
+      <nav class="nav__links">
+        <a href="visit.html#islands">海岛</a><a href="visit.html#oldtown">老城</a><a href="visit.html#taste">风味</a>
+      </nav>
+      <a class="nav__cta" href="visit.html">Explore now</a>
+    </header>
+
+    <div class="hero" id="hero">
+      <span class="hero__sup">北纬 22.27° · 伶仃洋 42 米深</span>
+      <h1 class="hero__title">离海<br>更近一点</h1>
+      <p class="hero__sub">往下滚，水面会从镜头前掠过。</p>
+      <div class="hero__actions">
+        <a class="btn-fill" href="visit.html#islands">去岛上看看</a>
+        <a class="btn-play" href="visit.html">看一段海</a>
+      </div>
+    </div>
+
+    <div class="hud">
+      <span class="live"><i class="dot"></i>潮位站 <b>16:42</b></span>
+      <span>22.27°N 113.57°E · <b id="depthNum">0</b> m</span>
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <p class="after__mono">海面以下 / BELOW THE SURFACE</p>
+  <h2>越往下，越安静</h2>
+  <p>光在水里走得很慢。到了十几米，红色先没了，剩下的都是蓝和绿。</p>
+  <p>这一段是真正的视频：滚动位置就是时间轴，滚到哪一帧停在哪一帧。</p>
+</section>
+
+<script>
+(() => {
+  const ocean = document.getElementById('ocean');
+  const video = document.getElementById('clip');
+  const fallback = document.getElementById('fallback');
+  const hero = document.getElementById('hero');
+  const depthNum = document.getElementById('depthNum');
+  const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+
+  let duration = 8, target = 0, current = 0, ready = false;
+
+  const onMeta = () => {
+    if (Number.isFinite(video.duration) && video.duration > 0.2) { duration = video.duration; ready = true; }
+  };
+  // 先整段下载成 blob 再播：本地数据 seek 才不会卡在 0
+  const src = video.dataset.src;
+  fetch(src)
+    .then(r => r.ok ? r.blob() : Promise.reject(new Error(r.status)))
+    .then(blob => {
+      video.src = URL.createObjectURL(blob);
+      video.load();
+      video.addEventListener('loadedmetadata', onMeta, { once: true });
+    })
+    .catch(() => { video.style.display = 'none'; fallback.style.display = 'block'; });
+  // 无头/无交互环境下浏览器可能不缓冲：先静音播一帧再暂停，之后 seek 才有效
+  video.addEventListener('canplay', () => {
+    onMeta();
+    video.play().then(() => { video.pause(); }).catch(() => {});
+  });
+  video.addEventListener('error', () => { video.style.display = 'none'; fallback.style.display = 'block'; });
+
+  const paint = () => {
+    const rect = ocean.getBoundingClientRect();
+    const span = rect.height - innerHeight;
+    const p = clamp(-rect.top / span, 0, 1);
+
+    if (ready && video.readyState >= 2) {
+      target = p * (duration - 0.05);
+      // 直接 seek，落后太多才追；避免每帧都写 currentTime
+      if (Math.abs(video.currentTime - target) > 0.04) {
+        try { video.currentTime = target; } catch {}
+      }
+    }
+
+    const c = clamp(p / 0.9, 0, 1);
+    hero.style.transform = 'translate3d(0,' + (c * 40).toFixed(1) + 'px,0)';
+    hero.style.opacity = (1 - c * 0.55).toFixed(3);
+    depthNum.textContent = String(Math.round(p * 42));
+  };
+
+  const loop = () => { paint(); requestAnimationFrame(loop); };
+  // 元数据到手就开循环；canplay 后再真正开始 seek
+  video.addEventListener('loadedmetadata', () => { onMeta(); if (!started) { started = true; requestAnimationFrame(loop); } });
+  video.addEventListener('canplay', onMeta);
+  let started = false;
+  requestAnimationFrame(loop);
+  addEventListener('resize', () => paint());
+})();
+</script>
+</body>
+</html>
